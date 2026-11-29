@@ -8,20 +8,19 @@ proxies:
   sni: mother-earth.fyi
   skip-cert-verify: false
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-- name: ZZ · TROJAN · yudou · 62CF8FA7
-  type: trojan
-  server: 104.16.148.5
+- name: ZZ · VLESS · yudou · F7A48CB0
+  type: vless
+  server: vps3.nemnogogo.com
   port: 443
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
   udp: true
   tls: true
-  servername: dimskiee.biz.id
-  sni: dimskiee.biz.id
+  servername: vps3.nemnogogo.com
+  sni: vps3.nemnogogo.com
   skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /WangCai-8
-  password: 19877587-ed94-4033-88cd-4ac50a5e8718
+  network: grpc
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
 - name: GB · HYSTERIA2 · clashmeta · 9DEA3019
   type: hysteria2
   server: uk-tube-01.stre4m.net
@@ -31,19 +30,14 @@ proxies:
   sni: mother-earth.fyi
   skip-cert-verify: false
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-- name: ZZ · VLESS · yudou · 7D693E32
-  type: vless
-  server: 172.66.0.172
-  port: 2083
-  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
-  network: ws
-  tls: true
-  servername: wk1.f1w.de5.net
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: wk1.f1w.de5.net
+- name: ZZ · VMESS · yudou · C7D185CE
+  type: vmess
+  server: Ir.wbzo.ir
+  port: 2080
+  uuid: b7e3e8af-d1ca-45da-a95f-8b9ad77398b1
+  alterId: 0
+  cipher: auto
+  network: tcp
 - name: GB · VLESS · clashnode · 70F6CE64
   type: vless
   server: ws.dhafhdtjdti.site
@@ -58,20 +52,22 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: ZZ · TROJAN · yudou · 57982BD2
-  type: trojan
-  server: 178.208.86.182
+- name: ZZ · VLESS · yudou · 9C348B9E
+  type: vless
+  server: 201.51.12.98
   port: 443
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
   udp: true
   tls: true
-  servername: likejennie.pages.dev
-  sni: likejennie.pages.dev
+  servername: vps3.nemnogogo.com
+  sni: vps3.nemnogogo.com
   skip-cert-verify: false
+  alpn:
+  - h2
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-  password: f426d3c9-fb43-43c0-868b-898dfa451a74
+  network: grpc
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
 - name: ZZ · HYSTERIA2 · clashnode · 5CB3A0BE
   type: hysteria2
   server: 128.254.186.190
@@ -81,139 +77,43 @@ proxies:
   sni: mother-earth.fyi
   skip-cert-verify: false
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-- name: ZZ · VLESS · yudou · 00D6E9D2
+- name: ZZ · VMESS · yudou · 9DF7CDB5
+  type: vmess
+  server: Ir.wbzo.ir
+  port: 2080
+  uuid: b7e3e8af-d1ca-45da-a95f-8b9ad77398b1
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- name: ZZ · VLESS · yudou · 9430A3C5
   type: vless
-  server: 172.66.0.172
-  port: 2083
-  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
+  server: 82.202.182.32
+  port: 5269
+  reality-opts:
+    public-key: meI7RA9FgxL1yjJsbJBehEKoB2Z1ra4hyYJso9qtmFA
+    short-id: 4b198dc3bfffb7af
+  uuid: 0d4807a7-260b-4d66-a71e-5e793c46c66e
   udp: true
   tls: true
-  servername: wk1.f1w.de5.net
-  sni: wk1.f1w.de5.net
+  servername: max.ru
+  sni: max.ru
   skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: wk1.f1w.de5.net
-- name: ZZ · VLESS · yudou · 235D4599
-  type: vless
-  server: 172.66.44.211
-  port: 2083
-  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
+  client-fingerprint: qq
+- name: ZZ · VMESS · yudou · 1B5E927C
+  type: vmess
+  server: 188.114.99.137
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
   network: ws
   tls: true
-  servername: wk1.f1w.de5.net
-  client-fingerprint: chrome
   ws-opts:
-    path: /
+    path: /lMnsZUN4/
     headers:
-      Host: wk1.f1w.de5.net
-- name: CA · VLESS · clashnode · 896725A0
-  type: vless
-  server: 104.17.136.102
-  port: 2087
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  udp: true
-  tls: true
-  servername: rezanoori4295.pages.dev
-  sni: rezanoori4295.pages.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: rezanoori4295.pages.dev
-- name: ZZ · VLESS · yudou · 0FB01EF0
-  type: vless
-  server: 172.66.44.211
-  port: 2083
-  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
-  udp: true
-  tls: true
-  servername: wk1.f1w.de5.net
-  sni: wk1.f1w.de5.net
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: wk1.f1w.de5.net
-- name: ZZ · VLESS · yudou · 1B369020
-  type: vless
-  server: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
-  port: 443
-  uuid: b2f2f9f2-1864-48ea-839b-22815faff1f1
-  network: ws
-  tls: true
-  servername: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-- name: US · VLESS · clashnode · 0805DAB1
-  type: vless
-  server: saas.sin.fan
-  port: 443
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-  udp: true
-  tls: true
-  servername: v2n6.11676767.xyz
-  sni: v2n6.11676767.xyz
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ranking/htm
-    headers:
-      Host: v2n6.11676767.xyz
-- name: ZZ · VLESS · yudou · CBE23A9F
-  type: vless
-  server: help1.digikala-aparat-zula.com
-  port: 443
-  uuid: 20e565e1-3858-40bf-94e8-4ec9624fc985
-  udp: true
-  tls: true
-  servername: wallweb8.pages.dev
-  sni: wallweb8.pages.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: wallweb8.pages.dev
-- name: ZZ · VLESS · yudou · 7D242B64
-  type: vless
-  server: 104.16.243.122
-  port: 2053
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  network: ws
-  tls: true
-  servername: j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev
-- name: ZZ · VLESS · yudou · 7C7A9E03
-  type: vless
-  server: 104.16.243.122
-  port: 2053
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  udp: true
-  tls: true
-  servername: j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev
-  sni: j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev
+      Host: v2ray1.dozapp.xyz
 - name: KR · SS · clashnode · 7F9E5DBB
   type: ss
   server: 211.233.33.228
@@ -223,262 +123,436 @@ proxies:
   tls: false
   skip-cert-verify: false
   password: qpowi_vip_tunnel_2026_secure
-- name: ZZ · VLESS · yudou · 3C0C9838
+- name: ZZ · VLESS · yudou · B1520917
   type: vless
-  server: help1.digikala-aparat-zula.com
-  port: 443
-  uuid: 20e565e1-3858-40bf-94e8-4ec9624fc985
-  network: ws
-  tls: true
-  servername: wallweb8.pages.dev
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: wallweb8.pages.dev
-- name: ZZ · VLESS · yudou · 06DC423F
-  type: vless
-  server: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
-  port: 443
-  uuid: b2f2f9f2-1864-48ea-839b-22815faff1f1
+  server: 196.240.125.12
+  port: 8443
+  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+  flow: xtls-rprx-vision
   udp: true
   tls: true
-  servername: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
-  sni: stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev
+  servername: api-v2-6b09ce88.vmagnum.win
+  sni: api-v2-6b09ce88.vmagnum.win
   skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-- name: ZZ · VLESS · yudou · AD4C830F
-  type: vless
-  server: 185.153.198.86
-  port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
-  udp: true
-  tls: true
-  servername: vlso5.1d.mom
-  sni: vlso5.1d.mom
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /socks5=888:888@hkip.1d.mom:1080
-    headers:
-      Host: vlso5.1d.mom
-- name: ZZ · VLESS · yudou · E0C3BD31
-  type: vless
-  server: 185.153.198.86
-  port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
-  network: ws
-  tls: true
-  servername: vlso5.1d.mom
-  client-fingerprint: chrome
-  ws-opts:
-    path: /socks5=888:888@hkip.1d.mom:1080
-    headers:
-      Host: vlso5.1d.mom
-- name: ZZ · VLESS · yudou · 7DB300FB
-  type: vless
-  server: 213.111.177.107
-  port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
-  network: ws
-  tls: true
-  servername: vlso5.1d.mom
-  client-fingerprint: chrome
-  ws-opts:
-    path: /socks5=888:888@hkip.1d.mom:1080
-    headers:
-      Host: vlso5.1d.mom
-- name: ZZ · VLESS · yudou · D1F78F59
-  type: vless
-  server: 213.111.177.107
-  port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
-  udp: true
-  tls: true
-  servername: vlso5.1d.mom
-  sni: vlso5.1d.mom
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /socks5=888:888@hkip.1d.mom:1080
-    headers:
-      Host: vlso5.1d.mom
-- name: ZZ · VLESS · yudou · BC08021D
-  type: vless
-  server: 213.111.177.107
-  port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
-  network: ws
-  tls: true
-  servername: vlso5.1d.mom
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: vlso5.1d.mom
-- name: ZZ · VLESS · yudou · 44E24ABC
-  type: vless
-  server: 213.111.177.107
-  port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
-  udp: true
-  tls: true
-  servername: vlso5.1d.mom
-  sni: vlso5.1d.mom
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: vlso5.1d.mom
-- name: CA · VLESS · clashmeta · 69409B8B
-  type: vless
-  server: 172.67.67.89
-  port: 443
-  uuid: 4859c235-2530-4062-9a0b-ea859cbbf861
-  network: ws
-  tls: true
-  servername: 1.proxy2.us.ci.
   client-fingerprint: ios
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: 1.proxy2.us.ci.
-- name: ZZ · VLESS · yudou · AA3797E7
+- name: ZZ · VLESS · yudou · 34306A15
   type: vless
-  server: 139.84.242.103
+  server: vps3.nemnogogo.com
   port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
-  network: ws
-  tls: true
-  servername: vlso5.1d.mom
-  client-fingerprint: chrome
-  ws-opts:
-    path: /socks5=888:888@hkip.1d.mom:1080
-    headers:
-      Host: vlso5.1d.mom
-- name: ZZ · VLESS · yudou · 429A4551
-  type: vless
-  server: 139.84.242.103
-  port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
-  network: ws
-  tls: true
-  servername: vlso5.1d.mom
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: vlso5.1d.mom
-- name: ZZ · VLESS · yudou · C0DA3AE3
-  type: vless
-  server: 139.84.242.103
-  port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
   udp: true
   tls: true
-  servername: vlso5.1d.mom
-  sni: vlso5.1d.mom
   skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: vlso5.1d.mom
-- name: ZZ · VLESS · yudou · 35D737E6
+  network: grpc
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
+- name: JP · SS · clashnode · E7F06DC1
+  type: ss
+  server: 47.74.24.29
+  port: 5555
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  password: '123456'
+- name: ZZ · VLESS · yudou · 94C477F9
   type: vless
-  server: 139.84.242.103
-  port: 443
-  uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
+  server: 82.202.182.32
+  port: 5269
+  reality-opts:
+    public-key: meI7RA9FgxL1yjJsbJBehEKoB2Z1ra4hyYJso9qtmFA
+    short-id: 4b198dc3bfffb7af
+  uuid: 0d4807a7-260b-4d66-a71e-5e793c46c66e
   udp: true
   tls: true
-  servername: vlso5.1d.mom
-  sni: vlso5.1d.mom
+  servername: max.ru
+  sni: max.ru
   skip-cert-verify: false
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /socks5=888:888@hkip.1d.mom:1080
-    headers:
-      Host: vlso5.1d.mom
-- name: CA · VLESS · clashmeta · E4C9C7ED
+- name: ZZ · VLESS · yudou · 27A7B190
   type: vless
-  server: 172.67.67.89
+  server: 201.51.12.98
   port: 443
-  uuid: 4859c235-2530-4062-9a0b-ea859cbbf861
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
   udp: true
   tls: true
-  servername: 1.proxy2.us.ci.
-  sni: 1.proxy2.us.ci.
+  servername: vps3.nemnogogo.com
+  sni: vps3.nemnogogo.com
   skip-cert-verify: false
-  alpn:
-  - h3
-  - h2
-  - http/1.1
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
+- name: ZZ · VLESS · yudou · 55829732
+  type: vless
+  server: 196.240.125.12
+  port: 8443
+  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+  network: tcp
+  tls: true
+  servername: api-v2-6b09ce88.vmagnum.win
+  flow: xtls-rprx-vision
   client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: 1.proxy2.us.ci.
-- name: US · VLESS · clashmeta · C24AD582
+- name: ZZ · VLESS · yudou · 58775686
   type: vless
-  server: 8.35.211.73
-  port: 2087
-  uuid: 9f534ac4-3c58-4a16-8b74-13dff09a0cf1
+  server: vps3.nemnogogo.com
+  port: 443
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
   udp: true
   tls: true
-  servername: d39333476.pages.dev
-  sni: d39333476.pages.dev
+  servername: vps3.nemnogogo.com
+  sni: vps3.nemnogogo.com
   skip-cert-verify: false
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /resource
-    headers:
-      Host: d39333476.pages.dev
-- name: US · VLESS · clashmeta · 1209074D
+  network: grpc
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
+- name: ZZ · VLESS · yudou · AFC8FDBF
   type: vless
-  server: saas.sin.fan
+  server: 196.198.111.166
+  port: 8443
+  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+  network: tcp
+  tls: true
+  servername: usr-6b09ce88-api-v3.alcors.net
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+- name: ZZ · VLESS · yudou · BFFFB5A2
+  type: vless
+  server: 196.198.111.166
+  port: 8443
+  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: usr-6b09ce88-api-v3.alcors.net
+  sni: usr-6b09ce88-api-v3.alcors.net
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: ZZ · VLESS · yudou · 7E164E1D
+  type: vless
+  server: 196.198.111.166
+  port: 8443
+  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+  network: tcp
+  tls: true
+  servername: usr-6b09ce88-api-v3.alcors.net
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+- name: ZZ · VLESS · yudou · 10E50926
+  type: vless
+  server: mintleaf.moltex.click
   port: 443
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
   network: ws
   tls: true
-  servername: v2n6.11676767.xyz
-  client-fingerprint: chrome
-  ws-opts:
-    path: /ranking/htm
-    headers:
-      Host: v2n6.11676767.xyz
-- name: US · VLESS · clashmeta · 4A8E3762
-  type: vless
-  server: 104.17.136.102
-  port: 2087
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  network: ws
-  tls: true
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: rezanoori4295.pages.dev
-- name: US · VLESS · clashmeta · 4C713627
-  type: vless
-  server: 8.47.69.6
-  port: 2083
-  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
-  network: ws
-  tls: true
-  servername: newwk1.f1w.de5.net
+  servername: mintleaf.moltex.click
   client-fingerprint: firefox
   ws-opts:
-    path: /
+    path: /api/de4/stream
+- name: ZZ · VLESS · yudou · 684E80FC
+  type: vless
+  server: woodgrain.filnex.baby
+  port: 443
+  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
+  udp: true
+  tls: true
+  servername: larchbank.elvano.website
+  sni: larchbank.elvano.website
+  skip-cert-verify: false
+  alpn:
+  - http/1.1
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /api/de2/stream
     headers:
-      Host: newwk1.f1w.de5.net
+      Host: woodgrain.filnex.baby
+- name: ZZ · VLESS · yudou · D2D9DD9C
+  type: vless
+  server: mintleaf.moltex.click
+  port: 443
+  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
+  udp: true
+  tls: true
+  servername: mintleaf.moltex.click
+  sni: mintleaf.moltex.click
+  skip-cert-verify: false
+  alpn:
+  - http/1.1
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /api/de4/stream
+- name: ZZ · VLESS · yudou · 469C5E59
+  type: vless
+  server: sienna.merlano.monster
+  port: 443
+  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
+  network: ws
+  tls: true
+  servername: sienna.merlano.monster
+  client-fingerprint: firefox
+  ws-opts:
+    path: /api/de4/stream
+    headers:
+      Host: sienna.merlano.monster
+- name: ZZ · VLESS · yudou · BBFD151C
+  type: vless
+  server: sienna.merlano.monster
+  port: 443
+  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
+  udp: true
+  tls: true
+  servername: sienna.merlano.monster
+  sni: sienna.merlano.monster
+  skip-cert-verify: false
+  alpn:
+  - http/1.1
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /api/de4/stream
+    headers:
+      Host: sienna.merlano.monster
+- name: ZZ · VLESS · yudou · E6F6FCAE
+  type: vless
+  server: woodgrain.filnex.baby
+  port: 443
+  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
+  network: ws
+  tls: true
+  servername: larchbank.elvano.website
+  client-fingerprint: firefox
+  ws-opts:
+    path: /api/de2/stream
+    headers:
+      Host: woodgrain.filnex.baby
+- name: ZZ · VLESS · yudou · AAF1F2C5
+  type: vless
+  server: 136.148.83.70
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: tcp
+  tls: true
+  servername: aszbk-ru-78dc.my-fade.cloud
+  client-fingerprint: chrome
+- name: ZZ · VLESS · yudou · 6C6B0FBD
+  type: vless
+  server: 136.148.83.70
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: tcp
+  tls: true
+  servername: aszbk-ru-78dc.my-fade.cloud
+  client-fingerprint: chrome
+- name: KR · VLESS · clashmeta · A79CCB0B
+  type: vless
+  server: w.fugui.us
+  port: 443
+  reality-opts:
+    public-key: J2yp_4F_8h4hHTntLf3URZRrdScOhOPOt1ct9LZJ5n4
+    short-id: 9cab9354c40d5f68
+  uuid: 21096a6d-88df-49c7-8882-d09e73b4da95
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: w.fugui.us
+  sni: w.fugui.us
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: JP · VLESS · clashmeta · DD72D3A0
+  type: vless
+  server: jp2music.xyy123.win
+  port: 443
+  reality-opts:
+    public-key: GeKuYNeAqQQkTN9OMJxXA9I-rXs7IiGh4Sl82crCITc
+    short-id: 253e450553a2
+  uuid: 8816de02-ceeb-4155-a539-074e8de44ee6
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: us.amazon.com
+  sni: us.amazon.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: JP · VLESS · clashmeta · 00F41693
+  type: vless
+  server: jp2music.xyy123.win
+  port: 443
+  reality-opts:
+    public-key: KBPuCiAKJQQtlsodm5MIBFfYf-TGsrjCK5GGJzJJli4
+    short-id: 6a3c0a718181
+  uuid: 330a570e-c0ba-4a9d-8e37-d20540cc8eaa
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: stg.nvbugspro.nvidia.com
+  sni: stg.nvbugspro.nvidia.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: JP · VLESS · clashmeta · C5645F35
+  type: vless
+  server: jp2game.xyy123.win
+  port: 443
+  reality-opts:
+    public-key: KBPuCiAKJQQtlsodm5MIBFfYf-TGsrjCK5GGJzJJli4
+    short-id: 6a3c0a718181
+  uuid: 330a570e-c0ba-4a9d-8e37-d20540cc8eaa
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: stg.nvbugspro.nvidia.com
+  sni: stg.nvbugspro.nvidia.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: JP · VLESS · clashmeta · FF861AAA
+  type: vless
+  server: jp2chat.xyy123.win
+  port: 443
+  reality-opts:
+    public-key: I4sC7wO_OjKQcby3249aC1qGAmoMgHEFtRUvoLUy2yc
+    short-id: c92cbef726ee8169
+  uuid: 218345b7-3589-4c5e-9c6c-15a6c2de6895
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: blog.api.www.cloudflare.com
+  sni: blog.api.www.cloudflare.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: RU · VLESS · clashmeta · 66510040
+  type: vless
+  server: 136.148.83.71
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: wccfu-ru-79dc.my-fade.cloud
+  sni: wccfu-ru-79dc.my-fade.cloud
+  skip-cert-verify: false
+- name: RU · VLESS · clashmeta · 877FE5F3
+  type: vless
+  server: 136.148.83.70
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: tcp
+  tls: true
+  servername: aszbk-ru-78dc.my-fade.cloud
+- name: RU · VLESS · clashmeta · B590E01E
+  type: vless
+  server: bookend.filnex.baby
+  port: 443
+  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
+  network: ws
+  tls: true
+  servername: ferncrest.gerqix.online
+  client-fingerprint: firefox
+  ws-opts:
+    path: /api/de1/stream
+    headers:
+      Host: bookend.filnex.baby
+- name: RU · VLESS · clashmeta · 6A0DA680
+  type: vless
+  server: bookend.filnex.baby
+  port: 443
+  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
+  udp: true
+  tls: true
+  servername: ferncrest.gerqix.online
+  sni: ferncrest.gerqix.online
+  skip-cert-verify: false
+  alpn:
+  - http/1.1
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /api/de1/stream
+    headers:
+      Host: bookend.filnex.baby
+- name: GB · VLESS · clashmeta · AB012470
+  type: vless
+  server: ws.dhafhdtjdti.site
+  port: 2053
+  uuid: 9f749472-c636-4c5a-af51-7f8feefaac81
+  network: ws
+  tls: true
+  servername: ws.dhafhdtjdti.site
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+- name: US · VLESS · clashmeta · 1C6CC7D9
+  type: vless
+  server: 196.196.149.80
+  port: 443
+  reality-opts:
+    public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE
+    short-id: 42426c882c5fcd41
+  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: 7aa271t.es1.h1clayd.click
+  sni: 7aa271t.es1.h1clayd.click
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: US · VLESS · clashmeta · 4394A4AE
+  type: vless
+  server: 196.199.122.2
+  port: 443
+  reality-opts:
+    public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE
+    short-id: 42426c882c5fcd41
+  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: 7aa271t.es1.h1clayd.click
+  sni: 7aa271t.es1.h1clayd.click
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: ZZ · VLESS · clashmeta · 4D4081C1
+  type: vless
+  server: 196.196.148.90
+  port: 443
+  reality-opts:
+    public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE
+    short-id: 42426c882c5fcd41
+  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: 7aa271t.es9.h1clayd.click
+  sni: 7aa271t.es9.h1clayd.click
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: SG · VLESS · clashmeta · 9C0E9F4C
+  type: vless
+  server: 43.170.8.95
+  port: 443
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  udp: true
+  tls: true
+  servername: jp3.yohototo.top
+  sni: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: ZZ · VLESS · clashmeta · 128A46E4
+  type: vless
+  server: 196.196.148.85
+  port: 443
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  tls: true
+  servername: 5d0319t.nl7.h1clayd.click
+  sni: 5d0319t.nl7.h1clayd.click
+  skip-cert-verify: false
+  client-fingerprint: firefox

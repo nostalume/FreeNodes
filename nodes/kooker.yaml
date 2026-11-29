@@ -1,188 +1,41 @@
 proxies:
-- name: ZZ · HTTP · kooker · 56B53A1E
-  type: http
-  server: 149.88.21.129
+- name: RU · VLESS · kooker · B7F922F6
+  type: vless
+  server: 201.51.12.98
   port: 443
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
+  client-fingerprint: chrome
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
+  network: grpc
   skip-cert-verify: true
   tls: true
   udp: true
-  x-toolall-mihomo: true
-  username: ''
-  password: ''
-- name: US · HYSTERIA · kooker · E4B9F6F9
-  type: hysteria
-  server: 198.200.57.142
-  port: 22335
+  servername: vps3.nemnogogo.com
+- name: RU · VLESS · kooker · B192E4A4
+  type: vless
+  server: vps3.nemnogogo.com
+  port: 443
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
+  network: grpc
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  servername: vps3.nemnogogo.com
+- name: PL · VLESS · kooker · CE18AD88
+  type: vless
+  server: 85.208.86.68
+  port: 443
+  uuid: 5c9c01b2-91dd-44d9-90de-318e9c94308d
   alpn:
-  - h3
-  down: '55'
-  skip-cert-verify: true
-  up: '11'
-  x-toolall-mihomo: true
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-- name: US · SOCKS5 · kooker · A856F75A
-  type: socks5
-  server: 66.253.2.69
-  port: 62000
-  username: u_rb1dba2
-  password: l1tlrdx52v
-- name: US · HTTP · kooker · 9AAA493D
-  type: http
-  server: 138.199.35.201
-  port: 9002
+  - h2
+  client-fingerprint: edge
+  grpc-opts:
+    grpc-service-name: api.v1.StreamService
+  network: grpc
   skip-cert-verify: true
   tls: true
   udp: true
-  x-toolall-mihomo: true
-  username: ''
-  password: ''
-- name: VN · SOCKS5 · kooker · FCC3C52B
-  type: socks5
-  server: 103.184.113.236
-  port: 62000
-  username: qT46DZLv
-  password: jHsK2gqs
-- name: US · HTTP · kooker · EA7EE97B
-  type: http
-  server: 138.199.35.212
-  port: 9002
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-  username: ''
-  password: ''
-- name: TH · SOCKS5 · kooker · C9C37EA8
-  type: socks5
-  server: 82.47.152.151
-  port: 42000
-  username: userLjVB
-  password: Ks4Iab43
-- name: US · HTTP · kooker · BD7B137F
-  type: http
-  server: 138.199.35.219
-  port: 9002
-  skip-cert-verify: true
-  sni: 138.199.35.219
-  tls: true
-  username: "null"
-  password: "null"
-- name: US · HTTP · kooker · C2AA9526
-  type: http
-  server: 138.199.35.207
-  port: 9002
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-  username: ''
-  password: ''
-- name: US · HTTP · kooker · FA6667DF
-  type: http
-  server: 138.199.35.200
-  port: 9002
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-  username: ''
-  password: ''
-- name: IE · HTTP · kooker · 8D5232FD
-  type: http
-  server: 34.249.214.108
-  port: 443
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-- name: NL · HTTP · kooker · 4BBFE8A8
-  type: http
-  server: 84.17.47.149
-  port: 9002
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-  password: None
-- name: ZZ · HTTP · kooker · D84D4096
-  type: http
-  server: 149.34.248.65
-  port: 443
-  skip-cert-verify: true
-  sni: 149.34.248.65
-  tls: true
-- name: NL · HTTP · kooker · 865EADAE
-  type: http
-  server: 84.17.47.147
-  port: 9002
-  skip-cert-verify: true
-  sni: 84.17.47.147
-  tls: true
-  username: "null"
-  password: "null"
-- name: NL · HTTP · kooker · 70AC6149
-  type: http
-  server: 84.17.47.124
-  port: 9002
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-- name: NL · HTTP · kooker · 5EE9437B
-  type: http
-  server: 84.17.47.123
-  port: 9002
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-  password: None
-- name: DE · HTTP · kooker · 8AA92AE8
-  type: http
-  server: 158.173.154.1
-  port: 9002
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-- name: EC · HTTP · kooker · 23137298
-  type: http
-  server: 38.165.231.71
-  port: 9443
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-  username: ''
-  password: ''
-- name: RO · HTTP · kooker · 788320FD
-  type: http
-  server: 193.176.84.34
-  port: 9002
-  skip-cert-verify: true
-  tls: true
-- name: RO · HTTP · kooker · 2DABF278
-  type: http
-  server: 193.176.84.35
-  port: 9002
-  skip-cert-verify: true
-  sni: 193.176.84.35
-  tls: true
-  username: "null"
-  password: "null"
-- name: SG · HTTP · kooker · 5C07E6B6
-  type: http
-  server: 149.88.99.209
-  port: 9443
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-  username: ''
-  password: ''
-- name: JP · HTTP · kooker · FEDBB969
-  type: http
-  server: fan.571589.xyz
-  port: 443
-  tls: true
-  sni: fan.571589.xyz
+  servername: river-3-317.rtbcdn.ru
