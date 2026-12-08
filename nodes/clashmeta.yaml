@@ -1,20 +1,24 @@
 proxies:
-- name: RO · HTTP · clashmeta · 681AB62E
+- name: US · HTTP · clashmeta · BDB11CBF
   type: http
-  server: 193.176.84.35
-  port: 9002
+  server: tzoa.fun
+  port: 443
   skip-cert-verify: true
-  sni: www.bing.com
+  sub_tag: K001-260618
   tls: true
   udp: true
-- name: FR · SS · clashmeta · 20B4C3D9
+  sni: tzoa.fun
+  username: ''
+  password: ''
+- name: AE · SS · clashmeta · 30C31DEF
   type: ss
-  server: 79.137.99.183
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: M003-260806
+  server: 89.125.151.127
+  port: 443
+  cipher: chacha20-ietf-poly1305
   udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  tls: false
+  skip-cert-verify: false
+  password: 2RXtncRmxOCPnNJvr9E2Ko
 - name: US · TROJAN · clashmeta · C5B32176
   type: trojan
   server: sclass-c2.catcat321.com
@@ -25,63 +29,6 @@ proxies:
   sni: hk.catxstar.com
   skip-cert-verify: false
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-- name: CA · VLESS · clashmeta · 7356E0E9
-  type: vless
-  server: 162.159.198.1
-  port: 443
-  uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-  network: ws
-  tls: true
-  servername: v6-95o.pages.dev
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: v6-95o.pages.dev
-- name: CA · VMESS · clashmeta · 1F7F0BA5
-  type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-- name: US · HTTP · clashmeta · 54FAE4CE
-  type: http
-  server: 138.199.35.216
-  port: 9002
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  udp: true
-- name: ZZ · SS · clashmeta · 1C56E030
-  type: ss
-  server: 202.50.253.18
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: FR · TROJAN · clashmeta · 39F9EB77
-  type: trojan
-  server: russia.com
-  port: 443
-  alpn:
-  - h3
-  client-fingerprint: chrome
-  network: ws
-  skip-cert-verify: false
-  sni: kargar001.pages.dev
-  sub_tag: M003-260806
-  udp: true
-  ws-opts:
-    headers:
-      User-Agent: Mozilla/5.0 (X11; Linux i686) AppleWebKit/534.30 (KHTML, like Gecko) Slackware/Chrome/12.0.742.100 Safari/534.30
-    path: /tr
-    early-data-header-name: Sec-WebSocket-Protocol
-    max-early-data: 2560
-  password: bpb-trojan
 - name: CA · VLESS · clashmeta · 3E43CCF9
   type: vless
   server: 162.159.198.1
@@ -98,44 +45,106 @@ proxies:
     path: /
     headers:
       Host: v6-95o.pages.dev
-- name: US · VMESS · clashmeta · 1144C492
+- name: ZZ · VMESS · clashmeta · 07673546
   type: vmess
-  server: 204.12.225.226
-  port: 443
-  uuid: ee716238-0808-4db5-a6be-145dab475114
+  server: 129.146.77.248
+  port: 39495
+  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
   alterId: 0
   cipher: auto
   network: ws
-  tls: true
-  servername: avgobeat.org
   ws-opts:
-    path: /linkvws
+    path: /cctv13.m3u8
     headers:
-      Host: avgobeat.org
-- name: US · HTTP · clashmeta · 270506A4
+      Host: 129.146.77.248
+- name: US · HTTP · clashmeta · E8D21567
   type: http
-  server: 138.199.35.202
+  server: 138.199.35.204
   port: 9002
   skip-cert-verify: true
-  sub_tag: R002-260618
   tls: true
   udp: true
-- name: ZZ · SS · clashmeta · E2493A79
+  username: "null"
+  password: "null"
+- name: FR · SS · clashmeta · 8C0C3579
   type: ss
-  server: 202.50.253.54
+  server: 167.17.64.175
   port: 19999
   cipher: aes-256-gcm
+  sub_tag: M003-260806
   udp: true
-  tls: false
-  skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: GB · VLESS · clashmeta · 1B7CE635
+- name: ZZ · TROJAN · clashmeta · 4D9B3560
+  type: trojan
+  server: 188.114.97.0
+  port: 443
+  alpn:
+  - http/1.1
+  client-fingerprint: android
+  network: ws
+  skip-cert-verify: false
+  sni: Apkd964o1oghltGhhT0L0oF.PAGEs.DeV
+  sub_tag: M003-260806
+  udp: true
+  ws-opts:
+    headers:
+      User-Agent: Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US) AppleWebKit/534.7 (KHTML, like Gecko) Chrome/7.0.517.44
+        Safari/534.7
+    path: /tr/K6yFgCX8e93ySqOO4K
+    early-data-header-name: Sec-WebSocket-Protocol
+    max-early-data: 2560
+  password: e7TTceggMwUMg+aFN:F4
+- name: CA · VLESS · clashmeta · 7356E0E9
   type: vless
-  server: 57.129.131.200
-  port: 4443
-  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+  server: 162.159.198.1
+  port: 443
+  uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
+  network: ws
+  tls: true
+  servername: v6-95o.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: v6-95o.pages.dev
+- name: US · VMESS · clashmeta · 7C4E95E5
+  type: vmess
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
   network: tcp
-  servername: 57.129.131.200
+- name: DE · HTTP · clashmeta · 3DDD5648
+  type: http
+  server: 149.36.50.1
+  port: 443
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  udp: true
+  password: None
+- name: NL · SS · clashmeta · D8FB37E5
+  type: ss
+  server: 82.38.31.165
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  sub_tag: A004-260618
+  udp: true
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: US · VLESS · clashmeta · BC96CD14
+  type: vless
+  server: www.visa.com
+  port: 2053
+  uuid: 27b1488b-770e-41cf-806a-3d6ca6ab7189
+  network: ws
+  tls: true
+  servername: 126.twperfect.com
+  client-fingerprint: firefox
+  ws-opts:
+    path: /vless-argo?ed=2560
+    headers:
+      Host: 126.twperfect.com
 - name: US · VMESS · clashmeta · F566E6C3
   type: vmess
   server: 104.18.42.163
@@ -150,22 +159,65 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: NL · HTTP · clashmeta · C733217C
+- name: ZZ · HTTP · clashmeta · AF44A4A2
   type: http
-  server: 5.2.73.112
-  port: 443
+  server: 31.32.19.111
+  port: 8081
   skip-cert-verify: true
   sub_tag: K001-260618
   tls: true
   udp: true
   username: ''
   password: None
-- name: ZZ · SS · clashmeta · 32A24B2A
+- name: NL · SS · clashmeta · 4739BE97
   type: ss
-  server: 202.50.253.27
+  server: 82.38.31.213
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  udp: true
+  password: k1dBOmOB4oqi7Ump37a1bQ
+- name: JP · VLESS · clashmeta · 0E66D9D9
+  type: vless
+  server: 116.206.93.33
+  port: 443
+  reality-opts:
+    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+    short-id: 9b395e284c122848
+  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.apple.com
+  sni: www.apple.com
+  skip-cert-verify: false
+  client-fingerprint: safari
+- name: US · VMESS · clashmeta · FBAE35CE
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: BG · HTTP · clashmeta · CF1EF5AC
+  type: http
+  server: 169.150.237.1
+  port: 9443
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+- name: IT · SS · clashmeta · 51C7826F
+  type: ss
+  server: 202.50.253.81
   port: 19999
   cipher: aes-256-gcm
-  udp: true
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -186,46 +238,9 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 9de69a52a650
-- name: DE · VMESS · clashmeta · 45A4C049
+- name: US · VMESS · clashmeta · CF30E399
   type: vmess
-  server: 193.108.119.87
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: RO · HTTP · clashmeta · 89C9A614
-  type: http
-  server: 193.176.84.17
-  port: 9002
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  udp: true
-  username: "null"
-  password: "null"
-- name: IT · SS · clashmeta · D4FD19F5
-  type: ss
-  server: 202.50.253.99
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · clashmeta · 71590A14
-  type: vless
-  server: v5p.sabermusic.ir
-  port: 443
-  uuid: eaeb9077-b90c-45e3-a52c-da847f5f86d7
-  udp: true
-  tls: true
-  skip-cert-verify: false
-- name: US · VMESS · clashmeta · 56887C0F
-  type: vmess
-  server: 104.18.42.163
+  server: 172.67.190.164
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   alterId: 0
@@ -239,34 +254,80 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: RU · HTTP · clashmeta · 4F398A64
+- name: ZZ · HTTP · clashmeta · 7F81A7B2
   type: http
-  server: 46.29.166.134
-  port: 1446
+  server: 193.176.84.39
+  port: 9002
   skip-cert-verify: true
-  sub_tag: P002-260618
+  sub_tag: R002-260618
   tls: true
   udp: true
-  username: "null"
-  password: "null"
-- name: IT · SS · clashmeta · FDF7AB8F
+- name: IT · SS · clashmeta · CEA25A54
   type: ss
-  server: 202.50.253.27
+  server: 202.50.253.36
   port: 19999
   cipher: aes-256-gcm
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · clashmeta · DB6ADD17
+- name: FR · VLESS · clashmeta · 6C66AA61
   type: vless
-  server: v5p.sabermusic.ir
+  server: fr3.starmy.store
   port: 443
-  uuid: eaeb9077-b90c-45e3-a52c-da847f5f86d7
-  network: tcp
+  reality-opts:
+    public-key: 7KmX7ziCeEfp7FL1KrkPToi8LCI3HdVMq3C30_BZdj0
+    short-id: ee91aef543760cea
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  udp: true
   tls: true
-- name: US · VMESS · clashmeta · CF30E399
+  servername: fr3.starmy.store
+  sni: fr3.starmy.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: US · VMESS · clashmeta · 1CB9CE26
   type: vmess
-  server: 172.67.190.164
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+- name: BG · HTTP · clashmeta · 9718BC1B
+  type: http
+  server: 185.94.192.210
+  port: 443
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+- name: IT · SS · clashmeta · 32A24B2A
+  type: ss
+  server: 202.50.253.27
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: FR · VLESS · clashmeta · F51773C6
+  type: vless
+  server: 194.122.84.180
+  port: 443
+  reality-opts:
+    public-key: 7KmX7ziCeEfp7FL1KrkPToi8LCI3HdVMq3C30_BZdj0
+    short-id: ee91aef543760cea
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: fr3.starmy.store
+  sni: fr3.starmy.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: US · VMESS · clashmeta · 9AD75DFC
+  type: vmess
+  server: 188.114.99.137
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   alterId: 0
@@ -288,64 +349,88 @@ proxies:
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · clashmeta · 9C0E9F4C
+- name: RU · VLESS · clashmeta · 2C4A3CA6
   type: vless
-  server: 43.170.8.95
+  server: 185.134.203.106
   port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  reality-opts:
+    public-key: fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI
+    short-id: db04ce8bdb8900f1
+  uuid: 11fbe374-35e9-45f7-8402-01a7b6842768
+  flow: xtls-rprx-vision
   udp: true
   tls: true
-  servername: jp3.yohototo.top
-  sni: jp3.yohototo.top
+  servername: 1.3.3.7
+  sni: 1.3.3.7
   skip-cert-verify: false
-  client-fingerprint: unsafe
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: US · VMESS · clashmeta · 9AD75DFC
+  client-fingerprint: firefox
+- name: CA · VMESS · clashmeta · DD3AA98C
   type: vmess
-  server: 188.114.99.137
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
-  tls: true
-  servername: guanwang.awsno.com
-  sni: guanwang.awsno.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: IT · SS · clashmeta · 373D8F3F
+  network: tcp
+- name: IT · SS · clashmeta · D4FD19F5
   type: ss
-  server: 202.50.253.81
+  server: 202.50.253.99
   port: 19999
   cipher: aes-256-gcm
   udp: true
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · VLESS · clashmeta · 1C6C5D0A
+- name: FR · VLESS · clashmeta · 9E58990D
   type: vless
-  server: 196.242.3.9
+  server: 194.122.84.180
   port: 443
   reality-opts:
-    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
-    short-id: 81aa48dc17a132ee
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+    public-key: 7KmX7ziCeEfp7FL1KrkPToi8LCI3HdVMq3C30_BZdj0
+    short-id: ee91aef543760cea
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
   udp: true
   tls: true
-  servername: c12d96t.es7.h1clayd.click
-  sni: c12d96t.es7.h1clayd.click
+  servername: fr3.starmy.store
+  sni: fr3.starmy.store
   skip-cert-verify: false
   client-fingerprint: firefox
-- name: US · VMESS · clashmeta · FBAE35CE
+- name: CA · VMESS · clashmeta · CDC8460C
   type: vmess
-  server: 172.67.190.164
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  sub_tag: C002-260622
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+- name: IT · SS · clashmeta · 1C56E030
+  type: ss
+  server: 202.50.253.18
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: DE · VLESS · clashmeta · A7E8EB8F
+  type: vless
+  server: miva.netvia.ir
+  port: 443
+  uuid: 4c687ae5-3a56-4269-950c-ea7306db566d
+  network: xhttp
+  tls: true
+  servername: nevra.netvia.ir
+  client-fingerprint: chrome
+- name: US · VMESS · clashmeta · 1C680DCA
+  type: vmess
+  server: 188.114.99.137
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   alterId: 0
@@ -362,6 +447,77 @@ proxies:
   server: 202.50.253.72
   port: 19999
   cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: AE · VLESS · clashmeta · 1A15D7E2
+  type: vless
+  server: 144.31.130.140
+  port: 443
+  reality-opts:
+    public-key: nvdzu8ldQpQG4mvSQO9qOaePyHmaezdqB7VI80y4sFo
+    short-id: eda3fdbedf69a6a3
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: ae1.nfnpx.online
+  sni: ae1.nfnpx.online
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: US · VMESS · clashmeta · 56887C0F
+  type: vmess
+  server: 104.18.42.163
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: IT · SS · clashmeta · FDF7AB8F
+  type: ss
+  server: 202.50.253.27
+  port: 19999
+  cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: AE · VLESS · clashmeta · F8DF95CB
+  type: vless
+  server: 144.31.130.140
+  port: 443
+  reality-opts:
+    public-key: nvdzu8ldQpQG4mvSQO9qOaePyHmaezdqB7VI80y4sFo
+    short-id: eda3fdbedf69a6a3
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: ae1.nfnpx.online
+  sni: ae1.nfnpx.online
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: CA · VMESS · clashmeta · 1F7F0BA5
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+- name: IT · SS · clashmeta · E2493A79
+  type: ss
+  server: 202.50.253.54
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -382,55 +538,20 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 99f2107b03f8
-- name: US · VMESS · clashmeta · 1C680DCA
+- name: US · VMESS · clashmeta · 1144C492
   type: vmess
-  server: 188.114.99.137
+  server: 204.12.225.226
   port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  uuid: ee716238-0808-4db5-a6be-145dab475114
   alterId: 0
   cipher: auto
   network: ws
   tls: true
-  servername: guanwang.awsno.com
+  servername: avgobeat.org
   ws-opts:
-    path: /hls/cctv5phd.m3u8
+    path: /linkvws
     headers:
-      Host: guanwang.awsno.com
-- name: IT · SS · clashmeta · 51C7826F
-  type: ss
-  server: 202.50.253.81
-  port: 19999
-  cipher: aes-256-gcm
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: CA · VLESS · clashmeta · C4BA3AE3
-  type: vless
-  server: 172.64.152.19
-  port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  network: ws
-  tls: true
-  servername: jp3.yohototo.top
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: CA · VMESS · clashmeta · CDC8460C
-  type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  skip-cert-verify: false
-  sub_tag: C002-260622
-  tls: false
-  udp: true
-  xudp: true
-  packet-encoding: xudp
+      Host: avgobeat.org
 - name: ZZ · SS · clashmeta · 020A32A3
   type: ss
   server: 202.50.253.72
@@ -440,102 +561,75 @@ proxies:
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · clashmeta · CCFB5ABE
+- name: US · VLESS · clashmeta · 1C6C5D0A
   type: vless
-  server: 196.196.148.227
+  server: 196.242.3.9
   port: 443
   reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  udp: true
-  tls: true
-  servername: 6d0d3ct.se5.h1clayd.shop
-  sni: 6d0d3ct.se5.h1clayd.shop
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: US · VMESS · clashmeta · 446831A8
-  type: vmess
-  server: 43.173.67.42
-  port: 47116
-  uuid: fc3347e2-007d-4cad-fe28-3d80672c3ccc
-  alterId: 0
-  cipher: auto
-  network: tcp
-- name: NL · SS · clashmeta · 646ECA78
-  type: ss
-  server: 82.38.31.157
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  sub_tag: A004-260618
-  udp: true
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-- name: ZZ · VLESS · clashmeta · C6DBCB3D
-  type: vless
-  server: db66aft.ch1.h1clayd.click
-  port: 443
-  reality-opts:
-    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
-    short-id: 8e80a263986b5eac
+    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
+    short-id: 81aa48dc17a132ee
   uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
   udp: true
   tls: true
-  servername: db66aft.ch1.h1clayd.click
-  sni: db66aft.ch1.h1clayd.click
+  servername: c12d96t.es7.h1clayd.click
+  sni: c12d96t.es7.h1clayd.click
   skip-cert-verify: false
   client-fingerprint: firefox
-- name: US · VMESS · clashmeta · 0EBCFFF2
+- name: US · VMESS · clashmeta · 5535CFF5
   type: vmess
-  server: 67.220.74.197
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: 204.12.225.226
+  port: 443
+  uuid: ee716238-0808-4db5-a6be-145dab475114
   alterId: 0
   cipher: auto
-  network: tcp
+  udp: true
   tls: true
-  servername: xmfhlpy.com
-- name: IT · SS · clashmeta · 65756A1F
+  servername: avgobeat.org
+  sni: avgobeat.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /linkvws
+    headers:
+      Host: avgobeat.org
+- name: IT · SS · clashmeta · 373D8F3F
   type: ss
-  server: 202.50.253.45
+  server: 202.50.253.81
   port: 19999
   cipher: aes-256-gcm
   udp: true
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · clashmeta · 0F30D8CC
+- name: US · VLESS · clashmeta · F6C99417
   type: vless
-  server: 196.242.3.9
+  server: xray-ikmqcro3-rapid-river-6.cloady.io
   port: 443
-  reality-opts:
-    public-key: ZMBsIiSpbCxqFqLF0mQoU6biVUEt4VSBF27yNqGj6CM
-    short-id: bcdf2f17d7371e1c
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  uuid: 213224a4-6cd1-b7f4-8bbc-4f50e5ed847b
   udp: true
   tls: true
-  servername: 3eee18g.es7.h1clayd.click
-  sni: 3eee18g.es7.h1clayd.click
+  servername: xray-ikmqcro3-rapid-river-6.cloady.io
+  sni: xray-ikmqcro3-rapid-river-6.cloady.io
   skip-cert-verify: false
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 014330a0bc49
-- name: US · VMESS · clashmeta · 0B55690F
+  network: ws
+  ws-opts:
+    path: /c54a815e676d9acc
+- name: US · VMESS · clashmeta · 3131ED7A
   type: vmess
-  server: 67.220.74.197
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   network: tcp
   skip-cert-verify: false
-  sub_tag: K001-260618
-  tls: true
+  sub_tag: A004-260618
+  tls: false
   udp: true
   xudp: true
   packet-encoding: xudp
-  servername: xmfhlpy.com
-- name: IT · SS · clashmeta · 76DCD60C
+  servername: jp01.a0a.xyz
+- name: NL · SS · clashmeta · 76DCD60C
   type: ss
   server: 202.50.253.63
   port: 19999
@@ -544,81 +638,22 @@ proxies:
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: DE · VLESS · clashmeta · 94960C8F
-  type: vless
-  server: 104.18.42.98
-  port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  network: ws
-  tls: true
-  servername: jp3.yohototo.top
-  client-fingerprint: chrome
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: DE · VMESS · clashmeta · 73228FC9
+- name: US · VMESS · clashmeta · 056A83E1
   type: vmess
-  server: 193.108.119.87
+  server: 167.88.63.47
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: tcp
+  network: raw
   skip-cert-verify: false
-  sub_tag: K001-260618
+  sub_tag: A004-260618
   tls: true
   udp: true
   xudp: true
   packet-encoding: xudp
   servername: xmfhlpy.com
-- name: IT · SS · clashmeta · CEA25A54
-  type: ss
-  server: 202.50.253.36
-  port: 19999
-  cipher: aes-256-gcm
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ES · VLESS · clashmeta · 128A46E4
-  type: vless
-  server: 196.196.148.85
-  port: 443
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 5d0319t.nl7.h1clayd.click
-  sni: 5d0319t.nl7.h1clayd.click
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: DE · VMESS · clashmeta · 1134B8E4
-  type: vmess
-  server: 185.177.229.95
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  client-fingerprint: chrome
-  network: tcp
-  sub_tag: B007-260618
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
-- name: ZZ · SS · clashmeta · 502C04D2
-  type: ss
-  server: 202.50.253.36
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · SS · clashmeta · 9685D09E
+- name: IT · SS · clashmeta · 9685D09E
   type: ss
   server: 202.50.253.90
   port: 19999
@@ -627,119 +662,13 @@ proxies:
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · SS · clashmeta · 0CCF6AEB
-  type: ss
-  server: 15.204.247.244
-  port: 443
-  cipher: aes-256-gcm
-  sub_tag: A004-260618
-  udp: true
-  password: pKEW8JPByTVTLtM
-- name: US · SS · clashmeta · 47310F8C
-  type: ss
-  server: 38.91.107.19
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: M003-260806
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · SS · clashmeta · 911C7A89
-  type: ss
-  server: 15.204.246.107
-  port: 8888
-  cipher: aes-256-gcm
-  sub_tag: A004-260618
-  udp: true
-  password: Y6R9pAtvxxzmGC
-- name: US · SS · clashmeta · 9B10E8E6
-  type: ss
-  server: 95.215.201.18
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: A004-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · SS · clashmeta · 2D3C6B97
-  type: ss
-  server: 79.110.53.169
-  port: 8080
-  cipher: rc4-md5
-  sub_tag: M003-260806
-  udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: NL · SS · clashmeta · D8FB37E5
-  type: ss
-  server: 82.38.31.165
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  sub_tag: A004-260618
-  udp: true
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-- name: ZZ · SS · clashmeta · C3DBCF50
-  type: ss
-  server: 82.38.31.194
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  udp: true
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: NL · SS · clashmeta · 55142F6D
-  type: ss
-  server: 82.38.31.206
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  sub_tag: A004-260618
-  udp: true
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: FR · SS · clashmeta · 84BBB5B6
-  type: ss
-  server: 172.99.189.142
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: M003-260806
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: CH · SS · clashmeta · 7D69770A
-  type: ss
-  server: 23.166.88.127
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: M003-260806
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: GB · SS · clashmeta · A1915D23
-  type: ss
-  server: 146.70.61.37
-  port: 8080
-  cipher: rc4-md5
-  udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: BG · SS · clashmeta · 19FBA271
-  type: ss
-  server: 213.183.63.60
-  port: 9028
-  cipher: aes-256-cfb
-  sub_tag: A004-260618
-  udp: true
-  password: 9eeJ2fwnZA5Fxgz8
-- name: ES · SS · clashmeta · DAC0ACFE
-  type: ss
-  server: 108.181.121.178
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  sub_tag: M003-260806
-  udp: true
-  password: WSyL4XTwNsdv
-- name: NL · SS · clashmeta · 6495F691
-  type: ss
-  server: 82.38.31.190
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  udp: true
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: NL · SS · clashmeta · 7C18EF25
-  type: ss
-  server: 82.38.31.183
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  udp: true
-  password: k1dBOmOB4oqi7Ump37a1bQ
+- name: US · VMESS · clashmeta · 18BE0E67
+  type: vmess
+  server: 38.128.66.249
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
