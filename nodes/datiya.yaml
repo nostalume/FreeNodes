@@ -1,20 +1,4 @@
 proxies:
-- name: US · ANYTLS · datiya · DA6DAF3C
-  type: anytls
-  server: us014.fjolskylduoryggisverndar.com
-  port: 443
-  udp: true
-  sni: us014.fjolskylduoryggisverndar.com
-  skip-cert-verify: true
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-- name: US · ANYTLS · datiya · 4B55ECD8
-  type: anytls
-  server: us010.fjolskylduoryggisverndar.com
-  port: 443
-  udp: true
-  sni: us010.fjolskylduoryggisverndar.com
-  skip-cert-verify: true
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
 - name: DE · ANYTLS · datiya · 0362F76F
   type: anytls
   server: de004.fjolskylduoryggisverndar.com
@@ -23,14 +7,23 @@ proxies:
   sni: de004.fjolskylduoryggisverndar.com
   skip-cert-verify: true
   password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-- name: GB · ANYTLS · datiya · 42EFC103
-  type: anytls
-  server: gb002.fjolskylduoryggisverndar.com
-  port: 443
-  udp: true
-  sni: gb002.fjolskylduoryggisverndar.com
+- name: HK · VLESS · datiya · 0A130D42
+  type: vless
+  server: 216.236.51.62
+  port: 1891
+  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
+  tls: true
+  tfo: false
   skip-cert-verify: true
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+  servername: senflarelink-node-ze0qm5.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: senflarelink-node-ze0qm5.pages.dev
+    v2ray-http-upgrade: false
+  udp: true
 - name: GB · ANYTLS · datiya · CC534564
   type: anytls
   server: gb011.fjolskylduoryggisverndar.com
@@ -39,6 +32,88 @@ proxies:
   sni: gb011.fjolskylduoryggisverndar.com
   skip-cert-verify: true
   password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+- name: SG · VLESS · datiya · 69C78908
+  type: vless
+  server: 156.245.144.61
+  port: 46977
+  reality-opts:
+    public-key: RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0
+  uuid: 00c97b16-a2a2-4ed8-be63-67ca6a6163d4
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: www.amazon.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: GB · ANYTLS · datiya · 42EFC103
+  type: anytls
+  server: gb002.fjolskylduoryggisverndar.com
+  port: 443
+  udp: true
+  sni: gb002.fjolskylduoryggisverndar.com
+  skip-cert-verify: true
+  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+- name: HK · VLESS · datiya · E23560FE
+  type: vless
+  server: 191.223.39.194
+  port: 443
+  reality-opts:
+    public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
+    short-id: c6b71ca78e0b8edf
+  uuid: 9b8257a5-78d3-47af-9aeb-e7c187fead82
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: HK · ANYTLS · datiya · 08868382
+  type: anytls
+  server: 5641sdds.df6h451rh.xin
+  port: 443
+  client-fingerprint: chrome
+  udp: true
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+  password: 0324fbc29561
+- name: MY · VLESS · datiya · 50D5AA73
+  type: vless
+  server: 104.233.251.148
+  port: 443
+  reality-opts:
+    public-key: v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4
+    short-id: 8bf0455972fa9141
+  uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: TW · ANYTLS · datiya · 0AED35A4
+  type: anytls
+  server: a54ge.df6h451rh.xin
+  port: 443
+  client-fingerprint: chrome
+  udp: true
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+  password: 0324fbc29561
+- name: TW · ANYTLS · datiya · 6DCD602C
+  type: anytls
+  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  port: 443
+  client-fingerprint: chrome
+  udp: true
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+  password: 0324fbc29561
 - name: HK · ANYTLS · datiya · 52788C3D
   type: anytls
   server: ibsdsf.df6h451rh.xin
@@ -56,30 +131,3 @@ proxies:
   sni: px.ads.linkedin.com
   skip-cert-verify: true
   password: 2902c46c8493
-- name: TW · ANYTLS · datiya · 6DCD602C
-  type: anytls
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
-  port: 443
-  client-fingerprint: chrome
-  udp: true
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-  password: 0324fbc29561
-- name: TW · ANYTLS · datiya · 0AED35A4
-  type: anytls
-  server: a54ge.df6h451rh.xin
-  port: 443
-  client-fingerprint: chrome
-  udp: true
-  sni: docs.microsoft.com
-  skip-cert-verify: true
-  password: 0324fbc29561
-- name: HK · ANYTLS · datiya · 08868382
-  type: anytls
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  client-fingerprint: chrome
-  udp: true
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-  password: 0324fbc29561
