@@ -1,26 +1,71 @@
 proxies:
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 0E4674B5
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 17B3E0BA
   type: hysteria2
-  server: 3.16.50.88
+  server: 47.89.232.46
+  port: 8443
+  skip-cert-verify: true
+  sni: ''
+  password: 4afd4e1b1b0edd429b10d800a1cf64a7
+- name: ZZ · SS · au1rxx-clash · 6349007E
+  type: ss
+  server: 38.143.66.146
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · TROJAN · au1rxx-clash · D14C650C
+  type: trojan
+  server: logical-kodiak.otter826.click
   port: 443
   skip-cert-verify: true
-  sni: vpn-us-004.fastervpn.world
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 3FD1730D
+  sni: logical-kodiak.otter826.click
+  udp: true
+  password: UX82473651
+- name: ZZ · VLESS · au1rxx-clash · 08AC0AA1
+  type: vless
+  server: 38.128.66.32
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: cloudflare.com
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · D066869A
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: raw
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 65FE34A1
+  type: hysteria2
+  server: 47.89.232.46
+  port: 8443
+  skip-cert-verify: true
+  sni: hysteria2.local
+  password: 4afd4e1b1b0edd429b10d800a1cf64a7
+- name: ZZ · SS · au1rxx-clash · 154FFA49
   type: ss
-  server: 67.220.73.247
-  port: 443
-  cipher: chacha20-ietf-poly1305
+  server: 23.251.121.242
+  port: 8080
+  cipher: rc4-md5
   udp: true
-  password: DGjtV63aPW3E
-- name: ZZ · TROJAN · au1rxx-clash · FE34C275
+  password: 14fFPrbezE3HDZzsMOr6
+- name: ZZ · TROJAN · au1rxx-clash · 5AE94C7B
   type: trojan
-  server: 217.217.222.230
-  port: 20003
-  skip-cert-verify: false
-  sni: hk.catxstar.com
+  server: 94.177.131.173
+  port: 443
+  skip-cert-verify: true
+  sni: logical-kodiak.otter826.click
   udp: true
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  password: UX82473651
 - name: ZZ · VLESS · au1rxx-clash · 3231FB3A
   type: vless
   server: 207.244.243.12
@@ -35,85 +80,37 @@ proxies:
   servername: www.cloudflare.com
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · 6636CC07
+- name: ZZ · VMESS · au1rxx-clash · 6B1A7602
   type: vmess
-  server: 38.64.138.135
+  server: 162.251.61.46
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   network: tcp
   servername: xmfhlpy.com
-  skip-cert-verify: false
+  skip-cert-verify: true
   tls: true
   udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 65FE34A1
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 49878413
   type: hysteria2
-  server: 47.89.232.46
-  port: 8443
-  skip-cert-verify: true
-  sni: hysteria2.local
-  password: 4afd4e1b1b0edd429b10d800a1cf64a7
-- name: ZZ · SS · au1rxx-clash · 0EB3B354
-  type: ss
-  server: 108.181.88.2
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  udp: true
-  password: 6yzcGxLalx0T
-- name: ZZ · TROJAN · au1rxx-clash · 96EB394E
-  type: trojan
-  server: 217.217.222.230
-  port: 20003
-  skip-cert-verify: true
-  sni: hk.catxstar.com
-  udp: true
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-- name: ZZ · VLESS · au1rxx-clash · 19609030
-  type: vless
-  server: 185.95.231.156
-  port: 443
-  reality-opts:
-    public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
-    short-id: a3a578ab
-  uuid: 1f8cf47a-b66a-4916-979f-26edfcf44eea
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-  network: raw
-  servername: www.apple.com
-  tls: true
-  udp: true
-- name: ZZ · VMESS · au1rxx-clash · 66083658
-  type: vmess
-  server: 38.128.66.212
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  servername: <nil>
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 23141D23
-  type: hysteria2
-  server: 13.36.234.11
+  server: 3.16.50.88
   port: 443
   skip-cert-verify: true
-  sni: vpn-fr-001.fastervpn.world
+  sni: ''
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 1D7AB6BC
+- name: ZZ · SS · au1rxx-clash · 59C47067
   type: ss
-  server: 38.64.138.135
-  port: 19999
-  cipher: aes-256-gcm
+  server: 107.151.182.253
+  port: 8080
+  cipher: rc4-md5
   udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · TROJAN · au1rxx-clash · D14C650C
+  password: 14fFPrbezE3HDZzsMOr6
+- name: ZZ · TROJAN · au1rxx-clash · 5976A531
   type: trojan
-  server: logical-kodiak.otter826.click
+  server: 94.177.131.173
   port: 443
-  skip-cert-verify: true
+  skip-cert-verify: false
   sni: logical-kodiak.otter826.click
   udp: true
   password: UX82473651
@@ -131,37 +128,37 @@ proxies:
   servername: www.apple.com
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · 4354FF42
+- name: ZZ · VMESS · au1rxx-clash · D4E18521
   type: vmess
-  server: 38.128.66.249
+  server: 162.251.60.97
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: tcp
-  servername: 38.128.66.249
-  skip-cert-verify: true
+  network: raw
+  servername: xmfhlpy.com
+  skip-cert-verify: false
   tls: true
   udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · A210AC94
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 3A29D348
   type: hysteria2
-  server: promo.betust.net
-  port: 443
+  server: 172.87.24.53
+  port: 8443
   skip-cert-verify: true
   sni: ''
-  password: d4ca9415f0eac7897472e1e5b86d2e96
-- name: ZZ · SS · au1rxx-clash · 14EE9351
+  password: fce629d692a7b1ad71a17dae29d8b3c6
+- name: ZZ · SS · au1rxx-clash · 39EFAB9A
   type: ss
-  server: 38.128.66.32
-  port: 19999
-  cipher: aes-256-gcm
+  server: 107.151.182.197
+  port: 8080
+  cipher: rc4-md5
   udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · TROJAN · au1rxx-clash · 5AE94C7B
+  password: 14fFPrbezE3HDZzsMOr6
+- name: ZZ · TROJAN · au1rxx-clash · BCE337EE
   type: trojan
-  server: 94.177.131.173
+  server: logical-kodiak.otter826.click
   port: 443
-  skip-cert-verify: true
+  skip-cert-verify: false
   sni: logical-kodiak.otter826.click
   udp: true
   password: UX82473651
@@ -179,38 +176,38 @@ proxies:
   servername: www.cloudflare.com
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · 8EE9A437
+- name: ZZ · VMESS · au1rxx-clash · B62E9ED1
   type: vmess
-  server: 38.128.66.212
+  server: 38.64.138.187
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   network: tcp
-  servername: ''
-  skip-cert-verify: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
   tls: true
   udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 3A29D348
+- name: ZZ · HYSTERIA2 · au1rxx-clash · BCE0BD82
   type: hysteria2
-  server: 172.87.24.53
-  port: 8443
+  server: 103.115.109.49
+  port: 443
   skip-cert-verify: true
-  sni: ''
-  password: fce629d692a7b1ad71a17dae29d8b3c6
-- name: ZZ · SS · au1rxx-clash · A7EAE2E5
+  sni: https%253a%252f%252ft.me%252foneclickvpnkeys
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: ZZ · SS · au1rxx-clash · 7EC51CFB
   type: ss
-  server: 137.184.174.93
-  port: 8080
-  cipher: rc4-md5
+  server: 95.215.201.18
+  port: 19999
+  cipher: aes-256-gcm
   udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: ZZ · TROJAN · au1rxx-clash · 5976A531
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · TROJAN · au1rxx-clash · BB6B1C10
   type: trojan
-  server: 94.177.131.173
+  server: logical-kodiak.otter826.click
   port: 443
   skip-cert-verify: false
-  sni: logical-kodiak.otter826.click
+  sni: ''
   udp: true
   password: UX82473651
 - name: ZZ · VLESS · au1rxx-clash · 96D0F3F0
@@ -227,40 +224,88 @@ proxies:
   servername: aws.amazon.com
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · F3947628
+- name: ZZ · VMESS · au1rxx-clash · 547D57D0
   type: vmess
-  server: 38.64.138.187
+  server: 38.128.66.212
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   network: tcp
-  servername: xmfhlpy.com
+  servername: 38.128.66.212
   skip-cert-verify: true
   tls: true
   udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 04A253FD
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 275C8A96
+  type: hysteria2
+  server: 160.187.100.109
+  port: 443
+  skip-cert-verify: true
+  sni: "off"
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: ZZ · SS · au1rxx-clash · 54E01726
+  type: ss
+  server: 173.244.56.6
+  port: 443
+  cipher: aes-128-gcm
+  udp: true
+  password: shadowsocks
+- name: ZZ · TROJAN · au1rxx-clash · 8D366202
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  skip-cert-verify: true
+  sni: faithful-lemming.otter826.click
+  udp: true
+  password: UX82473651
+- name: ZZ · VLESS · au1rxx-clash · 2BF4986F
+  type: vless
+  server: 38.121.43.108
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: cloudflare.com
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · 4354FF42
+  type: vmess
+  server: 38.128.66.249
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: 38.128.66.249
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 4965B4FF
   type: hysteria2
   server: 103.115.109.49
   port: 443
   skip-cert-verify: true
-  sni: https%3a%2f%2ft.me%2fwangcai2%f0%9f%87%a8%f0%9f%87%b3
+  sni: https://t.me/oneclickvpnkeys
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 0DCA4AC8
+- name: ZZ · SS · au1rxx-clash · 36E80422
   type: ss
-  server: 38.121.43.225
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · TROJAN · au1rxx-clash · BCE337EE
-  type: trojan
-  server: logical-kodiak.otter826.click
+  server: 173.244.56.9
   port: 443
-  skip-cert-verify: false
-  sni: logical-kodiak.otter826.click
+  cipher: aes-128-gcm
   udp: true
-  password: UX82473651
+  password: shadowsocks
+- name: ZZ · TROJAN · au1rxx-clash · 96EB394E
+  type: trojan
+  server: 217.217.222.230
+  port: 20003
+  skip-cert-verify: true
+  sni: hk.catxstar.com
+  udp: true
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
 - name: ZZ · VLESS · au1rxx-clash · 0E20388D
   type: vless
   server: 38.121.43.102
@@ -287,50 +332,100 @@ proxies:
   skip-cert-verify: false
   tls: true
   udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · BCE0BD82
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 92694B42
   type: hysteria2
-  server: 103.115.109.49
-  port: 443
+  server: 132.226.226.189
+  port: 50160
   skip-cert-verify: true
-  sni: https%253a%252f%252ft.me%252foneclickvpnkeys
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 1197501F
+  sni: 132.226.226.189
+  password: 1671a252e2a97dc2bda4e515475931da
+- name: ZZ · SS · au1rxx-clash · 1D7AB6BC
   type: ss
-  server: 38.22.17.219
+  server: 38.64.138.135
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · TROJAN · au1rxx-clash · BB6B1C10
+- name: ZZ · TROJAN · au1rxx-clash · FE34C275
   type: trojan
-  server: logical-kodiak.otter826.click
-  port: 443
+  server: 217.217.222.230
+  port: 20003
   skip-cert-verify: false
-  sni: ''
+  sni: hk.catxstar.com
   udp: true
-  password: UX82473651
-- name: ZZ · VLESS · au1rxx-clash · 8C1AB539
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: ZZ · VLESS · au1rxx-clash · 0DDF77AF
   type: vless
-  server: 38.91.101.196
+  server: 38.121.43.102
   port: 52014
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   flow: xtls-rprx-vision
   network: tcp
   servername: cloudflare.com
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · D066869A
+- name: ZZ · VMESS · au1rxx-clash · 325433F4
   type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 162.251.60.97
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: raw
+  network: tcp
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · A0240179
+  type: hysteria2
+  server: 160.187.100.109
+  port: 443
+  skip-cert-verify: true
+  sni: 160.187.100.109
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: ZZ · SS · au1rxx-clash · 484BF5E6
+  type: ss
+  server: 79.110.53.169
+  port: 8080
+  cipher: rc4-md5
+  udp: true
+  password: 14fFPrbezE3HDZzsMOr6
+- name: ZZ · TROJAN · au1rxx-clash · 49CF7E06
+  type: trojan
+  server: 87.121.33.206
+  port: 443
+  skip-cert-verify: true
+  sni: inviting-serval.otter826.click
+  udp: true
+  password: UX82473651
+- name: ZZ · VLESS · au1rxx-clash · 0CB7F469
+  type: vless
+  server: 66.70.179.198
+  port: 2053
+  reality-opts:
+    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
+    short-id: d9706edfd06bbdd1
+  uuid: 54e63e71-e69e-4955-ad51-20b8dcb23587
+  client-fingerprint: firefox
+  network: tcp
+  servername: www.google.com
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · 8EE9A437
+  type: vmess
+  server: 38.128.66.212
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: ''
+  skip-cert-verify: true
+  tls: true
   udp: true
 - name: ZZ · HYSTERIA2 · au1rxx-clash · 06775C36
   type: hysteria2
@@ -339,24 +434,24 @@ proxies:
   skip-cert-verify: true
   sni: https://t.me/wangcai2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 539FC49C
+- name: ZZ · SS · au1rxx-clash · 0DCA4AC8
   type: ss
-  server: 167.88.63.39
+  server: 38.121.43.225
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · TROJAN · au1rxx-clash · 01323A8D
+- name: ZZ · TROJAN · au1rxx-clash · D6DFE4F9
   type: trojan
-  server: inviting-serval.otter826.click
+  server: liked-doe.otter826.click
   port: 443
-  skip-cert-verify: true
-  sni: inviting-serval.otter826.click
+  skip-cert-verify: false
+  sni: ''
   udp: true
   password: UX82473651
-- name: ZZ · VLESS · au1rxx-clash · 837F20BF
+- name: ZZ · VLESS · au1rxx-clash · 01258137
   type: vless
-  server: 38.91.101.135
+  server: 38.121.43.108
   port: 52014
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
@@ -368,35 +463,35 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · 4F3491D8
+- name: ZZ · VMESS · au1rxx-clash · 66083658
   type: vmess
-  server: 38.128.66.241
+  server: 38.128.66.212
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   network: tcp
-  servername: xmfhlpy.com
+  servername: <nil>
   skip-cert-verify: true
   tls: true
   udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · A9140E9C
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 8364A8BB
   type: hysteria2
-  server: 103.115.109.49
-  port: 443
+  server: 132.226.226.189
+  port: 50160
   skip-cert-verify: true
-  sni: https%3a%2f%2ft.me%2fwangcai2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 9033B61B
+  sni: ''
+  password: 1671a252e2a97dc2bda4e515475931da
+- name: ZZ · SS · au1rxx-clash · 539FC49C
   type: ss
-  server: 193.151.163.18
+  server: 167.88.63.39
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · TROJAN · au1rxx-clash · 49CF7E06
+- name: ZZ · TROJAN · au1rxx-clash · 01323A8D
   type: trojan
-  server: 87.121.33.206
+  server: inviting-serval.otter826.click
   port: 443
   skip-cert-verify: true
   sni: inviting-serval.otter826.click
@@ -416,54 +511,9 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · 8AB9BCE1
+- name: ZZ · VMESS · au1rxx-clash · F3947628
   type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 81B61EC2
-  type: hysteria2
-  server: 160.187.100.109
-  port: 443
-  skip-cert-verify: true
-  sni: 127.0.0.1
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 9156C670
-  type: ss
-  server: 185.230.230.18
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · TROJAN · au1rxx-clash · F8B03D37
-  type: trojan
-  server: 87.121.33.206
-  port: 443
-  skip-cert-verify: false
-  sni: inviting-serval.otter826.click
-  udp: true
-  password: UX82473651
-- name: ZZ · VLESS · au1rxx-clash · 876753F9
-  type: vless
-  server: 149.40.57.135
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-  network: raw
-  servername: cloudflare.com
-  tls: true
-  udp: true
-- name: ZZ · VMESS · au1rxx-clash · 6B1A7602
-  type: vmess
-  server: 162.251.61.46
+  server: 38.64.138.187
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -473,68 +523,23 @@ proxies:
   skip-cert-verify: true
   tls: true
   udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · A0240179
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 9BB95B66
   type: hysteria2
-  server: 160.187.100.109
+  server: 103.115.109.49
   port: 443
   skip-cert-verify: true
-  sni: 160.187.100.109
+  sni: t.me
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 941DF84B
+- name: ZZ · SS · au1rxx-clash · 1197501F
   type: ss
-  server: 108.181.133.138
-  port: 443
-  cipher: chacha20-ietf-poly1305
+  server: 38.22.17.219
+  port: 19999
+  cipher: aes-256-gcm
   udp: true
-  password: H12pAAJYL
-- name: ZZ · TROJAN · au1rxx-clash · D21C2009
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · TROJAN · au1rxx-clash · F8B03D37
   type: trojan
-  server: glad-mallard.otter826.click
-  port: 443
-  skip-cert-verify: true
-  sni: glad-mallard.otter826.click
-  udp: true
-  password: UX82473651
-- name: ZZ · VLESS · au1rxx-clash · 01258137
-  type: vless
-  server: 38.121.43.108
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  udp: true
-- name: ZZ · VMESS · au1rxx-clash · AF16F820
-  type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 275C8A96
-  type: hysteria2
-  server: 160.187.100.109
-  port: 443
-  skip-cert-verify: true
-  sni: "off"
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 154FFA49
-  type: ss
-  server: 23.251.121.242
-  port: 8080
-  cipher: rc4-md5
-  udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: ZZ · TROJAN · au1rxx-clash · FB3C3949
-  type: trojan
-  server: inviting-serval.otter826.click
+  server: 87.121.33.206
   port: 443
   skip-cert-verify: false
   sni: inviting-serval.otter826.click
@@ -554,86 +559,38 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · B62E9ED1
+- name: ZZ · VMESS · au1rxx-clash · DCF7399C
   type: vmess
-  server: 38.64.138.187
+  server: 38.64.138.135
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: tcp
+  network: raw
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
   udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 9BB95B66
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 17ACF2B5
   type: hysteria2
-  server: 103.115.109.49
+  server: vpn-tw-002.fastervpn.world
   port: 443
   skip-cert-verify: true
-  sni: t.me
+  sni: 127.0.0.1
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 59C47067
+- name: ZZ · SS · au1rxx-clash · 3FD1730D
   type: ss
-  server: 107.151.182.253
-  port: 8080
-  cipher: rc4-md5
+  server: 67.220.73.247
+  port: 443
+  cipher: chacha20-ietf-poly1305
   udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: ZZ · TROJAN · au1rxx-clash · FC9E3F6E
+  password: DGjtV63aPW3E
+- name: ZZ · TROJAN · au1rxx-clash · D21C2009
   type: trojan
-  server: 87.121.33.34
+  server: glad-mallard.otter826.click
   port: 443
   skip-cert-verify: true
-  sni: liked-doe.otter826.click
-  udp: true
-  password: UX82473651
-- name: ZZ · VLESS · au1rxx-clash · 58D71A29
-  type: vless
-  server: 179.254.94.184
-  port: 443
-  reality-opts:
-    public-key: q49v36UVMNsNION3nn-cQU6_8VwgM_psm1s5z7XVaWc
-    short-id: e6052385636f0700
-  uuid: 2f12e5b5-6ce7-47ab-88b9-6110c1a3fc60
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: www.bing.com
-  tls: true
-  udp: true
-- name: ZZ · VMESS · au1rxx-clash · 079EE65E
-  type: vmess
-  server: 38.128.66.249
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  servername: ''
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 1916F2BD
-  type: hysteria2
-  server: 202.146.222.89
-  port: 443
-  skip-cert-verify: true
-  sni: https%253a%252f%252ft.me%252fclashv8%25f0%259f%2587%25a8%25f0%259f%2587%25b3
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 6349007E
-  type: ss
-  server: 38.143.66.146
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · TROJAN · au1rxx-clash · D6DFE4F9
-  type: trojan
-  server: liked-doe.otter826.click
-  port: 443
-  skip-cert-verify: false
-  sni: ''
+  sni: glad-mallard.otter826.click
   udp: true
   password: UX82473651
 - name: ZZ · VLESS · au1rxx-clash · 1F0F5CFB
@@ -650,12 +607,382 @@ proxies:
   servername: fuck.rkn
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · B8BE966B
+- name: ZZ · VMESS · au1rxx-clash · 0E6FE5C2
   type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 38.22.17.197
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
+  network: tcp
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · A210AC94
+  type: hysteria2
+  server: promo.betust.net
+  port: 443
+  skip-cert-verify: true
+  sni: ''
+  password: d4ca9415f0eac7897472e1e5b86d2e96
+- name: ZZ · SS · au1rxx-clash · 9156C670
+  type: ss
+  server: 185.230.230.18
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · TROJAN · au1rxx-clash · FB3C3949
+  type: trojan
+  server: inviting-serval.otter826.click
+  port: 443
+  skip-cert-verify: false
+  sni: inviting-serval.otter826.click
+  udp: true
+  password: UX82473651
+- name: ZZ · VLESS · au1rxx-clash · 36171A7C
+  type: vless
+  server: 45.80.215.8
+  port: 443
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  network: tcp
+  servername: kuruish.org
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · D5FF0454
+  type: vmess
+  server: 167.88.63.99
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: ''
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 697684F6
+  type: hysteria2
+  server: 62.210.7.139
+  port: 60111
+  skip-cert-verify: true
+  sni: www.bing.com
+  password: github.com/Alvin9999-newpac/fanqiang
+- name: ZZ · SS · au1rxx-clash · A7EAE2E5
+  type: ss
+  server: 137.184.174.93
+  port: 8080
+  cipher: rc4-md5
+  udp: true
+  password: 14fFPrbezE3HDZzsMOr6
+- name: ZZ · TROJAN · au1rxx-clash · 2637F594
+  type: trojan
+  server: liked-doe.otter826.click
+  port: 443
+  skip-cert-verify: true
+  sni: liked-doe.otter826.click
+  udp: true
+  password: UX82473651
+- name: ZZ · VLESS · au1rxx-clash · 2ACA6767
+  type: vless
+  server: edge.bookmai.com
+  port: 443
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+    short-id: ''
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: mother-earth.fyi
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · A0E3A1FF
+  type: vmess
+  server: 38.22.17.251
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: ''
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 3358E5E1
+  type: hysteria2
+  server: 128.254.186.82
+  port: 13337
+  skip-cert-verify: true
+  sni: 128.254.186.82
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+- name: ZZ · SS · au1rxx-clash · 3B4544F2
+  type: ss
+  server: 138.199.43.159
+  port: 8080
+  cipher: rc4-md5
+  udp: true
+  password: 14fFPrbezE3HDZzsMOr6
+- name: ZZ · TROJAN · au1rxx-clash · EA1DB568
+  type: trojan
+  server: 157.254.38.210
+  port: 20003
+  skip-cert-verify: true
+  sni: hk.catxstar.com
+  udp: true
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: ZZ · VLESS · au1rxx-clash · 0EFFAC5B
+  type: vless
+  server: 86.54.28.75
+  port: 443
+  reality-opts:
+    public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
+    short-id: 1d86d17709852910
+  uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
   network: raw
+  servername: www.apple.com
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · C2427DED
+  type: vmess
+  server: 167.88.63.47
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: 167.88.63.47
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 23141D23
+  type: hysteria2
+  server: 13.36.234.11
+  port: 443
+  skip-cert-verify: true
+  sni: vpn-fr-001.fastervpn.world
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: ZZ · SS · au1rxx-clash · 0492CFA1
+  type: ss
+  server: 149.40.57.138
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · TROJAN · au1rxx-clash · C1470351
+  type: trojan
+  server: 185.14.47.138
+  port: 443
+  skip-cert-verify: false
+  sni: peaceful-lamprey.otter826.click
+  udp: true
+  password: UX82473651
+- name: ZZ · VLESS · au1rxx-clash · 13C12B70
+  type: vless
+  server: 86.54.28.75
+  port: 443
+  reality-opts:
+    public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
+    short-id: 1d86d17709852910
+  uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: www.apple.com
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · CFD41E29
+  type: vmess
+  server: 167.88.63.47
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: ''
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · B65B3892
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%3a%2f%2ft.me%2fwangcai2%c3%bc%c3%a1
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: ZZ · SS · au1rxx-clash · 222C7F43
+  type: ss
+  server: 38.91.107.57
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · TROJAN · au1rxx-clash · 2FE9986B
+  type: trojan
+  server: 185.14.47.138
+  port: 443
+  skip-cert-verify: true
+  sni: peaceful-lamprey.otter826.click
+  udp: true
+  password: UX82473651
+- name: ZZ · VLESS · au1rxx-clash · 39EA9758
+  type: vless
+  server: 38.91.101.196
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: ios
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: cloudflare.com
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · 5ADBCD2E
+  type: vmess
+  server: 172.111.38.246
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: 172.111.38.246
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 739B4953
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https://t.me/wangcai2üá®üá≥
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: ZZ · SS · au1rxx-clash · 7F7B021E
+  type: ss
+  server: 193.151.160.9
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · TROJAN · au1rxx-clash · 55A20594
+  type: trojan
+  server: 38.80.191.149
+  port: 8444
+  skip-cert-verify: true
+  sni: www.tesla.com
+  udp: true
+  password: GangUs2026Tr0jan
+- name: ZZ · VLESS · au1rxx-clash · 17A4C6F2
+  type: vless
+  server: 163.128.98.245
+  port: 443
+  reality-opts:
+    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+    short-id: f85930b7b7fd1b57
+  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: www.apple.com
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · EFCFB8F1
+  type: vmess
+  server: 167.88.63.99
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 1916F2BD
+  type: hysteria2
+  server: 202.146.222.89
+  port: 443
+  skip-cert-verify: true
+  sni: https%253a%252f%252ft.me%252fclashv8%25f0%259f%2587%25a8%25f0%259f%2587%25b3
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: US · SS · clashmeta · B3491EAE
+  type: ss
+  server: 138.199.42.68
+  port: 8080
+  cipher: rc4-md5
+  udp: true
+  password: 14fFPrbezE3HDZzsMOr6
+- name: ZZ · TROJAN · au1rxx-clash · 262AFFE0
+  type: trojan
+  server: logical-kodiak.otter826.click
+  port: 443
+  skip-cert-verify: true
+  sni: ''
+  udp: true
+  password: UX82473651
+- name: ZZ · VLESS · au1rxx-clash · 15A4AFF7
+  type: vless
+  server: 103.106.229.177
+  port: 21003
+  reality-opts:
+    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
+    short-id: f3602a3a1cf928b7
+  uuid: 67952583-8572-42e1-943d-0602794f885b
+  client-fingerprint: firefox
+  network: tcp
+  servername: www.cloudflare.com
+  tls: true
+  udp: true
+- name: ZZ · VMESS · au1rxx-clash · ACFBD2E4
+  type: vmess
+  server: 172.111.36.147
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: ''
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 18DD8C5D
+  type: hysteria2
+  server: 128.254.186.163
+  port: 13337
+  skip-cert-verify: true
+  sni: mother-earth.fyi
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+- name: ZZ · SS · au1rxx-clash · 320CFFF0
+  type: ss
+  server: 151.241.19.36
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · TROJAN · au1rxx-clash · 7728A489
+  type: trojan
+  server: 217.217.222.230
+  port: 20003
+  skip-cert-verify: true
+  sni: 217.217.222.230
+  udp: true
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: ZZ · VLESS · au1rxx-clash · 837F20BF
+  type: vless
+  server: 38.91.101.135
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: random
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: cloudflare.com
+  tls: true
   udp: true
