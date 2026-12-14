@@ -1,17 +1,28 @@
 proxies:
-- name: RU · HYSTERIA2 · kooker · C352A29F
-  type: hysteria2
-  server: 103.88.243.142
-  port: 11592
-  down: ''
-  fingerprint: ''
-  obfs: ''
-  obfs-password: ''
+- name: US · HTTP · kooker · 2F5D313D
+  type: http
+  server: 172.64.68.89
+  port: 443
   skip-cert-verify: true
-  sni: srv-17e124.21freedom.net
-  up: ''
-  password: 41edb44c8e
-- name: US · TUIC · kooker · E97E8350
+  tls: true
+- name: US · HYSTERIA · kooker · E4B9F6F9
+  type: hysteria
+  server: 198.200.57.142
+  port: 22335
+  alpn:
+  - h3
+  down: '55'
+  skip-cert-verify: true
+  up: '11'
+  x-toolall-mihomo: true
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+- name: SG · SOCKS5 · kooker · BD1C512D
+  type: socks5
+  server: 66.80.2.252
+  port: 62000
+  username: usereb7d
+  password: c0a34a
+- name: US · TUIC · kooker · 373B8149
   type: tuic
   server: 198.247.70.193
   port: 33556
@@ -19,8 +30,638 @@ proxies:
   alpn:
   - h3
   congestion-controller: bbr
+  disable-sni: false
+  reduce-rtt: false
+  request-timeout: 0
+  skip-cert-verify: true
   sni: quick2.634570.xyz
-  udp: true
   udp-relay-mode: native
+  x-toolall-mihomo: true
   version: 5
   password: alvin9999.com
+- name: US · VLESS · kooker · 4551980B
+  type: vless
+  server: 153.56.230.6
+  port: 443
+  reality-opts:
+    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
+    short-id: bd8f712209a9c283
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  client-fingerprint: edge
+  grpc-opts:
+    grpc-service-name: 99f2107b03f8
+  network: grpc
+  tls: true
+  x-toolall-mihomo: true
+  servername: 0592efg.us8.h1clayd.click
+- name: US · HTTP · kooker · 3C461D6F
+  type: http
+  server: 172.64.69.89
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: FR · HYSTERIA · kooker · 75ED90E2
+  type: hysteria
+  server: 62.210.70.191
+  port: 24667
+  alpn:
+  - h3
+  down: 55 Mbps
+  protocol: udp
+  skip-cert-verify: true
+  sni: bing.com
+  up: 11 Mbps
+  x-toolall-mihomo: true
+  auth-str: dongtaiwang.com
+- name: ID · SOCKS5 · kooker · 95652E00
+  type: socks5
+  server: 202.155.99.222
+  port: 62000
+  username: gebHTLF6
+  password: APJ7RmY9
+- name: US · VLESS · kooker · D25FBFF6
+  type: vless
+  server: 204.138.145.163
+  port: 443
+  reality-opts:
+    public-key: SkR5Vn9gdkPsr7MInaC9rkAaJz57VeGN4U2AgXaol0s
+    short-id: 296654cee8d6832e
+  uuid: 9e92bb57-2332-4c30-bb97-f269a94e53a3
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  tls: true
+  x-toolall-mihomo: true
+  servername: www.microsoft.com
+- name: US · HTTP · kooker · 9F7480FA
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  username: brd-customer-hl_72555e2c-zone-isp_proxy1-ip-185.97.1.79
+  password: jxheu7wm7uyi
+- name: TH · SOCKS5 · kooker · 8220BE61
+  type: socks5
+  server: 87.84.49.206
+  port: 62000
+  username: ks878449260d
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+- name: ZZ · VLESS · kooker · 3608281D
+  type: vless
+  server: 187.55.160.179
+  port: 443
+  uuid: 64823d63-d6d6-4d49-8e21-980bf0a029e1
+  alpn:
+  - h2
+  client-fingerprint: qq
+  grpc-opts:
+    grpc-service-name: lqf494l6wg00q71y
+  network: grpc
+  servername: alder-fen.cdn.cachefleet.com
+  tls: true
+  x-toolall-mihomo: true
+- name: US · HTTP · kooker · 97AC6672
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  tls: true
+  sni: brd.superproxy.io
+  username: brd-customer-hl_2285d03b-zone-isp_proxy1-ip-178.171.7.163
+  password: 467ze9ytmwif
+- name: TH · SOCKS5 · kooker · 5D541214
+  type: socks5
+  server: 87.84.49.245
+  port: 62000
+  username: ks878449260d
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+- name: DE · VLESS · kooker · 15FD6BD5
+  type: vless
+  server: de9.hagrid-connected.com
+  port: 443
+  uuid: 27edfb48-0339-4158-a0d3-049878f1958c
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  network: tcp
+  tls: true
+  x-toolall-mihomo: true
+  servername: de9.hagrid-connected.com
+- name: US · HTTP · kooker · 56B53A1E
+  type: http
+  server: 149.88.21.129
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: ''
+  password: ''
+- name: TH · SOCKS5 · kooker · 0CBFD6AD
+  type: socks5
+  server: 151.246.109.86
+  port: 42000
+  username: AJ3d9gJw
+  password: 1pB7HV6u
+- name: LV · VLESS · kooker · EA6BEFED
+  type: vless
+  server: 196.240.6.122
+  port: 443
+  uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
+  client-fingerprint: chrome
+  encryption: none
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    mode: auto
+    path: /lv
+  xudp: true
+  servername: 96c7d0b7.ferrin.uk
+- name: US · HTTP · kooker · 827AB15F
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  tls: true
+  sni: brd.superproxy.io
+  username: brd-customer-hl_94473ed3-zone-isp_proxy1-ip-158.46.220.243
+  password: s0db5jqmtge0
+- name: TH · SOCKS5 · kooker · 4B224469
+  type: socks5
+  server: 87.84.49.140
+  port: 62000
+  username: ks878449260d
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+- name: ES · VLESS · kooker · 385A7A06
+  type: vless
+  server: 35752dr.es1.hopnode.icu
+  port: 25330
+  reality-opts:
+    public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
+    short-id: d5ecb7f638c7d229
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  tls: true
+  udp: true
+  xudp: true
+  servername: 35752dr.es1.hopnode.icu
+- name: US · HTTP · kooker · 12C02A50
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  tls: true
+  sni: brd.superproxy.io
+  username: brd-customer-hl_609ff5c8-zone-isp_proxy1-ip-178.171.48.4
+  password: r8rv5cfp013l
+- name: MX · SOCKS5 · kooker · E51736C2
+  type: socks5
+  server: 144.225.47.106
+  port: 42000
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  udp: true
+  x-toolall-mihomo: true
+  username: DJy1T0dt
+  password: sZnD8GTz
+- name: NL · VLESS · kooker · C52445F2
+  type: vless
+  server: hyz.napsternetx.ir
+  port: 1017
+  uuid: 7030e9ae-7ede-4dad-afa3-8759846c8001
+  encryption: mlkem768x25519plus.native.0rtt.8GwGC7WG74F4K3o8FQBE7jMw1WpHWF4jN_GQTKpmex8
+  network: xhttp
+  udp: true
+  xhttp-opts:
+    host: skyroom.online
+    mode: stream-up
+    path: /assets
+  xudp: true
+- name: US · HTTP · kooker · 646AED90
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  sni: brd.superproxy.io
+  tls: true
+  username: brd-customer-hl_9221adb1-zone-isp_proxy1-ip-158.46.217.42
+  password: d0rfia3gczd6
+- name: KR · SOCKS5 · kooker · 403B48A1
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+- name: RU · VLESS · kooker · 533E0AEA
+  type: vless
+  server: 80.66.79.158
+  port: 443
+  reality-opts:
+    public-key: Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24
+    short-id: ec25ece1e3a2ca63
+  uuid: 70dbe40d-1974-49ab-a293-cf6063298321
+  client-fingerprint: firefox
+  network: tcp
+  servername: 90ac46t.msk1.safetunn.shop
+  tls: true
+  x-toolall-mihomo: true
+- name: US · HTTP · kooker · DCE9912C
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  tls: true
+  sni: brd.superproxy.io
+  username: brd-customer-hl_798982fb-zone-isp_proxy1-ip-46.202.48.27
+  password: 17rv2wmf17q7
+- name: HK · SOCKS5 · kooker · 5CC06D2A
+  type: socks5
+  server: 8.210.222.7
+  port: 6666
+  username: '6666'
+  password: '6666'
+- name: US · VLESS · kooker · 625EDFCE
+  type: vless
+  server: 153.56.230.6
+  port: 443
+  reality-opts:
+    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
+    short-id: bd8f712209a9c283
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  client-fingerprint: edge
+  grpc-opts:
+    grpc-service-name: 99f2107b03f8
+  network: grpc
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  servername: 0592efg.us8.h1clayd.click
+- name: US · HTTP · kooker · AA7FEDE8
+  type: http
+  server: brd.superproxy.io
+  port: 44445
+  sni: brd.superproxy.io
+  tls: true
+  username: brd-customer-hl_2001fd84-zone-isp_proxy1-ip-158.46.196.41
+  password: zy2hmqcbqn3e
+- name: ID · SOCKS5 · kooker · D9899A50
+  type: socks5
+  server: 198.87.102.86
+  port: 62000
+  username: Q7rN4d2S
+  password: KzL82W3E
+- name: TR · VLESS · kooker · C081FFD5
+  type: vless
+  server: 01--ir.napsternetx.ir
+  port: 1014
+  uuid: 0a7b0365-cf6e-4f19-8938-ec7cf8d1330c
+  encryption: mlkem768x25519plus.native.0rtt.R9j5g75DV8zcpqID3zCuG7yb1frQjYlt0UC5a_fwTRA
+  network: xhttp
+  udp: true
+  xhttp-opts:
+    host: skyroom.online
+    mode: stream-up
+    path: /assets
+  xudp: true
+- name: US · HTTP · kooker · 1AE4B6F6
+  type: http
+  server: 138.199.35.197
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: ''
+  password: ''
+- name: TH · SOCKS5 · kooker · 93362691
+  type: socks5
+  server: 103.14.164.30
+  port: 42000
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: TR · VLESS · kooker · FF4B91E9
+  type: vless
+  server: 01--ir.napsternetx.ir
+  port: 1014
+  uuid: 7030e9ae-7ede-4dad-afa3-8759846c8001
+  encryption: mlkem768x25519plus.native.0rtt.R9j5g75DV8zcpqID3zCuG7yb1frQjYlt0UC5a_fwTRA
+  network: xhttp
+  udp: true
+  xhttp-opts:
+    host: skyroom.online
+    mode: stream-up
+    path: /assets
+  xudp: true
+- name: NL · HTTP · kooker · 80E80B75
+  type: http
+  server: 51.159.225.196
+  port: 23856
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: ''
+  password: ''
+- name: TH · SOCKS5 · kooker · BF46A302
+  type: socks5
+  server: 103.14.164.126
+  port: 42000
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: FR · VLESS · kooker · 1AA85D1B
+  type: vless
+  server: dubai.napsternetx.ir
+  port: 1008
+  uuid: 7030e9ae-7ede-4dad-afa3-8759846c8001
+  encryption: mlkem768x25519plus.native.0rtt.jOnqKdLsSsMpXQpkEbGs6N6-g9vnQRjd1rKFOWMpJSs
+  network: xhttp
+  udp: true
+  xhttp-opts:
+    host: cafeariel.ir
+    mode: stream-up
+    path: /assets
+  xudp: true
+- name: NL · HTTP · kooker · 70AC6149
+  type: http
+  server: 84.17.47.124
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: TH · SOCKS5 · kooker · 314DCF7D
+  type: socks5
+  server: 103.13.213.185
+  port: 42000
+  username: usercd7b
+  password: 7b2958
+- name: RU · VLESS · kooker · 7A04CE57
+  type: vless
+  server: 80.66.79.158
+  port: 443
+  reality-opts:
+    public-key: Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24
+    short-id: ec25ece1e3a2ca63
+  uuid: 70dbe40d-1974-49ab-a293-cf6063298321
+  client-fingerprint: firefox
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  network: tcp
+  servername: 90ac46t.msk1.safetunn.shop
+- name: NL · HTTP · kooker · 513A1027
+  type: http
+  server: 149.36.51.129
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: ''
+  password: ''
+- name: TH · SOCKS5 · kooker · E18A2647
+  type: socks5
+  server: 102.129.139.224
+  port: 42000
+  username: 6ymFhLgB
+  password: wJEDdr08
+- name: TR · VLESS · kooker · 31FE80C8
+  type: vless
+  server: 6eceedt.tr2.safetunn.shop
+  port: 443
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  network: tcp
+  packet-encoding: xudp
+  servername: 6eceedt.tr2.safetunn.shop
+  tls: true
+  x-toolall-mihomo: true
+- name: NL · HTTP · kooker · 71650DCF
+  type: http
+  server: 84.17.47.150
+  port: 9002
+  skip-cert-verify: true
+  sni: 84.17.47.150
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: VN · SOCKS5 · kooker · FCC3C52B
+  type: socks5
+  server: 103.184.113.236
+  port: 62000
+  username: qT46DZLv
+  password: jHsK2gqs
+- name: SE · VLESS · kooker · 4F434720
+  type: vless
+  server: se2.h1cloud.net
+  port: 25197
+  reality-opts:
+    public-key: -QaVWObsnxBPIZ1FGPjg1dytH4SX1mmN9u3zfNTvcAI
+    short-id: 0e42f92eaceaebd1
+  uuid: eb49d7c0-b97f-470a-86eb-323587467980
+  client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  network: tcp
+  tls: true
+  udp: true
+  xudp: true
+  servername: cdn-se.floweb.club
+- name: NL · HTTP · kooker · 6A098537
+  type: http
+  server: 84.17.47.124
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  username: "null"
+  password: "null"
+- name: JP · SOCKS5 · kooker · CA9CB07B
+  type: socks5
+  server: 103.248.150.166
+  port: 42000
+  username: x0dM1dTw
+  password: ZWCdC3C1
+- name: SG · VLESS · kooker · F65B58FF
+  type: vless
+  server: 66.90.116.78
+  port: 443
+  reality-opts:
+    public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I
+    short-id: e148f71a25c7f167
+  uuid: 29fa207c-e157-4aac-b0fb-1eda28031788
+  client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  network: tcp
+  tls: true
+  udp: true
+  xudp: true
+  servername: www.apple.com
+- name: NL · HTTP · kooker · A9A5424E
+  type: http
+  server: 84.17.47.125
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: NL · HTTP · kooker · CFD27840
+  type: http
+  server: 84.17.47.147
+  port: 9002
+  skip-cert-verify: true
+  sni: 84.17.47.147
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: "null"
+  password: "null"
+- name: NL · HTTP · kooker · 4BBFE8A8
+  type: http
+  server: 84.17.47.149
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  password: None
+- name: BE · HTTP · kooker · 570D23B5
+  type: http
+  server: 146.70.123.98
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: NL · HTTP · kooker · 4E2C0AEF
+  type: http
+  server: 84.17.47.147
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: "null"
+  password: "null"
+- name: NL · HTTP · kooker · 5EE9437B
+  type: http
+  server: 84.17.47.123
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  password: None
+- name: NL · HTTP · kooker · AB278169
+  type: http
+  server: 51.159.225.197
+  port: 19362
+  skip-cert-verify: true
+  sni: 51.159.225.197
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: "null"
+  password: "null"
+- name: NL · HTTP · kooker · 0BB8A25C
+  type: http
+  server: 84.17.47.148
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: "null"
+  password: "null"
+- name: DE · HTTP · kooker · 1D1CB8FA
+  type: http
+  server: 149.36.50.1
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  password: None
+- name: NL · HTTP · kooker · 5C6DB148
+  type: http
+  server: 84.17.47.146
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  username: "null"
+  password: "null"
+- name: FR · HTTP · kooker · F0BF4A20
+  type: http
+  server: 87.98.174.157
+  port: 6103
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: DE · HTTP · kooker · A1C01CE0
+  type: http
+  server: 158.173.154.5
+  port: 9002
+  skip-cert-verify: true
+  sni: 158.173.154.5
+  tls: true
+  username: "null"
+  password: "null"
+- name: DE · HTTP · kooker · 0DCDB22B
+  type: http
+  server: 158.173.154.4
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+- name: DE · HTTP · kooker · E51ABE70
+  type: http
+  server: 158.173.154.5
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: DE · HTTP · kooker · 8AA92AE8
+  type: http
+  server: 158.173.154.1
+  port: 9002
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: CZ · HTTP · kooker · 723153DE
+  type: http
+  server: 185.216.35.66
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: ''
+  password: ''
+- name: EC · HTTP · kooker · 23137298
+  type: http
+  server: 38.165.231.71
+  port: 9443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+  username: ''
+  password: ''
+- name: CH · HTTP · kooker · CC0DD975
+  type: http
+  server: 149.88.27.33
+  port: 9443
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
