@@ -1,124 +1,63 @@
 proxies:
-- name: ZZ · TROJAN · yudou · FE21A6B3
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
+- name: ZZ · VLESS · yudou · 8453E489
+  type: vless
+  server: 35752dr.es1.hopnode.icu
+  port: 25330
+  reality-opts:
+    public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
+    short-id: d5ecb7f638c7d229
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
   udp: true
   tls: true
-  servername: hk.catxstar.com
-  sni: hk.catxstar.com
+  servername: 35752dr.es1.hopnode.icu
+  sni: 35752dr.es1.hopnode.icu
   skip-cert-verify: false
   client-fingerprint: chrome
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-- name: ZZ · VLESS · yudou · ACF2019C
+- name: ZZ · VMESS · yudou · D739FF7D
+  type: vmess
+  server: saas.sin.fan
+  port: 80
+  uuid: 08d8a02f-115b-484b-8055-14983e4add13
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: 08d8a02f-115b-484b-8055-14983e4add13-vm
+    headers:
+      Host: cf5.634193.xyz
+- name: ZZ · VLESS · yudou · 016D2037
   type: vless
-  server: 76574ct.nl8.h1clayd.click
+  server: u7.0k0.ccwu.cc
   port: 443
-  reality-opts:
-    public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
-    short-id: 2ca59bdc5121f921
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  uuid: ca1c6afd-ec5c-4784-a1c8-9730b9b8d745
   udp: true
   tls: true
-  servername: 76574ct.nl8.h1clayd.click
-  sni: 76574ct.nl8.h1clayd.click
+  servername: u7.0k0.ccwu.cc
+  sni: u7.0k0.ccwu.cc
   skip-cert-verify: false
-  client-fingerprint: random
-- name: ZZ · VLESS · yudou · 4AE0C7A8
-  type: vless
-  server: 196.240.6.122
-  port: 443
-  uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
-  network: xhttp
-  tls: true
-  servername: 96c7d0b7.ferrin.uk
-  client-fingerprint: firefox
-- name: ZZ · VLESS · yudou · 0EC3B38D
-  type: vless
-  server: 3642abt.pl4.hopnode.icu
-  port: 443
-  reality-opts:
-    public-key: oazeMWo_lIaz0vLo2S6it1rBCangfIW6Rw3c3O-LAAo
-    short-id: 1fd40b10222db7e5
-  uuid: 2572194e-39b2-4c45-a0a5-a29d3fb4c722
-  udp: true
-  tls: true
-  servername: 3642abt.pl4.hopnode.icu
-  sni: 3642abt.pl4.hopnode.icu
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: ZZ · VLESS · yudou · 20764D3D
-  type: vless
-  server: 199.19.77.70
-  port: 443
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: da1c91t.es2.hopnode.icu
-  sni: da1c91t.es2.hopnode.icu
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: ZZ · VLESS · yudou · A17723B4
-  type: vless
-  server: 179.254.94.184
-  port: 443
-  reality-opts:
-    public-key: q49v36UVMNsNION3nn-cQU6_8VwgM_psm1s5z7XVaWc
-    short-id: e6052385636f0700
-  uuid: 2f12e5b5-6ce7-47ab-88b9-6110c1a3fc60
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.bing.com
-  sni: www.bing.com
-  skip-cert-verify: false
-  client-fingerprint: random
-- name: ZZ · VLESS · yudou · B7493D69
-  type: vless
-  server: 179.254.166.3
-  port: 443
-  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
-  udp: true
-  tls: true
-  servername: graphregion.cleanfoodshop.org
-  sni: graphregion.cleanfoodshop.org
-  skip-cert-verify: false
-  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-- name: ZZ · VLESS · wzmwayne · 44ABE789
-  type: vless
-  server: 13.141.51.162
-  port: 443
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
+    grpc-service-name: 6ITDJcIE4uVBKjp0J
+- name: ZZ · VMESS · yudou · 50665917
+  type: vmess
+  server: saas.sin.fan
+  port: 80
+  uuid: 08d8a02f-115b-484b-8055-14983e4add13
+  alterId: 0
+  cipher: auto
   udp: true
-  tls: true
-  servername: 55661dt.nl9.hopnode.icu
-  sni: 55661dt.nl9.hopnode.icu
+  tls: false
   skip-cert-verify: false
-  client-fingerprint: firefox
-- name: ZZ · VLESS · yudou · ECECD7E9
-  type: vless
-  server: 76574ct.nl8.h1clayd.click
-  port: 443
-  reality-opts:
-    public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
-    short-id: 2ca59bdc5121f921
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 76574ct.nl8.h1clayd.click
-  sni: 76574ct.nl8.h1clayd.click
-  skip-cert-verify: false
-  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: 08d8a02f-115b-484b-8055-14983e4add13-vm
+    headers:
+      Host: cf5.634193.xyz
 - name: ZZ · VLESS · yudou · 810C2901
   type: vless
   server: g2.0000999.kdns.fr
@@ -136,16 +75,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 7gazuiNlF8Cimx71D7x
-- name: US · TROJAN · clashmeta · C5B32176
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  udp: true
-  tls: true
-  servername: hk.catxstar.com
-  sni: hk.catxstar.com
-  skip-cert-verify: false
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
 - name: ZZ · VLESS · yudou · A5B6BFEA
   type: vless
   server: g1.0000999.kdns.fr
@@ -163,7 +92,219 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 7gazuiNlF8Cimx71D7x
-- name: NL · VLESS · clashmeta · 79E8065C
+- name: ZZ · VLESS · yudou · 7A32DD31
+  type: vless
+  server: u8.0k0.ccwu.cc
+  port: 443
+  uuid: ca1c6afd-ec5c-4784-a1c8-9730b9b8d745
+  udp: true
+  tls: true
+  servername: u8.0k0.ccwu.cc
+  sni: u8.0k0.ccwu.cc
+  skip-cert-verify: false
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 6ITDJcIE4uVBKjp0J
+- name: ZZ · VLESS · yudou · 20764D3D
+  type: vless
+  server: 199.19.77.70
+  port: 443
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: da1c91t.es2.hopnode.icu
+  sni: da1c91t.es2.hopnode.icu
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: ZZ · VLESS · yudou · EBFE85DE
+  type: vless
+  server: 196.240.6.122
+  port: 443
+  uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
+  network: xhttp
+  tls: true
+  servername: 96c7d0b7.ferrin.uk
+  client-fingerprint: firefox
+- name: ZZ · VLESS · yudou · 034F4E48
+  type: vless
+  server: 717252g.nl8.h1clayd.click
+  port: 443
+  reality-opts:
+    public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
+    short-id: d3bd772514c87d28
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  tls: true
+  servername: 717252g.nl8.h1clayd.click
+  sni: 717252g.nl8.h1clayd.click
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 204adda7e3da
+- name: ZZ · VLESS · yudou · 082DD84B
+  type: vless
+  server: y8.00000063.kdns.fr
+  port: 443
+  uuid: 08e0fcf7-5509-4bc8-8dce-d491bf1739f2
+  udp: true
+  tls: true
+  servername: y8.00000063.kdns.fr
+  sni: y8.00000063.kdns.fr
+  skip-cert-verify: false
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 7gazuiNlF8Cimx71D7x
+- name: ZZ · VLESS · yudou · 8DCFE0FD
+  type: vless
+  server: da1c91t.es2.hopnode.icu
+  port: 443
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: da1c91t.es2.hopnode.icu
+  sni: da1c91t.es2.hopnode.icu
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: ZZ · VLESS · yudou · A54B8C1A
+  type: vless
+  server: 196.242.10.27
+  port: 443
+  reality-opts:
+    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
+    short-id: 3c32e1d148f1b29c
+  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  udp: true
+  tls: true
+  servername: 8d3887t.nl25.h1clayd.shop
+  sni: 8d3887t.nl25.h1clayd.shop
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: ZZ · VLESS · yudou · CD34791E
+  type: vless
+  server: y1.00000063.kdns.fr
+  port: 443
+  uuid: 1be81e37-1c56-443f-a4b1-74fa9e9eea6c
+  udp: true
+  tls: true
+  servername: y1.00000063.kdns.fr
+  sni: y1.00000063.kdns.fr
+  skip-cert-verify: false
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 7gazuiNlF8Cimx71D7x
+- name: ZZ · VLESS · yudou · D537518B
+  type: vless
+  server: g8.0000999.kdns.fr
+  port: 443
+  uuid: 08e0fcf7-5509-4bc8-8dce-d491bf1739f2
+  udp: true
+  tls: true
+  servername: g8.0000999.kdns.fr
+  sni: g8.0000999.kdns.fr
+  skip-cert-verify: false
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 7gazuiNlF8Cimx71D7x
+- name: US · TROJAN · clashmeta · FE21A6B3
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  udp: true
+  tls: true
+  servername: hk.catxstar.com
+  sni: hk.catxstar.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: ZZ · VLESS · yudou · AFE20CDD
+  type: vless
+  server: 196.240.7.2
+  port: 443
+  uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
+  network: xhttp
+  tls: true
+  servername: 96c7d0b7.ferrin.uk
+  client-fingerprint: chrome
+- name: ZZ · VLESS · yudou · 29F75581
+  type: vless
+  server: 104.233.251.223
+  port: 443
+  reality-opts:
+    public-key: v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4
+    short-id: 8bf0455972fa9141
+  uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.17173.com
+  sni: www.17173.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: US · TROJAN · clashmeta · C5B32176
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  udp: true
+  tls: true
+  servername: hk.catxstar.com
+  sni: hk.catxstar.com
+  skip-cert-verify: false
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: ZZ · VLESS · wzmwayne · 27F28FA3
+  type: vless
+  server: 66.90.116.78
+  port: 443
+  reality-opts:
+    public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I
+    short-id: e148f71a25c7f167
+  uuid: 29fa207c-e157-4aac-b0fb-1eda28031788
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.apple.com
+  sni: www.apple.com
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: ZZ · VLESS · wzmwayne · 44ABE789
+  type: vless
+  server: 13.141.51.162
+  port: 443
+  reality-opts:
+    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
+    short-id: e1fe01eaac657173
+  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
+  udp: true
+  tls: true
+  servername: 55661dt.nl9.hopnode.icu
+  sni: 55661dt.nl9.hopnode.icu
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: NL · VLESS · clashmeta · BB8FAD47
   type: vless
   server: 165.231.104.218
   port: 8443
@@ -173,15 +314,6 @@ proxies:
   servername: api-v2.adhara.gripe
   flow: xtls-rprx-vision
   client-fingerprint: firefox
-- name: IT · SS · clashmeta · 76DCD60C
-  type: ss
-  server: 202.50.253.63
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: NL · VLESS · clashmeta · 68A9CBF5
   type: vless
   server: 165.231.104.218
@@ -196,16 +328,6 @@ proxies:
   alpn:
   - h2
   client-fingerprint: firefox
-- name: NL · VLESS · clashmeta · BB8FAD47
-  type: vless
-  server: 165.231.104.218
-  port: 8443
-  uuid: 5524a128-0265-49bb-9e9f-98d2b226b7bb
-  network: tcp
-  tls: true
-  servername: api-v2.adhara.gripe
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
 - name: NL · VLESS · clashmeta · 920E8A1F
   type: vless
   server: 165.231.104.218
@@ -217,15 +339,6 @@ proxies:
   servername: api-v2.adhara.gripe
   sni: api-v2.adhara.gripe
   skip-cert-verify: false
-- name: NZ · SS · clashmeta · 65756A1F
-  type: ss
-  server: 202.50.253.45
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: NL · VLESS · clashmeta · 94212C39
   type: vless
   server: 165.231.104.218
@@ -235,15 +348,6 @@ proxies:
   tls: true
   servername: api-v2.adhara.gripe
   flow: xtls-rprx-vision
-- name: ZZ · SS · clashmeta · 32A24B2A
-  type: ss
-  server: 202.50.253.27
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: NL · VLESS · clashmeta · 54888C18
   type: vless
   server: 165.231.104.218
@@ -254,141 +358,16 @@ proxies:
   servername: api-v2.adhara.gripe
   flow: xtls-rprx-vision
   client-fingerprint: chrome
-- name: ZZ · SS · clashmeta · 020A32A3
-  type: ss
-  server: 202.50.253.72
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: RU · VLESS · clashmeta · 1B39FB1E
+- name: NL · VLESS · clashmeta · 79E8065C
   type: vless
-  server: xray-fqer2v7f-workspace-v5kuc1.cloady.io
-  port: 443
-  uuid: 04716e85-9051-f320-8d18-a6e4396b80ac
-  network: ws
+  server: 165.231.104.218
+  port: 8443
+  uuid: 5524a128-0265-49bb-9e9f-98d2b226b7bb
+  network: tcp
   tls: true
-  servername: xray-fqer2v7f-workspace-v5kuc1.cloady.io
-  client-fingerprint: chrome
-  ws-opts:
-    path: /ffeb22b7540ede98
-- name: IT · SS · clashmeta · D4FD19F5
-  type: ss
-  server: 202.50.253.99
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: SC · VLESS · clashmeta · 128A46E4
-  type: vless
-  server: 196.196.148.85
-  port: 443
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 5d0319t.nl7.h1clayd.click
-  sni: 5d0319t.nl7.h1clayd.click
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: IT · SS · clashmeta · 373D8F3F
-  type: ss
-  server: 202.50.253.81
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · clashmeta · 359F9729
-  type: vless
-  server: 136.148.214.36
-  port: 443
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  udp: true
-  tls: true
-  servername: 6d0d3ct.se5.h1clayd.shop
-  sni: 6d0d3ct.se5.h1clayd.shop
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: ZZ · VLESS · clashmeta · 0147C01B
-  type: vless
-  server: 196.196.148.227
-  port: 443
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  udp: true
-  tls: true
-  servername: 6d0d3ct.se5.h1clayd.shop
-  sni: 6d0d3ct.se5.h1clayd.shop
-  skip-cert-verify: false
-  client-fingerprint: chrome
-- name: US · VLESS · clashmeta · CCFB5ABE
-  type: vless
-  server: 196.196.148.227
-  port: 443
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  udp: true
-  tls: true
-  servername: 6d0d3ct.se5.h1clayd.shop
-  sni: 6d0d3ct.se5.h1clayd.shop
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: US · VLESS · clashmeta · 6A7A68E2
-  type: vless
-  server: 196.196.148.234
-  port: 443
-  reality-opts:
-    public-key: 7rABrs8l4TeQlyUefECf3FZ4nj4qoTIM8lsgKQ6UpjI
-    short-id: 0fce982486ad9e62
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  servername: api-v2.adhara.gripe
   flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: 8cc3e3t.us12.safetunn.shop
-  sni: 8cc3e3t.us12.safetunn.shop
-  skip-cert-verify: false
   client-fingerprint: firefox
-- name: ZZ · SS · clashmeta · E2493A79
-  type: ss
-  server: 202.50.253.54
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · clashmeta · 702FC755
-  type: vless
-  server: 196.196.148.234
-  port: 443
-  reality-opts:
-    public-key: S7fbBSpzx7IBASkiG15eWBL1yMFD-P40jFsD-VRduxs
-    short-id: 28b99a1914c6d218
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  udp: true
-  tls: true
-  servername: a67a39g.us12.safetunn.shop
-  sni: a67a39g.us12.safetunn.shop
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 27275890f08a
 - name: DE · VLESS · clashmeta · 77FCE3E8
   type: vless
   server: 153.56.230.6
@@ -406,20 +385,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 99f2107b03f8
-- name: SC · VLESS · clashmeta · 23FD6D81
-  type: vless
-  server: 196.242.10.27
-  port: 443
-  reality-opts:
-    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
-    short-id: 3c32e1d148f1b29c
-  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
-  udp: true
-  tls: true
-  servername: 8d3887t.nl25.h1clayd.shop
-  sni: 8d3887t.nl25.h1clayd.shop
-  skip-cert-verify: false
-  client-fingerprint: chrome
 - name: DE · VLESS · clashmeta · 549267A6
   type: vless
   server: 153.56.230.6
@@ -437,103 +402,72 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 99f2107b03f8
-- name: IT · SS · clashmeta · 9685D09E
-  type: ss
-  server: 202.50.253.90
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: RU · VLESS · clashmeta · 8453E489
+- name: NL · VLESS · clashmeta · ACF2019C
   type: vless
-  server: 35752dr.es1.hopnode.icu
-  port: 25330
-  reality-opts:
-    public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
-    short-id: d5ecb7f638c7d229
-  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: 35752dr.es1.hopnode.icu
-  sni: 35752dr.es1.hopnode.icu
-  skip-cert-verify: false
-  client-fingerprint: chrome
-- name: ZZ · SS · clashmeta · 502C04D2
-  type: ss
-  server: 202.50.253.36
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · clashmeta · 6B85EE67
-  type: vless
-  server: 169.40.37.218
-  port: 25330
-  reality-opts:
-    public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
-    short-id: d5ecb7f638c7d229
-  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: 35752dr.es1.hopnode.icu
-  sni: 35752dr.es1.hopnode.icu
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: DE · VLESS · clashmeta · 1F1F31D5
-  type: vless
-  server: 35752dr.es1.hopnode.icu
-  port: 25330
-  reality-opts:
-    public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
-    short-id: d5ecb7f638c7d229
-  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: 35752dr.es1.hopnode.icu
-  sni: 35752dr.es1.hopnode.icu
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: ZZ · SS · clashmeta · 1C56E030
-  type: ss
-  server: 202.50.253.18
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · VLESS · clashmeta · AF7A2CAC
-  type: vless
-  server: 45.15.179.54
+  server: 76574ct.nl8.h1clayd.click
   port: 443
   reality-opts:
-    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
-    short-id: 0b7a02ad3ef5b4e3
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+    public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
+    short-id: 2ca59bdc5121f921
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   udp: true
   tls: true
-  servername: bdc5a0t.lt4.h1clayd.click
-  sni: bdc5a0t.lt4.h1clayd.click
+  servername: 76574ct.nl8.h1clayd.click
+  sni: 76574ct.nl8.h1clayd.click
   skip-cert-verify: false
-  client-fingerprint: chrome
-- name: RU · VLESS · clashmeta · BD1F06B6
+  client-fingerprint: random
+- name: US · VLESS · clashmeta · 6A7A68E2
   type: vless
-  server: 45.15.179.54
+  server: 196.196.148.234
   port: 443
   reality-opts:
-    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
-    short-id: 0b7a02ad3ef5b4e3
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+    public-key: 7rABrs8l4TeQlyUefECf3FZ4nj4qoTIM8lsgKQ6UpjI
+    short-id: 0fce982486ad9e62
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
   udp: true
   tls: true
-  servername: bdc5a0t.lt4.h1clayd.click
-  sni: bdc5a0t.lt4.h1clayd.click
+  servername: 8cc3e3t.us12.safetunn.shop
+  sni: 8cc3e3t.us12.safetunn.shop
   skip-cert-verify: false
   client-fingerprint: firefox
+- name: ZZ · VLESS · clashmeta · 702FC755
+  type: vless
+  server: 196.196.148.234
+  port: 443
+  reality-opts:
+    public-key: S7fbBSpzx7IBASkiG15eWBL1yMFD-P40jFsD-VRduxs
+    short-id: 28b99a1914c6d218
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  udp: true
+  tls: true
+  servername: a67a39g.us12.safetunn.shop
+  sni: a67a39g.us12.safetunn.shop
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 27275890f08a
+- name: SC · VLESS · clashmeta · 23FD6D81
+  type: vless
+  server: 196.242.10.27
+  port: 443
+  reality-opts:
+    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
+    short-id: 3c32e1d148f1b29c
+  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  udp: true
+  tls: true
+  servername: 8d3887t.nl25.h1clayd.shop
+  sni: 8d3887t.nl25.h1clayd.shop
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: ZZ · SS · clashmeta · 76DCD60C
+  type: ss
+  server: 202.50.253.63
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=

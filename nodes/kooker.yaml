@@ -1,39 +1,15 @@
 proxies:
-- name: SG · HTTP · kooker · 5C07E6B6
-  type: http
-  server: 149.88.99.209
-  port: 9443
-  skip-cert-verify: true
+- name: NL · VLESS · kooker · 3D1FA209
+  type: vless
+  server: api.ferrin.uk
+  port: 443
+  uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
+  alpn:
+  - h2
+  client-fingerprint: firefox
+  network: xhttp
   tls: true
   udp: true
-  x-toolall-mihomo: true
-  username: ''
-  password: ''
-- name: KR · SOCKS5 · kooker · 403B48A1
-  type: socks5
-  server: 183.106.215.208
-  port: 1080
-- name: US · TUIC · kooker · 2867C649
-  type: tuic
-  server: 198.247.70.193
-  port: 33556
-  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
-  alpn:
-  - h3
-  congestion-controller: bbr
-  skip-cert-verify: true
-  sni: quick2.634570.xyz
-  udp-relay-mode: native
-  x-toolall-mihomo: true
-  version: 5
-  password: alvin9999.com
-- name: TH · SOCKS5 · kooker · DB22509E
-  type: socks5
-  server: 103.14.164.30
-  port: 42000
-  skip-cert-verify: true
-  sub_tag: B007-260618
-  udp: true
-  x-toolall-mihomo: true
-  username: route164JIa2CBPxfy
-  password: VAwyJQX0iKMJiyCw5UVK9wGH
+  xhttp-opts: {}
+  xudp: true
+  servername: 96c7d0b7.ferrin.uk
