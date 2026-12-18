@@ -7,13 +7,43 @@ proxies:
   sni: px.ads.linkedin.com
   skip-cert-verify: true
   password: 2902c46c8493
-- name: HK · SS · datiya · 14B63ACC
-  type: ss
-  server: 151.247.44.9
-  port: 19999
-  cipher: aes-256-gcm
+- name: IN · VLESS · datiya · BA46AB33
+  type: vless
+  server: 155.117.141.7
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
   udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: TW · VMESS · datiya · B3DB177C
+  type: vmess
+  server: 136.176.200.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+  udp: true
+- name: TW · ANYTLS · datiya · 0AED35A4
+  type: anytls
+  server: a54ge.df6h451rh.xin
+  port: 443
+  client-fingerprint: chrome
+  udp: true
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+  password: 0324fbc29561
 - name: HK · VLESS · datiya · 9582EEF0
   type: vless
   server: 151.247.44.16
@@ -67,10 +97,10 @@ proxies:
   client-fingerprint: random
   network: tcp
   udp: true
-- name: TW · VMESS · datiya · B3DB177C
+- name: TW · VMESS · datiya · 70DCCB7A
   type: vmess
-  server: 136.176.200.8
-  port: 1270
+  server: 136.176.200.6
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
@@ -88,43 +118,6 @@ proxies:
   sni: px.ads.linkedin.com
   skip-cert-verify: true
   password: 0324fbc29561
-- name: IN · VLESS · datiya · BA46AB33
-  type: vless
-  server: 155.117.141.7
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: TW · VMESS · datiya · 70DCCB7A
-  type: vmess
-  server: 136.176.200.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  client-fingerprint: chrome
-  udp: true
-- name: TW · ANYTLS · datiya · 0AED35A4
-  type: anytls
-  server: a54ge.df6h451rh.xin
-  port: 443
-  client-fingerprint: chrome
-  udp: true
-  sni: docs.microsoft.com
-  skip-cert-verify: true
-  password: 0324fbc29561
 - name: HK · VMESS · datiya · DB456C98
   type: vmess
   server: 87.83.171.8
@@ -137,3 +130,10 @@ proxies:
   servername: xmfhlpy.com
   client-fingerprint: chrome
   udp: true
+- name: HK · SS · datiya · 14B63ACC
+  type: ss
+  server: 151.247.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
