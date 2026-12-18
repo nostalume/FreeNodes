@@ -1,5 +1,15 @@
 proxies:
-- name: FR · HTTP · clashmeta · 002F760E
+- name: US · HTTP · clashmeta · 64978F0D
+  type: http
+  server: 138.199.35.195
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+  username: "null"
+  password: "null"
+- name: FR · HTTP · clashnode · 002F760E
   type: http
   server: 172.64.69.89
   port: 443
@@ -9,16 +19,25 @@ proxies:
   udp: true
   username: ''
   password: ''
-- name: US · SOCKS5 · clashmeta · 0CA2E846
+- name: MX · SOCKS5 · clashmeta · 2B33D64E
   type: socks5
-  server: 216.132.114.27
+  server: 72.57.228.87
   port: 62000
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  udp: true
+  username: UBXich0K
+  password: VvUAFi2E
+- name: MX · SOCKS5 · clashnode · AB017D32
+  type: socks5
+  server: 94.194.166.52
+  port: 42000
   skip-cert-verify: true
   sub_tag: B007-260618
   udp: true
-  username: JzufiJ62
-  password: 75bPoRcB
-- name: US · SS · clashmeta · 6984B460
+  username: userLRgK
+  password: KsPAxZGn
+- name: US · SS · clashnode · 6984B460
   type: ss
   server: 216.106.178.169
   port: 19999
@@ -26,7 +45,50 @@ proxies:
   sub_tag: B007-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · HTTP · clashmeta · 7A6FA719
+- name: DE · TROJAN · clashmeta · 6F182C70
+  type: trojan
+  server: 217.217.222.230
+  port: 20003
+  client-fingerprint: chrome
+  network: tcp
+  skip-cert-verify: false
+  sni: hk.catxstar.com
+  sub_tag: A004-260618
+  udp: true
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: ZZ · TROJAN · clashnode · 7BCD3C45
+  type: trojan
+  server: 87.121.33.113
+  port: 443
+  client-fingerprint: chrome
+  network: tcp
+  skip-cert-verify: false
+  sni: glad-mallard.otter826.click
+  sub_tag: A004-260618
+  udp: true
+  password: UX82473651
+- name: FR · VLESS · clashmeta · 07872E42
+  type: vless
+  server: 154.197.64.252
+  port: 443
+  uuid: 9f3d27a0-df9a-468d-9889-5dcdcccea6f3
+  network: ws
+  tls: true
+  servername: worker3.daticah6555.workers.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: worker3.daticah6555.workers.dev
+- name: NL · HTTP · clashmeta · 9A75CF4A
+  type: http
+  server: 84.17.47.125
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  udp: true
+- name: US · HTTP · clashnode · 7A6FA719
   type: http
   server: brd.superproxy.io
   port: 44445
@@ -37,34 +99,81 @@ proxies:
   x-toolall-mihomo: true
   username: brd-customer-hl_4893822c-zone-isp_proxy2-ip-75.153.65.22
   password: g6cogzcuwf8c
-- name: MX · SOCKS5 · clashmeta · AB017D32
+- name: ZZ · SOCKS5 · clashmeta · 101D4D61
   type: socks5
-  server: 94.194.166.52
-  port: 42000
+  server: 66.80.2.252
+  port: 62000
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  udp: true
+  username: usereb7d
+  password: c0a34a
+- name: US · SOCKS5 · clashnode · 0CA2E846
+  type: socks5
+  server: 216.132.114.27
+  port: 62000
   skip-cert-verify: true
   sub_tag: B007-260618
   udp: true
-  username: userLRgK
-  password: KsPAxZGn
-- name: US · SS · clashmeta · 22A28303
+  username: JzufiJ62
+  password: 75bPoRcB
+- name: CA · SS · clashnode · 3770023C
   type: ss
-  server: 38.22.17.214
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: M003-260806
+  server: 137.184.174.93
+  port: 8080
+  cipher: rc4-md5
+  sub_tag: A004-260618
   udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: DE · VLESS · clashmeta · 3A772BF6
+  password: 14fFPrbezE3HDZzsMOr6
+- name: AU · TROJAN · clashmeta · E610E34E
+  type: trojan
+  server: liked-doe.otter826.click
+  port: 443
+  client-fingerprint: chrome
+  network: tcp
+  skip-cert-verify: true
+  sni: liked-doe.otter826.click
+  sub_tag: A004-260618
+  udp: true
+  password: UX82473651
+- name: FR · VLESS · clashmeta · 06A11E15
+  type: vless
+  server: 188.114.98.0
+  port: 443
+  uuid: 3bbc98cb-46b1-4441-9d55-02a100000020
+  alpn:
+  - http/1.1
+  client-fingerprint: unsafe
+  network: ws
+  sub_tag: M003-260806
+  tls: true
+  udp: true
+  ws-opts:
+    headers:
+      Host: cf-smart-354.pnihastam7021.workers.dev
+      User-Agent: Mozilla/5.0 (Windows NT 5.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.90 Safari/537.36
+    path: /sync
+  xudp: true
+  packet-encoding: xudp
+  servername: cf-smart-354.pnihastam7021.workers.dev
+- name: DE · VLESS · clashnode · D37BCFC0
   type: vless
   server: 159.195.207.238
   port: 49313
   uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-  network: tcp
-  sub_tag: A001-260618
+  sub_tag: P002-260618
+  tls: false
   udp: true
-  xudp: true
-  packet-encoding: xudp
-- name: CA · HTTP · clashmeta · 50234CB8
+  network: tcp
+- name: DE · HTTP · clashmeta · EAE87F7B
+  type: http
+  server: 158.173.154.3
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+- name: CA · HTTP · clashnode · 50234CB8
   type: http
   server: 149.88.98.81
   port: 9443
@@ -74,7 +183,16 @@ proxies:
   udp: true
   x-toolall-mihomo: true
   password: None
-- name: ID · SOCKS5 · clashmeta · C923792B
+- name: TH · SOCKS5 · clashmeta · C6BC9706
+  type: socks5
+  server: 45.201.39.74
+  port: 62000
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  udp: true
+  username: y2stTQnf
+  password: wj2sNvDu
+- name: ID · SOCKS5 · clashnode · C923792B
   type: socks5
   server: 202.155.99.119
   port: 62000
@@ -82,15 +200,92 @@ proxies:
   udp: true
   username: gebHTLF6
   password: APJ7RmY9
-- name: CA · SS · clashmeta · 3770023C
+- name: US · SS · clashnode · 41E20F96
   type: ss
-  server: 137.184.174.93
+  server: 149.40.57.133
+  port: 19999
+  cipher: aes-256-gcm
+  sub_tag: B007-260618
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: AU · TROJAN · clashmeta · 59B6C78A
+  type: trojan
+  server: liked-doe.otter826.click
+  port: 443
+  network: tcp
+  servername: liked-doe.otter826.click
+  client-fingerprint: chrome
+  password: UX82473651
+- name: ZZ · VLESS · clashmeta · 27B70E5B
+  type: vless
+  server: 57.129.131.200
+  port: 4443
+  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+  network: tcp
+- name: DE · VLESS · clashnode · 3A772BF6
+  type: vless
+  server: 159.195.207.238
+  port: 49313
+  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
+  network: tcp
+  sub_tag: A001-260618
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+- name: ZZ · HTTP · clashmeta · 7F896F6E
+  type: http
+  server: 138.199.35.220
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+  username: "null"
+  password: "null"
+- name: US · HTTP · clashnode · F60433AF
+  type: http
+  server: 138.199.35.196
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+- name: TH · SOCKS5 · clashmeta · 4B42F428
+  type: socks5
+  server: 151.246.109.86
+  port: 42000
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  udp: true
+  username: AJ3d9gJw
+  password: 1pB7HV6u
+- name: ID · SOCKS5 · clashnode · 2F92B076
+  type: socks5
+  server: 203.84.138.59
+  port: 62000
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  udp: true
+  username: 9tcjLp2W
+  password: RRWtX6XP
+- name: ZZ · SS · clashnode · B3491EAE
+  type: ss
+  server: 138.199.42.68
   port: 8080
   cipher: rc4-md5
-  sub_tag: A004-260618
   udp: true
   password: 14fFPrbezE3HDZzsMOr6
-- name: DE · TROJAN · clashmeta · 75F4BFC1
+- name: DE · TROJAN · clashmeta · 1E74455B
+  type: trojan
+  server: 157.254.38.210
+  port: 20003
+  client-fingerprint: chrome
+  network: tcp
+  skip-cert-verify: true
+  sub_tag: M003-260806
+  udp: true
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: DE · TROJAN · clashnode · 75F4BFC1
   type: trojan
   server: sclass-c2.catcat321.com
   port: 20003
@@ -103,43 +298,59 @@ proxies:
   udp: true
   sni: sclass-c2.catcat321.com
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-- name: US · HTTP · clashmeta · 1022C1EC
-  type: http
-  server: 138.199.35.201
-  port: 9002
-  skip-cert-verify: true
-  sub_tag: R002-260618
+- name: ZZ · VLESS · clashmeta · 09E039B2
+  type: vless
+  server: 188.114.98.0
+  port: 443
+  uuid: 50414e45-4c5f-5a45-5553-9c45f3fee7fb
+  alpn:
+  - http/1.1
+  client-fingerprint: unsafe
+  network: ws
+  sub_tag: M003-260806
   tls: true
   udp: true
-  x-toolall-mihomo: true
-- name: TH · SOCKS5 · clashmeta · 7E469146
-  type: socks5
-  server: 87.84.49.140
-  port: 62000
-  skip-cert-verify: true
-  sub_tag: K001-260618
+  ws-opts:
+    headers:
+      Host: dzzxiyeku44s.mahdihonarvar5.workers.dev
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/62.0.3202.89 Safari/537.36
+    path: /stream/PANEL_ZEUS/9c45f3fee7fb
+  xudp: true
+  packet-encoding: xudp
+  servername: dzzxiyeku44s.mahdihonarvar5.workers.dev
+- name: US · VMESS · clashnode · 1E187642
+  type: vmess
+  server: 169.197.142.22
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: raw
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
   udp: true
-  username: ks878449260d
-  password: YlRoWvE0dL_cUqS94wPeKnA4
-- name: US · SS · clashmeta · 550D383F
-  type: ss
-  server: 107.151.182.197
-  port: 8080
-  cipher: rc4-md5
-  sub_tag: M003-260806
-  udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: US · HTTP · clashmeta · 5385A051
+  xudp: true
+  packet-encoding: xudp
+- name: ZZ · HTTP · clashmeta · 28F82E61
   type: http
-  server: 138.199.35.216
+  server: 138.199.35.206
   port: 9002
   skip-cert-verify: true
   sub_tag: R002-260618
   tls: true
   udp: true
   username: "null"
-  password: "null"
-- name: TH · SOCKS5 · clashmeta · 6A15E2BC
+  password: None
+- name: US · HTTP · clashnode · 712A6704
+  type: http
+  server: 138.199.35.206
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+- name: ZZ · SOCKS5 · clashmeta · 6A15E2BC
   type: socks5
   server: 103.14.164.202
   port: 42000
@@ -148,90 +359,18 @@ proxies:
   udp: true
   username: route164JIa2CBPxfy
   password: VAwyJQX0iKMJiyCw5UVK9wGH
-- name: US · SS · clashmeta · 41E20F96
-  type: ss
-  server: 149.40.57.133
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: B007-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · TROJAN · clashmeta · 7BCD3C45
-  type: trojan
-  server: 87.121.33.113
-  port: 443
-  client-fingerprint: chrome
-  network: tcp
-  skip-cert-verify: false
-  sni: glad-mallard.otter826.click
-  sub_tag: A004-260618
-  udp: true
-  password: UX82473651
-- name: DE · VLESS · clashmeta · D37BCFC0
-  type: vless
-  server: 159.195.207.238
-  port: 49313
-  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-  sub_tag: P002-260618
-  tls: false
-  udp: true
-  network: tcp
-- name: US · HTTP · clashmeta · 712A6704
-  type: http
-  server: 138.199.35.206
-  port: 9002
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  udp: true
-- name: TH · SOCKS5 · clashmeta · F45CD727
+- name: TH · SOCKS5 · clashnode · 7E469146
   type: socks5
-  server: 103.14.164.126
-  port: 42000
-  sub_tag: R002-260618
-  udp: true
-  username: route164JIa2CBPxfy
-  password: VAwyJQX0iKMJiyCw5UVK9wGH
-- name: ZZ · SS · clashmeta · B3491EAE
-  type: ss
-  server: 138.199.42.68
-  port: 8080
-  cipher: rc4-md5
-  udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: AU · TROJAN · clashmeta · 8C3B1359
-  type: trojan
-  server: glad-mallard.otter826.click
-  port: 443
-  client-fingerprint: chrome
-  skip-cert-verify: true
-  sni: glad-mallard.otter826.click
-  sub_tag: B007-260618
-  udp: true
-  network: tcp
-  password: UX82473651
-- name: US · HTTP · clashmeta · 64978F0D
-  type: http
-  server: 138.199.35.195
-  port: 9002
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  udp: true
-  username: "null"
-  password: "null"
-- name: ID · SOCKS5 · clashmeta · 2F92B076
-  type: socks5
-  server: 203.84.138.59
+  server: 87.84.49.140
   port: 62000
   skip-cert-verify: true
   sub_tag: K001-260618
   udp: true
-  username: 9tcjLp2W
-  password: RRWtX6XP
-- name: US · SS · clashmeta · 112D3EE5
+  username: ks878449260d
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+- name: US · SS · clashnode · 550D383F
   type: ss
-  server: 107.155.57.51
+  server: 107.151.182.197
   port: 8080
   cipher: rc4-md5
   sub_tag: M003-260806
@@ -251,42 +390,79 @@ proxies:
   sni: 5d0319t.nl7.h1clayd.click
   skip-cert-verify: false
   client-fingerprint: firefox
-- name: NL · HTTP · clashmeta · E136058B
+- name: AU · TROJAN · clashnode · 8C3B1359
+  type: trojan
+  server: glad-mallard.otter826.click
+  port: 443
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  sni: glad-mallard.otter826.click
+  sub_tag: B007-260618
+  udp: true
+  network: tcp
+  password: UX82473651
+- name: US · HTTP · clashmeta · A3F3DE19
   type: http
-  server: 51.158.243.91
+  server: 35.233.232.48
   port: 443
   skip-cert-verify: true
+  sni: 35.233.232.48
   sub_tag: R002-260618
   tls: true
   udp: true
-- name: ZZ · SOCKS5 · clashmeta · F3C49C57
+- name: CA · VMESS · clashnode · 40F321F8
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: raw
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: /?telegram---planb_net---planb_net---planb_net---planb_net
+- name: TH · SOCKS5 · clashmeta · 1972CC1E
   type: socks5
-  server: 168.222.8.4
-  port: 42000
+  server: 109.66.136.242
+  port: 62000
   skip-cert-verify: true
   sub_tag: K001-260618
   udp: true
-  username: JPjarpW3
-  password: ao3W5ZML
-- name: NL · SS · clashmeta · 61C4F389
-  type: ss
-  server: 109.201.152.181
-  port: 443
-  cipher: aes-128-cfb
-  sub_tag: B007-260618
-  udp: true
-  password: shadowsocks
-- name: NL · HTTP · clashmeta · 24FFAF27
+  username: r3ZzP8WW
+  password: zdnivBaI
+- name: US · HTTP · clashnode · 1022C1EC
   type: http
-  server: 84.17.47.124
+  server: 138.199.35.201
   port: 9002
   skip-cert-verify: true
   sub_tag: R002-260618
   tls: true
   udp: true
-  username: "null"
-  password: "null"
-- name: NL · SS · clashmeta · 26E31DC2
+  x-toolall-mihomo: true
+- name: TH · SOCKS5 · clashnode · F45CD727
+  type: socks5
+  server: 103.14.164.126
+  port: 42000
+  sub_tag: R002-260618
+  udp: true
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: DE · VLESS · clashmeta · 00D6A400
+  type: vless
+  server: 172.64.229.129
+  port: 2052
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  servername: eu02.123450908.xyz
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: NL · SS · clashnode · 26E31DC2
   type: ss
   server: 178.83.185.156
   port: 8080
@@ -294,131 +470,34 @@ proxies:
   sub_tag: A001-260618
   udp: true
   password: oZIoA69Q8yhcQV8ka3Pa3A
-- name: NL · HTTP · clashmeta · 8283F01B
-  type: http
-  server: 149.36.51.161
-  port: 9443
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  udp: true
-- name: NL · SS · clashmeta · 756D6045
-  type: ss
-  server: 82.38.31.49
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  sub_tag: B007-260618
-  udp: true
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-- name: NL · HTTP · clashmeta · 9E1DD33F
-  type: http
-  server: 82.196.9.7
+- name: FR · TROJAN · clashnode · 7A76770B
+  type: trojan
+  server: russia.com
   port: 443
-  sni: 52c40907.acsnet.co
-  sub_tag: R002-260618
-  tls: true
-  udp: true
-  username: testuser1
-  password: e4b72b531a2d10900519
-- name: NL · SS · clashmeta · 8536ECCC
-  type: ss
-  server: 82.38.31.198
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  sub_tag: B007-260618
-  udp: true
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: ZZ · HTTP · clashmeta · ACE917AC
-  type: http
-  server: 84.17.47.148
-  port: 9002
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  udp: true
-  username: "null"
-  password: "null"
-- name: ZZ · SS · clashmeta · 1C56E030
-  type: ss
-  server: 202.50.253.18
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
+  alpn:
+  - h3
+  client-fingerprint: chrome
+  network: ws
   skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · HTTP · clashmeta · 7B5E0E0E
-  type: http
-  server: 193.176.84.23
-  port: 9002
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
+  sni: kargar001.pages.dev
+  sub_tag: M003-260806
   udp: true
-- name: US · HTTP · clashmeta · E9D3F0FF
+  ws-opts:
+    headers:
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/54.0.2840.99 Safari/537.36
+    path: /tr
+    early-data-header-name: Sec-WebSocket-Protocol
+    max-early-data: 2560
+  password: bpb-trojan
+- name: FR · HTTP · clashmeta · BE42DCDC
   type: http
-  server: 138.199.35.205
-  port: 9002
+  server: 84.235.228.156
+  port: 443
   skip-cert-verify: true
   sub_tag: R002-260618
   tls: true
   udp: true
-- name: US · HTTP · clashmeta · F60433AF
-  type: http
-  server: 138.199.35.196
-  port: 9002
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  udp: true
-- name: NL · HTTP · clashmeta · E012A4E5
-  type: http
-  server: 185.140.209.235
-  port: 443
-  skip-cert-verify: true
-  sub_tag: P002-260618
-  tls: true
-  udp: true
-  username: "null"
-  password: "null"
-- name: NL · SS · clashmeta · 1F63E373
-  type: ss
-  server: 193.29.139.235
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  sub_tag: A004-260618
-  udp: true
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-- name: DE · HTTP · clashmeta · 183D8526
-  type: http
-  server: 158.173.154.5
-  port: 9002
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  udp: true
-  username: ''
-  password: ''
-- name: IT · SS · clashmeta · 9685D09E
-  type: ss
-  server: 202.50.253.90
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: DE · HTTP · clashmeta · B51594E1
-  type: http
-  server: 149.36.50.1
-  port: 443
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  udp: true
-  username: ''
-  password: None
-- name: SG · VLESS · clashmeta · 015FDCBF
+- name: SG · VLESS · clashnode · 015FDCBF
   type: vless
   server: 188.114.96.6
   port: 8080
@@ -435,9 +514,180 @@ proxies:
     path: /
   xudp: true
   packet-encoding: xudp
-- name: ZZ · HTTP · clashmeta · B140D84D
+- name: TH · SOCKS5 · clashmeta · 8BE870C8
+  type: socks5
+  server: 87.81.70.239
+  port: 42000
+  sub_tag: R002-260618
+  udp: true
+  username: user2523
+  password: Ksnervw2
+- name: CA · VMESS · clashnode · 5E9FCEF3
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  sub_tag: C002-260622
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+- name: US · HTTP · clashnode · 5385A051
   type: http
-  server: 149.36.51.129
+  server: 138.199.35.216
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+  username: "null"
+  password: "null"
+- name: ZZ · VLESS · clashmeta · 00616AC9
+  type: vless
+  server: 104.26.0.1
+  port: 2052
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: ZZ · SOCKS5 · clashnode · F3C49C57
+  type: socks5
+  server: 168.222.8.4
+  port: 42000
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  udp: true
+  username: JPjarpW3
+  password: ao3W5ZML
+- name: NL · SS · clashnode · 8536ECCC
+  type: ss
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  sub_tag: B007-260618
+  udp: true
+  password: k1dBOmOB4oqi7Ump37a1bQ
+- name: NL · HTTP · clashmeta · 8C500B61
+  type: http
+  server: 84.17.47.146
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+  username: "null"
+  password: "null"
+- name: FR · TROJAN · clashnode · 5F4F1DE6
+  type: trojan
+  server: singapore.com
+  port: 443
+  alpn:
+  - h3
+  client-fingerprint: randomized
+  network: ws
+  skip-cert-verify: false
+  sni: kargar001.pages.dev
+  sub_tag: B004-260618
+  udp: true
+  ws-opts:
+    headers:
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/62.0.3202.89 Safari/537.36
+    path: /tr
+    early-data-header-name: Sec-WebSocket-Protocol
+    max-early-data: 2560
+  password: bpb-trojan
+- name: ZZ · SOCKS5 · clashmeta · 08846CC7
+  type: socks5
+  server: 151.246.108.69
+  port: 42000
+  sub_tag: R002-260618
+  udp: true
+  username: h87527jJ
+  password: fAgE2jqK
+- name: US · VMESS · clashnode · 0D9FED08
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  sub_tag: M003-260806
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: /?telegram---planb_net---planb_net---planb_net---planb_net
+- name: US · HTTP · clashnode · E9D3F0FF
+  type: http
+  server: 138.199.35.205
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+- name: ZZ · HTTP · clashmeta · 51F07627
+  type: http
+  server: 84.17.47.124
+  port: 9002
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  tls: true
+  udp: true
+  username: ''
+  password: ''
+- name: NL · SS · clashnode · 756D6045
+  type: ss
+  server: 82.38.31.49
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  sub_tag: B007-260618
+  udp: true
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: VN · SOCKS5 · clashmeta · 512D96C4
+  type: socks5
+  server: 221.133.22.51
+  port: 62000
+  sub_tag: R002-260618
+  udp: true
+  username: KUs4xRXd
+  password: 480w0Yy4
+- name: DE · TROJAN · clashnode · CD7C40FC
+  type: trojan
+  server: 157.254.38.210
+  port: 20003
+  client-fingerprint: chrome
+  network: tcp
+  skip-cert-verify: true
+  sni: hk.catxstar.com
+  sub_tag: A004-260618
+  udp: true
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: US · VMESS · clashnode · 605378BD
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: /?---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---@fear_config---
+- name: ZZ · HTTP · clashmeta · B17430BB
+  type: http
+  server: 146.70.123.98
   port: 443
   skip-cert-verify: true
   sub_tag: K001-260618
@@ -445,31 +695,40 @@ proxies:
   udp: true
   username: ''
   password: ''
-- name: IT · SS · clashmeta · 020A32A3
+- name: NL · HTTP · clashnode · E136058B
+  type: http
+  server: 51.158.243.91
+  port: 443
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+- name: NL · SS · clashnode · 0E3D0FB5
   type: ss
-  server: 202.50.253.72
-  port: 19999
-  cipher: aes-256-gcm
+  server: 82.38.31.178
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  sub_tag: A004-260618
   udp: true
-  tls: false
+  password: k1dBOmOB4oqi7Ump37a1bQ
+- name: HK · TROJAN · clashnode · 935FB076
+  type: trojan
+  server: 185.14.47.138
+  port: 443
+  client-fingerprint: chrome
+  network: tcp
   skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: DE · HTTP · clashmeta · B94E7870
+  sni: peaceful-lamprey.otter826.click
+  sub_tag: A004-260618
+  udp: true
+  password: UX82473651
+- name: CZ · HTTP · clashmeta · 0513B3D7
   type: http
-  server: 158.173.154.4
-  port: 9002
+  server: 152.233.16.174
+  port: 9443
   skip-cert-verify: true
-  sni: 158.173.154.4
-  sub_tag: R002-260618
+  sub_tag: K001-260618
   tls: true
   udp: true
-  username: "null"
-  password: "null"
-- name: DE · HTTP · clashmeta · EAE87F7B
-  type: http
-  server: 158.173.154.3
-  port: 9002
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  udp: true
+  username: ''
+  password: None
