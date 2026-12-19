@@ -24,9 +24,11 @@ from pydantic import (
 from freenodes.capability import (
     CapabilityEvidence,
     CapabilityEvidenceV3,
+    CapabilityGroup,
     CapabilityRunReceipt,
     CapableCatalog,
     LatencyRankingReport,
+    StructuredCapabilityEvidence,
 )
 from freenodes.config import FrozenModel
 from freenodes.mihomo import ConsumerValidation
@@ -51,7 +53,7 @@ class PublicationCounts(FrozenModel):
     uri: int = Field(gt=0, strict=True)
 
 
-PublicationCapability = CapabilityEvidence
+PublicationCapability = StructuredCapabilityEvidence
 
 
 class QualityHistoryEntry(FrozenModel):
@@ -156,7 +158,7 @@ def load_quality_history(repository_root: Path) -> QualityHistory:
         return QualityHistory()
     return (
         manifest.quality_history
-        if isinstance(manifest, PublicationManifestV5)
+        if isinstance(manifest, (PublicationManifestV5, PublicationManifestV6))
         else QualityHistory()
     )
 
@@ -237,6 +239,28 @@ class PublicationManifestV2(PublicationManifestBase):
         )
 
 
+def _capability_counts_line(
+    capability: CapabilityEvidenceV3 | StructuredCapabilityEvidence,
+) -> str:
+    return (
+        f"capable {capability.capable}, failed {capability.failed}, "
+        f"inconclusive {capability.inconclusive}, accepted {capability.accepted}"
+    )
+
+
+def _quality_history_line(history: QualityHistory) -> str:
+    generations = len(history.generations)
+    entries = sum(len(generation.entries) for generation in history.generations)
+    return f"- Quality history: {entries} entries across {generations} generations"
+
+
+def _groups_line(groups: Sequence[CapabilityGroup]) -> str:
+    return ", ".join(
+        f"{','.join(group.targets)} {group.min_success}/{len(group.targets)}"
+        for group in groups
+    )
+
+
 class PublicationManifestV3(PublicationManifestV2):
     schema_version: Literal[3] = Field(alias="schema")
     capability: CapabilityEvidenceV3
@@ -250,9 +274,7 @@ class PublicationManifestV3(PublicationManifestV2):
         lines.insert(
             4,
             f"- Capability ({capability.runner_vantage}, quorum {capability.quorum}): "
-            f"attempted {capability.attempted}, capable {capability.capable}, "
-            f"failed {capability.failed}, inconclusive {capability.inconclusive}, "
-            f"accepted {capability.accepted}",
+            f"attempted {capability.attempted}, {_capability_counts_line(capability)}",
         )
         return tuple(lines)
 
@@ -268,9 +290,7 @@ class PublicationManifestV4(PublicationManifestV3):
             4,
             f"- Capability ({capability.runner_vantage}, quorum {capability.quorum}): "
             f"attempted {capability.attempted} of {capability.planned}; stopped "
-            f"because {capability.termination}; capable {capability.capable}, "
-            f"failed {capability.failed}, inconclusive {capability.inconclusive}, "
-            f"accepted {capability.accepted}",
+            f"because {capability.termination}; {_capability_counts_line(capability)}",
         )
         return tuple(lines)
 
@@ -281,13 +301,29 @@ class PublicationManifestV5(PublicationManifestV4):
 
     def report_lines(self) -> tuple[str, ...]:
         lines = list(super().report_lines())
-        generations = len(self.quality_history.generations)
-        entries = sum(
-            len(generation.entries) for generation in self.quality_history.generations
+        lines.append(_quality_history_line(self.quality_history))
+        return tuple(lines)
+
+
+class PublicationManifestV6(PublicationManifestV2):
+    schema_version: Literal[6] = Field(alias="schema")
+    capability: StructuredCapabilityEvidence
+    quality_history: QualityHistory
+
+    def expected_published(self) -> int:
+        return self.capability.accepted
+
+    def report_lines(self) -> tuple[str, ...]:
+        capability = self.capability
+        lines = list(super().report_lines())
+        lines.insert(
+            4,
+            f"- Capability ({capability.runner_vantage}; "
+            f"groups: {_groups_line(capability.groups)}): "
+            f"attempted {capability.attempted} of {capability.planned}; stopped "
+            f"because {capability.termination}; {_capability_counts_line(capability)}",
         )
-        lines.append(
-            f"- Quality history: {entries} entries across {generations} generations"
-        )
+        lines.append(_quality_history_line(self.quality_history))
         return tuple(lines)
 
 
@@ -296,7 +332,8 @@ PublicationManifest = Annotated[
     | PublicationManifestV2
     | PublicationManifestV3
     | PublicationManifestV4
-    | PublicationManifestV5,
+    | PublicationManifestV5
+    | PublicationManifestV6,
     Field(discriminator="schema_version"),
 ]
 PUBLICATION_MANIFEST_ADAPTER = TypeAdapter(PublicationManifest)
@@ -982,7 +1019,7 @@ def publish_bundle(
     admission_summary: AdmissionSummary,
     selection_limit: int,
     base_revision: str | None = None,
-    capability: CapabilityEvidence | None = None,
+    capability: PublicationCapability | None = None,
     quality_history: QualityHistory | None = None,
 ) -> PublicationReceipt:
     if min(bundle.accepted_count, bundle.clash_count, bundle.uri_count) <= 0:
@@ -1032,15 +1069,13 @@ def publish_bundle(
         receipt_manifest: PublicationManifest = PublicationManifestV2(
             schema=2, **fields
         )
-    elif quality_history is None:
-        receipt_manifest = PublicationManifestV4(
-            schema=4, capability=capability, **fields
-        )
     else:
-        receipt_manifest = PublicationManifestV5(
-            schema=5,
+        receipt_manifest = PublicationManifestV6(
+            schema=6,
             capability=capability,
-            quality_history=quality_history,
+            quality_history=(
+                quality_history if quality_history is not None else QualityHistory()
+            ),
             **fields,
         )
     receipt_bytes = (

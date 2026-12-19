@@ -61,7 +61,7 @@ async def test_private_runner_comparison_fails_closed_and_redacts_report(
         )
 
     class MeasuredProbe:
-        async def probe_capabilities(self, plan, targets, policy):
+        async def probe_capabilities(self, plan, standard, policy):
             calls.append((len(plan.entries), policy.rank_latency))
             if defect == "control":
                 return CapabilityRunReceipt(

@@ -3,39 +3,102 @@ from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 from time import perf_counter
+from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
+import httpx
 import pytest
 import yaml
 
 from freenodes.capability import (
+    DEFAULT_CAPABILITY_STANDARD,
+    CapabilityGroup,
     CapabilityPolicy,
+    CapabilityStandard,
     CapabilityTarget,
     ProbeCandidate,
     ProbePlan,
     ProbePlanEntry,
+    TargetObservation,
     rank_measured_capable,
 )
 from freenodes.nodes import AdmittedCatalog, ClashNode, NodeProvenance
 from freenodes.probe import MihomoDelayProbe, MihomoProbeSession
 from freenodes.proxies import admit_proxy
 
-TARGETS = CapabilityTarget.admit_registry(
-    (
+TARGET_URLS = {
+    "github": "https://raw.example.test/project",
+    "google": "https://google.example.test/204",
+    "cloudflare": "https://cloudflare.example.test/204",
+}
+LEGACY_STANDARD = CapabilityStandard(
+    targets=tuple(
         CapabilityTarget(
-            id="github", url="https://raw.example.test/project", expected_status=200
-        ),
-        CapabilityTarget(
-            id="google", url="https://google.example.test/204", expected_status=204
-        ),
-        CapabilityTarget(
-            id="cloudflare",
-            url="https://cloudflare.example.test/204",
-            expected_status=204,
-        ),
+            id=target_id,
+            url=url,
+            expected_status=200 if target_id == "github" else 204,
+        )
+        for target_id, url in TARGET_URLS.items()
     ),
-    quorum=2,
+    groups=(
+        CapabilityGroup(targets=("github", "google", "cloudflare"), min_success=2),
+    ),
 )
+
+
+def endpoint_id(endpoint: str) -> str:
+    return next(key for key, value in TARGET_URLS.items() if value == endpoint)
+
+
+def verified_state(endpoint: str, delay: int) -> dict[str, Any]:
+    return {"extra": {endpoint: {"alive": True, "history": [{"delay": delay}]}}}
+
+
+class FixtureController:
+    def __init__(self, *, delay=None, state=None):
+        self.delay = delay or (lambda proxy, target, control: 5 if control else 20)
+        self.state = state or (
+            lambda proxy, endpoint, delay: verified_state(endpoint, delay)
+        )
+        self.control_observations = 0
+        self.candidate_observations = 0
+        self.control_calls = 0
+        self.candidate_calls = 0
+        self.candidate_targets: list[tuple[str, str]] = []
+        self.last_target: dict[str, str] = {}
+        self.last_delay: dict[str, int] = {}
+
+    async def request(self, url: str, timeout: float) -> Any:
+        if url.endswith("/version"):
+            return {"version": "test"}
+        parsed = urlsplit(url)
+        parts = parsed.path.split("/")
+        proxy = unquote(parts[2])
+        control = proxy.startswith("CONTROL / ")
+        if control:
+            self.control_calls += 1
+        else:
+            self.candidate_calls += 1
+        if len(parts) == 4:
+            target = parse_qs(parsed.query)["url"][0]
+            if control:
+                self.control_observations += 1
+            else:
+                self.candidate_observations += 1
+                self.candidate_targets.append((proxy, target))
+            delay = self.delay(proxy, target, control)
+            self.last_target[proxy] = target
+            self.last_delay[proxy] = delay
+            return {"delay": delay}
+        endpoint = self.last_target[proxy]
+        delay = self.last_delay[proxy]
+        return self.state(proxy, endpoint, delay)
+
+
+def http_status_error(code: int) -> httpx.HTTPStatusError:
+    request = httpx.Request("GET", "http://127.0.0.1:9090/proxies/x/delay")
+    response = httpx.Response(code, request=request)
+    return httpx.HTTPStatusError(f"HTTP {code}", request=request, response=response)
 
 
 def node(index: int, name: str) -> ClashNode:
@@ -98,28 +161,144 @@ class FakeProcess:
 
 async def test_observation_encodes_identity_status_and_expected_response():
     calls: list[tuple[str, float]] = []
+    endpoint = "https://target.test/204"
 
     async def request(url: str, timeout: float):
         calls.append((url, timeout))
-        return {"delay": 23}
+        if "/delay?" in url:
+            return {"delay": 23}
+        return verified_state(endpoint, 23)
 
     observed = await MihomoDelayProbe(timeout_ms=4000).observe(
         "http://127.0.0.1:9090",
         ProbeCandidate(fingerprint="one", proxy_name="HK / premium?#"),
+        endpoint,
+        request,
+        204,
+    )
+
+    delay_url, state_url = (url for url, _ in calls)
+    parsed = urlsplit(delay_url)
+    state_path = unquote(urlsplit(state_url).path)
+    assert observed.status == "success" and observed.delay_ms == 23
+    assert parsed.path.split("/")[2] == "HK%20%2F%20premium%3F%23"
+    assert state_path == "/proxies/HK / premium?#"
+    assert "?" not in state_url
+    assert parse_qs(parsed.query) == {
+        "url": [endpoint],
+        "timeout": ["4000"],
+        "expected": ["204"],
+    }
+    assert {timeout for _, timeout in calls} == {5}
+
+
+@pytest.mark.parametrize(
+    "state",
+    (
+        {},
+        {"extra": {"https://other.test/": {"alive": True, "history": [{"delay": 10}]}}},
+        {
+            "extra": {
+                "https://target.test/204": {"alive": False, "history": [{"delay": 10}]}
+            }
+        },
+        {"extra": {"https://target.test/204": {"alive": True, "history": []}}},
+        {
+            "extra": {
+                "https://target.test/204": {"alive": True, "history": [{"delay": 0}]}
+            }
+        },
+        {
+            "extra": {
+                "https://target.test/204": {"alive": True, "history": [{"delay": True}]}
+            }
+        },
+        {
+            "extra": {
+                "https://target.test/204": {"alive": True, "history": [{"delay": 12.5}]}
+            }
+        },
+    ),
+)
+async def test_observation_requires_verified_expected_status_state(state):
+    endpoint = "https://target.test/204"
+
+    async def request(url: str, timeout: float):
+        return {"delay": 10} if "/delay?" in url else state
+
+    observed = await MihomoDelayProbe(timeout_ms=4000).observe(
+        "http://127.0.0.1:9090",
+        ProbeCandidate(fingerprint="one", proxy_name="one"),
+        endpoint,
+        request,
+        204,
+    )
+
+    assert observed.status == "api_error"
+    assert observed.diagnostic.code == "expected_mismatch"
+    converted = TargetObservation.from_delay("github", observed)
+    assert converted.status == "request_error"
+
+
+@pytest.mark.parametrize(
+    ("failure", "status", "code", "detail"),
+    (
+        (TimeoutError(), "timeout", "request_timeout", ""),
+        (httpx.ReadTimeout("slow"), "timeout", "request_timeout", ""),
+        (http_status_error(504), "timeout", "request_timeout", ""),
+        (http_status_error(503), "api_error", "controller_http", "HTTP 503"),
+        (
+            httpx.ConnectError("refused"),
+            "api_error",
+            "controller_error",
+            "ConnectError",
+        ),
+    ),
+)
+async def test_observation_classifies_timeouts_and_controller_failures(
+    failure, status, code, detail
+):
+    async def request(url: str, timeout: float):
+        raise failure
+
+    observed = await MihomoDelayProbe(timeout_ms=4000).observe(
+        "http://127.0.0.1:9090",
+        ProbeCandidate(fingerprint="one", proxy_name="one"),
         "https://target.test/204",
         request,
         204,
     )
 
-    parsed = urlsplit(calls[0][0])
-    assert observed.status == "success" and observed.delay_ms == 23
-    assert unquote(parsed.path.split("/")[2]) == "HK / premium?#"
-    assert parse_qs(parsed.query) == {
-        "url": ["https://target.test/204"],
-        "timeout": ["4000"],
-        "expected": ["204"],
-    }
-    assert calls[0][1] == 5
+    assert observed.status == status
+    assert observed.diagnostic.code == code
+    assert observed.diagnostic.detail == detail
+
+
+async def test_observation_rejects_invalid_payloads_and_propagates_cancellation():
+    async def invalid_delay(url: str, timeout: float):
+        return {"delay": "slow"}
+
+    invalid = await MihomoDelayProbe().observe(
+        "http://127.0.0.1:9090",
+        ProbeCandidate(fingerprint="one", proxy_name="one"),
+        "https://target.test/204",
+        invalid_delay,
+        204,
+    )
+    assert invalid.status == "api_error"
+    assert invalid.diagnostic.code == "controller_payload"
+
+    async def cancelled(url: str, timeout: float):
+        raise asyncio.CancelledError
+
+    with pytest.raises(asyncio.CancelledError):
+        await MihomoDelayProbe().observe(
+            "http://127.0.0.1:9090",
+            ProbeCandidate(fingerprint="one", proxy_name="one"),
+            "https://target.test/204",
+            cancelled,
+            204,
+        )
 
 
 async def test_wave_deadline_cancels_fixed_workers():
@@ -152,26 +331,39 @@ async def test_session_adapts_to_yield_with_bounded_work_and_one_process(tmp_pat
     executable = tmp_path / "mihomo.exe"
     executable.write_bytes(b"fake")
     processes: list[FakeProcess] = []
+    last_target: dict[str, str] = {}
+    last_delay: dict[str, int] = {}
     active = maximum = direct_calls = candidate_calls = 0
 
     async def request(url: str, timeout: float):
         nonlocal active, maximum, direct_calls, candidate_calls
         if url.endswith("/version"):
             return {"version": "test"}
-        proxy = unquote(urlsplit(url).path.split("/")[2])
-        if proxy.startswith("CONTROL / "):
+        parsed = urlsplit(url)
+        parts = parsed.path.split("/")
+        proxy = unquote(parts[2])
+        control = proxy.startswith("CONTROL / ")
+        if control:
             direct_calls += 1
-            return {"delay": 5}
-        candidate_calls += 1
-        active += 1
-        maximum = max(maximum, active)
-        try:
-            await asyncio.sleep(0)
-            if int(proxy.removeprefix("node-")) % 3:
-                raise RuntimeError("fixture rejection")
-            return {"delay": 20}
-        finally:
-            active -= 1
+        else:
+            candidate_calls += 1
+        if len(parts) == 4:
+            target = parse_qs(parsed.query)["url"][0]
+            last_target[proxy] = target
+            if not control:
+                active += 1
+                maximum = max(maximum, active)
+            try:
+                await asyncio.sleep(0)
+                if not control and int(proxy.removeprefix("node-")) % 3:
+                    raise RuntimeError("fixture rejection")
+                value = 5 if control else 20
+                last_delay[proxy] = value
+                return {"delay": value}
+            finally:
+                if not control:
+                    active -= 1
+        return verified_state(last_target[proxy], last_delay[proxy])
 
     session = MihomoProbeSession(
         executable,
@@ -184,7 +376,7 @@ async def test_session_adapts_to_yield_with_bounded_work_and_one_process(tmp_pat
     nodes = tuple(node(index, f"node-{index}") for index in range(385))
 
     receipt = await session.probe_capabilities(
-        plan(*nodes), TARGETS, CapabilityPolicy(max_published=100)
+        plan(*nodes), LEGACY_STANDARD, CapabilityPolicy(max_published=100)
     )
 
     assert receipt.status == "complete"
@@ -197,10 +389,8 @@ async def test_session_adapts_to_yield_with_bounded_work_and_one_process(tmp_pat
             item.fingerprint for item in nodes if int(item.display_name[5:]) % 3 == 0
         )[:100]
     )
-    assert candidate_calls + direct_calls <= (
-        3 * receipt.attempted + 6 * ((receipt.attempted + 127) // 128)
-    )
-    assert direct_calls == 18
+    assert direct_calls == 36
+    assert candidate_calls == 1024
     assert maximum <= 64
     assert len(processes) == 1 and processes[0].returncode == 0
 
@@ -209,26 +399,18 @@ async def test_session_adapts_to_yield_with_bounded_work_and_one_process(tmp_pat
 async def test_ranking_pilot_measures_beyond_500_without_exceeding_pool(
     tmp_path, ranking, expected_attempts
 ):
-    calls = 0
+    controller = FixtureController()
     process = FakeProcess()
-
-    async def request(url, timeout):
-        nonlocal calls
-        if url.endswith("/version"):
-            return {"version": "test"}
-        proxy = unquote(urlsplit(url).path.split("/")[2])
-        calls += not proxy.startswith("CONTROL / ")
-        return {"delay": 20}
 
     session = MihomoProbeSession(
         tmp_path / "mihomo.exe",
-        delay_probe=MihomoDelayProbe(request_json=request),
+        delay_probe=MihomoDelayProbe(request_json=controller.request),
         process_factory=lambda *args, **kwargs: process,
         validate_config=lambda *args: None,
     )
     receipt = await session.probe_capabilities(
         plan(*(node(index, f"node-{index}") for index in range(1500))),
-        TARGETS,
+        LEGACY_STANDARD,
         CapabilityPolicy(rank_latency=ranking),
     )
 
@@ -236,7 +418,7 @@ async def test_ranking_pilot_measures_beyond_500_without_exceeding_pool(
     assert len(receipt.accepted_fingerprints) == 500
     assert receipt.planned == 1500
     assert receipt.termination == "target_reached"
-    assert calls == 2 * expected_attempts
+    assert controller.candidate_calls == 4 * expected_attempts
     assert process.returncode == 0
 
 
@@ -249,23 +431,21 @@ async def test_ranking_reaches_coverage_before_bounded_extension(
 ):
     process = FakeProcess()
 
-    async def request(url, timeout):
-        if url.endswith("/version"):
-            return {"version": "test"}
-        proxy = unquote(urlsplit(url).path.split("/")[2])
-        if not proxy.startswith("CONTROL / ") and int(proxy.removeprefix("node-")) % 3:
+    def delay(proxy: str, target: str, control: bool) -> int:
+        if not control and int(proxy.removeprefix("node-")) % 3:
             raise RuntimeError("candidate failed")
-        return {"delay": 20}
+        return 5 if control else 20
 
+    controller = FixtureController(delay=delay)
     session = MihomoProbeSession(
         tmp_path / "mihomo.exe",
-        delay_probe=MihomoDelayProbe(request_json=request),
+        delay_probe=MihomoDelayProbe(request_json=controller.request),
         process_factory=lambda *args, **kwargs: process,
         validate_config=lambda *args: None,
     )
     receipt = await session.probe_capabilities(
         plan(*(node(index, f"node-{index}") for index in range(count))),
-        TARGETS,
+        LEGACY_STANDARD,
         CapabilityPolicy(rank_latency=True),
     )
     assert receipt.planned == count
@@ -281,34 +461,29 @@ async def test_invalid_controls_stop_candidates_and_preserve_diagnosis(
 ):
     executable = tmp_path / "mihomo.exe"
     executable.write_bytes(b"fake")
-    candidate_called = False
     process = FakeProcess()
 
-    async def request(url: str, timeout: float):
-        nonlocal candidate_called
-        if url.endswith("/version"):
-            return {"version": "test"}
-        proxy = unquote(urlsplit(url).path.split("/")[2])
-        target = parse_qs(urlsplit(url).query)["url"][0]
-        candidate_called |= not proxy.startswith("CONTROL / ")
-        if "google" in target or "cloudflare" in target:
+    def delay(proxy: str, target: str, control: bool) -> int:
+        if endpoint_id(target) != "github":
             raise TimeoutError
-        return {"delay": 5}
+        return 5 if control else 20
 
+    controller = FixtureController(delay=delay)
     session = MihomoProbeSession(
         executable,
-        delay_probe=MihomoDelayProbe(request_json=request),
+        delay_probe=MihomoDelayProbe(request_json=controller.request),
         process_factory=lambda command, **kwargs: process,
         validate_config=lambda config, home: None,
     )
 
     receipt = await session.probe_capabilities(
-        plan(node(1, "one")), TARGETS, CapabilityPolicy(rank_latency=ranking)
+        plan(node(1, "one")), LEGACY_STANDARD, CapabilityPolicy(rank_latency=ranking)
     )
 
     assert receipt.status == "inconclusive"
     assert receipt.diagnostic.code == "control_unavailable"
-    assert candidate_called is False and process.returncode == 0
+    assert controller.candidate_observations == 0
+    assert process.returncode == 0
 
 
 @pytest.mark.parametrize("ranking", (False, True))
@@ -319,17 +494,26 @@ async def test_deadline_and_cancellation_reap_process_and_workers(tmp_path, rank
     async def exercise(cancel: bool):
         process = FakeProcess()
         started = asyncio.Event()
+        last_target: dict[str, str] = {}
+        last_delay: dict[str, int] = {}
 
         async def request(url: str, timeout: float):
             if url.endswith("/version"):
                 return {"version": "test"}
-            proxy = unquote(urlsplit(url).path.split("/")[2])
-            if proxy.startswith("CONTROL / "):
+            parsed = urlsplit(url)
+            parts = parsed.path.split("/")
+            proxy = unquote(parts[2])
+            if len(parts) == 4:
+                last_target[proxy] = parse_qs(parsed.query)["url"][0]
+                if proxy.startswith("CONTROL / "):
+                    last_delay[proxy] = 5
+                    return {"delay": 5}
+                if cancel or proxy == "node-128":
+                    started.set()
+                    await asyncio.Event().wait()
+                last_delay[proxy] = 5
                 return {"delay": 5}
-            if cancel or proxy == "node-128":
-                started.set()
-                await asyncio.Event().wait()
-            return {"delay": 5}
+            return verified_state(last_target[proxy], last_delay[proxy])
 
         session = MihomoProbeSession(
             executable,
@@ -347,7 +531,7 @@ async def test_deadline_and_cancellation_reap_process_and_workers(tmp_path, rank
                     if not cancel
                     else (node(1, "one"),)
                 ),
-                TARGETS,
+                LEGACY_STANDARD,
                 CapabilityPolicy(rank_latency=ranking),
             )
         )
@@ -378,19 +562,19 @@ async def test_config_rejection_isolated_without_starting_extra_processes(tmp_pa
         if any(proxy["name"] == "bad" for proxy in content["proxies"]):
             raise ValueError("rejected")
 
-    async def request(url: str, timeout: float):
-        return {"version": "test"} if url.endswith("/version") else {"delay": 5}
-
+    controller = FixtureController()
     process = FakeProcess()
     session = MihomoProbeSession(
         executable,
-        delay_probe=MihomoDelayProbe(request_json=request),
+        delay_probe=MihomoDelayProbe(request_json=controller.request),
         process_factory=lambda command, **kwargs: process,
         validate_config=validate,
     )
 
     receipt = await session.probe_capabilities(
-        plan(node(1, "good"), node(2, "bad")), TARGETS, CapabilityPolicy()
+        plan(node(1, "good"), node(2, "bad")),
+        LEGACY_STANDARD,
+        CapabilityPolicy(),
     )
 
     assert receipt.planned == receipt.attempted == 2
@@ -399,6 +583,215 @@ async def test_config_rejection_isolated_without_starting_extra_processes(tmp_pa
     assert [item.status for item in receipt.decisions] == ["capable", "failed"]
     assert receipt.decisions[1].reason == "config_rejected"
     assert process.returncode == 0
+
+
+def target_url(standard: CapabilityStandard, target_id: str) -> str:
+    return str(
+        next(target.url for target in standard.targets if target.id == target_id)
+    )
+
+
+def make_session(tmp_path: Path, controller: FixtureController) -> MihomoProbeSession:
+    executable = tmp_path / "mihomo.exe"
+    executable.write_bytes(b"fake")
+    process = FakeProcess()
+    return MihomoProbeSession(
+        executable,
+        delay_probe=MihomoDelayProbe(request_json=controller.request),
+        process_factory=lambda command, **kwargs: process,
+        validate_config=lambda config, home: None,
+    )
+
+
+async def test_default_standard_probes_sites_then_baseline_and_stops_early(tmp_path):
+    standard = DEFAULT_CAPABILITY_STANDARD
+    controller = FixtureController()
+    session = make_session(tmp_path, controller)
+
+    receipt = await session.probe_capabilities(
+        plan(node(1, "one")), standard, CapabilityPolicy()
+    )
+
+    assert receipt.status == "complete"
+    assert receipt.accepted_fingerprints == ("fingerprint-1",)
+    assert receipt.decisions[0].status == "capable"
+    assert receipt.decisions[0].successful_targets == (
+        "github",
+        "google",
+        "itch",
+        "pinterest",
+    )
+    assert controller.candidate_targets == [
+        ("one", target_url(standard, target_id))
+        for target_id in ("itch", "pinterest", "github", "google")
+    ]
+    assert controller.control_observations == 10
+
+
+async def test_expected_mismatch_counts_as_explicit_failure_and_stops_early(tmp_path):
+    standard = DEFAULT_CAPABILITY_STANDARD
+    itch = target_url(standard, "itch")
+
+    def delay(proxy: str, target: str, control: bool) -> int:
+        return 5 if control else 20
+
+    def state(proxy: str, endpoint: str, delay: int):
+        if proxy == "one" and endpoint == itch:
+            return {"extra": {endpoint: {"alive": False, "history": [{"delay": 0}]}}}
+        return verified_state(endpoint, delay)
+
+    controller = FixtureController(delay=delay, state=state)
+    session = make_session(tmp_path, controller)
+
+    receipt = await session.probe_capabilities(
+        plan(node(1, "one")), standard, CapabilityPolicy()
+    )
+
+    assert receipt.status == "complete"
+    assert receipt.decisions[0].status == "failed"
+    assert receipt.decisions[0].reason == "target_failures"
+    assert receipt.decisions[0].failed_targets == ("itch",)
+    assert receipt.decisions[0].successful_targets == ()
+    assert controller.candidate_targets == [("one", itch)]
+
+
+async def test_explicit_failure_and_timeout_continue_until_conclusive(tmp_path):
+    standard = DEFAULT_CAPABILITY_STANDARD
+
+    def delay(proxy: str, target: str, control: bool) -> int:
+        if control:
+            return 5
+        target_id = next(
+            item.id for item in standard.targets if str(item.url) == target
+        )
+        match target_id:
+            case "github" | "cloudflare":
+                raise RuntimeError("candidate rejected")
+            case "google":
+                raise TimeoutError
+            case _:
+                return 20
+
+    controller = FixtureController(delay=delay)
+    session = make_session(tmp_path, controller)
+
+    receipt = await session.probe_capabilities(
+        plan(node(1, "one")), standard, CapabilityPolicy()
+    )
+
+    assert receipt.status == "complete"
+    assert receipt.decisions[0].status == "failed"
+    assert receipt.decisions[0].reason == "target_failures"
+    assert receipt.decisions[0].failed_targets == ("github", "cloudflare")
+    assert controller.candidate_targets == [
+        ("one", target_url(standard, target_id))
+        for target_id in ("itch", "pinterest", "github", "google", "cloudflare")
+    ]
+
+
+async def test_single_closing_invalid_block_is_inconclusive_without_failing_run(
+    tmp_path,
+):
+    controller = None
+
+    def delay(proxy: str, target: str, control: bool) -> int:
+        if control:
+            if controller.control_observations in (5, 6):
+                raise RuntimeError("closing control failed")
+            return 5
+        return 20
+
+    controller = FixtureController(delay=delay)
+    session = make_session(tmp_path, controller)
+    nodes = tuple(node(index, f"node-{index}") for index in range(129))
+
+    receipt = await session.probe_capabilities(
+        plan(*nodes), LEGACY_STANDARD, CapabilityPolicy()
+    )
+
+    assert receipt.status == "complete"
+    assert receipt.planned == receipt.attempted == 129
+    assert receipt.termination == "candidates_exhausted"
+    assert receipt.accepted_fingerprints == ("fingerprint-128",)
+    assert [item.status for item in receipt.decisions[:128]] == ["inconclusive"] * 128
+    first = receipt.decisions[0]
+    assert first.reason == "invalid_control_window"
+    assert first.failed_targets == ("google", "cloudflare")
+    assert first.successful_targets == () and first.target_delays == ()
+    assert receipt.decisions[128].status == "capable"
+    assert [
+        (item.target_id, item.opening, item.closing) for item in receipt.controls[:3]
+    ] == [
+        ("github", "success", "success"),
+        ("google", "success", "failure"),
+        ("cloudflare", "success", "failure"),
+    ]
+    assert all(
+        item.opening == item.closing == "success" for item in receipt.controls[3:]
+    )
+    assert controller.candidate_observations == 128 * 2 + 2
+
+
+async def test_two_consecutive_unverifiable_blocks_skip_candidates_and_stop(tmp_path):
+    controller = None
+
+    def delay(proxy: str, target: str, control: bool) -> int:
+        if control:
+            if controller.control_observations in (5, 6, 8, 9):
+                raise RuntimeError("control failed")
+            return 5
+        return 20
+
+    controller = FixtureController(delay=delay)
+    session = make_session(tmp_path, controller)
+    nodes = tuple(node(index, f"node-{index}") for index in range(256))
+
+    receipt = await session.probe_capabilities(
+        plan(*nodes), LEGACY_STANDARD, CapabilityPolicy()
+    )
+
+    assert receipt.status == "inconclusive"
+    assert receipt.diagnostic.code == "control_unavailable"
+    assert receipt.decisions == () and receipt.accepted_fingerprints == ()
+    assert receipt.planned is None and receipt.termination is None
+    assert {proxy for proxy, _ in controller.candidate_targets} == {
+        f"node-{index}" for index in range(128)
+    }
+    assert controller.candidate_observations == 128 * 2
+    assert len(receipt.controls) == 6
+    assert [
+        (item.target_id, item.opening, item.closing) for item in receipt.controls[3:]
+    ] == [
+        ("github", "success", "success"),
+        ("google", "failure", "success"),
+        ("cloudflare", "failure", "success"),
+    ]
+
+
+async def test_zero_verifiable_blocks_make_run_inconclusive_after_candidates(
+    tmp_path,
+):
+    controller = None
+
+    def delay(proxy: str, target: str, control: bool) -> int:
+        if control:
+            if controller.control_observations in (5, 6):
+                raise RuntimeError("closing control failed")
+            return 5
+        return 20
+
+    controller = FixtureController(delay=delay)
+    session = make_session(tmp_path, controller)
+
+    receipt = await session.probe_capabilities(
+        plan(node(1, "one")), LEGACY_STANDARD, CapabilityPolicy()
+    )
+
+    assert receipt.status == "inconclusive"
+    assert receipt.diagnostic.code == "control_unavailable"
+    assert receipt.decisions == () and receipt.accepted_fingerprints == ()
+    assert controller.candidate_observations == 2
+    assert len(receipt.controls) == 3
 
 
 NOW = datetime(2026, 9, 2, tzinfo=UTC)
@@ -431,6 +824,12 @@ async def test_real_process_proves_capability_and_releases_local_resources(
             ("cloudflare", f"http://127.0.0.3:{proxy_port}/cloudflare", 200),
         )
     )
+    standard = CapabilityStandard(
+        targets=targets,
+        groups=(
+            CapabilityGroup(targets=("github", "google", "cloudflare"), min_success=2),
+        ),
+    )
     node = ClashNode(
         fingerprint=f"{1:064x}",
         display_name="FIXTURE",
@@ -459,7 +858,7 @@ async def test_real_process_proves_capability_and_releases_local_resources(
 
     try:
         result = await MihomoProbeSession(real_mihomo_path).probe_capabilities(
-            plan, targets, CapabilityPolicy()
+            plan, standard, CapabilityPolicy()
         )
     finally:
         proxy.close()
@@ -508,6 +907,14 @@ async def test_real_mihomo_latency_ranking_selects_faster_loopback_proxy(
             )
             for index in range(1, 4)
         )
+        standard = CapabilityStandard(
+            targets=targets,
+            groups=(
+                CapabilityGroup(
+                    targets=("target-1", "target-2", "target-3"), min_success=2
+                ),
+            ),
+        )
         nodes = tuple(
             node(index, f"node-{index}").model_copy(
                 update={
@@ -526,7 +933,7 @@ async def test_real_mihomo_latency_ranking_selects_faster_loopback_proxy(
         policy = CapabilityPolicy(max_published=1, rank_latency=True)
         started = perf_counter()
         measured = await MihomoProbeSession(real_mihomo_path).probe_capabilities(
-            plan(*nodes), targets, policy
+            plan(*nodes), standard, policy
         )
         selected, report = rank_measured_capable(
             AdmittedCatalog(nodes=nodes),

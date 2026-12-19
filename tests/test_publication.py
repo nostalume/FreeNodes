@@ -8,7 +8,7 @@ import pytest
 
 import freenodes.publication as publication
 from freenodes.capability import (
-    DEFAULT_CAPABILITY_TARGETS,
+    DEFAULT_CAPABILITY_STANDARD,
     CapabilityRunReceipt,
     NodeCapabilityDecision,
 )
@@ -34,6 +34,23 @@ from tests.support import (
 )
 
 NOW = datetime(2026, 8, 29, 6, 0, tzinfo=UTC)
+
+
+def fixture_capability(**overrides):
+    fields = {
+        "targets": DEFAULT_CAPABILITY_STANDARD.targets,
+        "groups": DEFAULT_CAPABILITY_STANDARD.groups,
+        "runner_vantage": "fixture-runner",
+        "planned": 3,
+        "attempted": 1,
+        "capable": 1,
+        "failed": 0,
+        "inconclusive": 0,
+        "accepted": 1,
+        "termination": "time_budget",
+    }
+    fields.update(overrides)
+    return PublicationCapability(**fields)
 
 
 def test_private_validation_is_exclusive_and_receipted_without_secrets(tmp_path):
@@ -123,17 +140,7 @@ def test_publication_report_uses_redacted_receipt_accounting(tmp_path):
         tmp_path,
         validator=ConsumerValidator(),
         now=NOW,
-        capability=PublicationCapability(
-            targets=DEFAULT_CAPABILITY_TARGETS,
-            runner_vantage="fixture-runner",
-            planned=3,
-            attempted=1,
-            capable=1,
-            failed=0,
-            inconclusive=0,
-            accepted=1,
-            termination="time_budget",
-        ),
+        capability=fixture_capability(),
     )
 
     report = render_publication_report(tmp_path)
@@ -141,14 +148,18 @@ def test_publication_report_uses_redacted_receipt_accounting(tmp_path):
         (tmp_path / "nodes" / "publication-receipt.json").read_text()
     )
 
-    assert persisted["schema"] == 4
+    assert persisted["schema"] == 6
     assert "Published 1 of 1 unique eligible nodes" in report
     assert "Publication generation: 2026-08-29T06:00:00+00:00" in report
     assert "Sources: attempted 1" in report
-    assert "Capability (fixture-runner, quorum 2)" in report
-    assert "attempted 1 of 3; stopped because time_budget" in report
+    assert (
+        "Capability (fixture-runner; groups: itch,pinterest 2/2, "
+        "github,google,cloudflare 2/3): attempted 1 of 3; "
+        "stopped because time_budget"
+    ) in report
     assert "capable 1, failed 0, inconclusive 0, accepted 1" in report
-    assert "quality" not in report.casefold()
+    assert "Quality history: 0 entries across 0 generations" in report
+    assert "quorum" not in report
 
     assert "Publication freshness: current" in render_publication_report(
         tmp_path,
@@ -169,12 +180,39 @@ def test_publication_report_uses_redacted_receipt_accounting(tmp_path):
         expires_after=timedelta(hours=24),
     )
 
-    legacy = json.loads(json.dumps(persisted))
-    legacy["schema"] = 3
-    legacy["capability"].pop("planned")
-    legacy["capability"].pop("termination")
-    admitted = publication.admit_publication_manifest_json(json.dumps(legacy).encode())
-    assert "attempted 1, capable 1" in "\n".join(admitted.report_lines())
+    legacy5 = json.loads(json.dumps(persisted))
+    legacy5["schema"] = 5
+    legacy5["capability"].pop("groups")
+    legacy5["capability"]["quorum"] = 2
+    admitted5 = publication.admit_publication_manifest_json(
+        json.dumps(legacy5).encode()
+    )
+    assert isinstance(admitted5, publication.PublicationManifestV5)
+    lines5 = "\n".join(admitted5.report_lines())
+    assert "Capability (fixture-runner, quorum 2)" in lines5
+    assert "attempted 1 of 3; stopped because time_budget" in lines5
+    assert "Quality history: 0 entries across 0 generations" in lines5
+
+    legacy4 = json.loads(json.dumps(legacy5))
+    legacy4["schema"] = 4
+    legacy4.pop("quality_history")
+    admitted4 = publication.admit_publication_manifest_json(
+        json.dumps(legacy4).encode()
+    )
+    assert isinstance(admitted4, publication.PublicationManifestV4)
+    assert "quality" not in "\n".join(admitted4.report_lines()).casefold()
+
+    legacy3 = json.loads(json.dumps(legacy4))
+    legacy3["schema"] = 3
+    legacy3["capability"].pop("planned")
+    legacy3["capability"].pop("termination")
+    admitted3 = publication.admit_publication_manifest_json(
+        json.dumps(legacy3).encode()
+    )
+    assert isinstance(admitted3, publication.PublicationManifestV3)
+    lines3 = "\n".join(admitted3.report_lines())
+    assert "Capability (fixture-runner, quorum 2): attempted 1, capable 1" in lines3
+    assert "quality" not in lines3.casefold()
 
     inconsistent = json.loads(json.dumps(persisted))
     inconsistent["capability"]["planned"] = 0
@@ -470,7 +508,7 @@ def test_history_promotes_with_receipt_or_rolls_back_with_snapshot(tmp_path, fai
     payload = tmp_path / "payload"
     run = sample_catalog(NOW).receipt
     capability = PublicationCapability.from_run(
-        run, DEFAULT_CAPABILITY_TARGETS, "fixture-runner"
+        run, DEFAULT_CAPABILITY_STANDARD, "fixture-runner"
     )
     old_history = QualityHistory.record(
         QualityHistory(),
@@ -584,7 +622,7 @@ def test_real_consumer_validated_history_survives_artifact_handoff(
         validator=validator,
         now=NOW,
         capability=PublicationCapability.from_run(
-            catalog.receipt, DEFAULT_CAPABILITY_TARGETS, "fixture-runner"
+            catalog.receipt, DEFAULT_CAPABILITY_STANDARD, "fixture-runner"
         ),
         quality_history=history,
     )
@@ -675,23 +713,52 @@ def test_quality_history_bounds_generations_and_skips_inconclusive():
     assert all(entry.fingerprint != "c" for entry in updated.generations[0].entries)
 
 
-def test_schema_four_receipt_starts_empty_quality_history(tmp_path):
+def test_schema_six_receipt_starts_empty_quality_history(tmp_path):
     publish_bundle(
         bundle(),
         tmp_path,
         validator=ConsumerValidator(),
         now=NOW,
-        capability=PublicationCapability(
-            targets=DEFAULT_CAPABILITY_TARGETS,
-            runner_vantage="fixture-runner",
-            planned=3,
-            attempted=1,
-            capable=1,
-            failed=0,
-            inconclusive=0,
-            accepted=1,
-            termination="time_budget",
-        ),
+        capability=fixture_capability(),
     )
 
+    persisted = json.loads(
+        (tmp_path / "nodes" / "publication-receipt.json").read_text()
+    )
+    assert persisted["schema"] == 6
     assert load_quality_history(tmp_path).generations == ()
+
+
+def test_v5_receipt_still_loads_quality_history(tmp_path):
+    history = QualityHistory(
+        generations=(
+            QualityHistoryGeneration(
+                observed_at=NOW,
+                entries=(
+                    QualityHistoryEntry(
+                        fingerprint="a",
+                        outcome="capable",
+                        successful_targets=("github", "google"),
+                        delay_ms=100,
+                        consecutive_failures=0,
+                    ),
+                ),
+            ),
+        )
+    )
+    publish_bundle(
+        bundle(),
+        tmp_path,
+        validator=ConsumerValidator(),
+        now=NOW,
+        capability=fixture_capability(),
+        quality_history=history,
+    )
+    receipt_path = tmp_path / "nodes" / "publication-receipt.json"
+    legacy = json.loads(receipt_path.read_text(encoding="utf-8"))
+    legacy["schema"] = 5
+    legacy["capability"].pop("groups")
+    legacy["capability"]["quorum"] = 2
+    receipt_path.write_text(json.dumps(legacy), encoding="utf-8")
+
+    assert load_quality_history(tmp_path) == history

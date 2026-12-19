@@ -330,7 +330,7 @@ async def test_private_latency_pilot_ranks_and_receipts_without_public_mutation(
         )
 
     class MeasuredProbe:
-        async def probe_capabilities(self, plan, targets, policy):
+        async def probe_capabilities(self, plan, standard, policy):
             assert len(plan.entries) == 3
             assert policy.rank_latency is True
             decisions = tuple(
@@ -425,7 +425,7 @@ async def test_publication_ranking_rollout_and_recovery(
         expected_limit = 3
         first = faster = ""
 
-        async def probe_capabilities(self, plan, targets, policy):
+        async def probe_capabilities(self, plan, standard, policy):
             assert policy.rank_latency == self.expected_ranking
             assert policy.max_published == self.expected_limit
             if self.stage == "inconclusive":
@@ -527,7 +527,7 @@ async def test_publication_ranking_rollout_and_recovery(
 
 
 class FirstOnlyProbe:
-    async def probe_capabilities(self, plan, targets, policy):
+    async def probe_capabilities(self, plan, standard, policy):
         decisions = tuple(
             NodeCapabilityDecision(
                 fingerprint=entry.node.fingerprint,
@@ -575,7 +575,11 @@ async def test_publication_requires_capability_after_deterministic_admission(
     manifest = json.loads(
         (tmp_path / "nodes" / "publication-receipt.json").read_bytes()
     )
-    assert manifest["schema"] == 5
+    assert manifest["schema"] == 6
+    assert manifest["capability"]["groups"] == [
+        {"targets": ["itch", "pinterest"], "min_success": 2},
+        {"targets": ["github", "google", "cloudflare"], "min_success": 2},
+    ]
     assert len(manifest["quality_history"]["generations"]) == 1
     assert manifest["capability"]["planned"] == 1
     assert manifest["capability"]["termination"] == "candidates_exhausted"

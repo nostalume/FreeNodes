@@ -18,6 +18,7 @@ from pydantic import TypeAdapter, ValidationError
 from freenodes.capability import (
     CapabilityPolicy,
     CapabilityRunReceipt,
+    CapabilityStandard,
     CapabilityTarget,
     CapabilityTermination,
     DelayObservation,
@@ -30,12 +31,28 @@ from freenodes.capability import (
     TargetObservation,
     ValidatedProbeBatch,
     classify_capability,
+    evaluate_capability,
 )
 from freenodes.mihomo import DelayPayload, MihomoValidator, loopback_port
 from freenodes.nodes import ProbeableNode
 
 JsonRequest = Callable[[str, float], Awaitable[dict[str, Any]]]
 _JSON_OBJECT = TypeAdapter(dict[str, Any])
+
+
+def _verified_expected_delay(state: dict[str, Any], endpoint: str) -> int | None:
+    extras = state.get("extra")
+    if not isinstance(extras, dict):
+        return None
+    entry = extras.get(endpoint)
+    if not isinstance(entry, dict) or entry.get("alive") is not True:
+        return None
+    history = entry.get("history")
+    last = history[-1] if isinstance(history, list) and history else None
+    delay = last.get("delay") if isinstance(last, dict) else None
+    if isinstance(delay, int) and not isinstance(delay, bool) and delay > 0:
+        return delay
+    return None
 
 
 class ProbeSessionError(RuntimeError):
@@ -62,6 +79,10 @@ class MihomoDelayProbe:
         self.deadline = deadline
         self.max_candidates = max_candidates
 
+    @property
+    def request_timeout(self) -> float:
+        return self.timeout_ms / 1000 + 1
+
     async def observe(
         self,
         controller: str,
@@ -78,25 +99,28 @@ class MihomoDelayProbe:
             }
         )
         name = quote(candidate.proxy_name, safe="")
-        url = f"{controller.rstrip('/')}/proxies/{name}/delay?{query}"
+        root = f"{controller.rstrip('/')}/proxies/{name}"
+        timeout = self.request_timeout
+        delay: int | None = None
         try:
-            value = await request_json(url, self.timeout_ms / 1000 + 1)
-            delay = DelayPayload.model_validate(value)
-            return DelayObservation(
-                endpoint=endpoint,
-                status="success",
-                delay_ms=delay.delay,
+            DelayPayload.model_validate(
+                await request_json(f"{root}/delay?{query}", timeout)
             )
+            state = _JSON_OBJECT.validate_python(await request_json(root, timeout))
+            delay = _verified_expected_delay(state, endpoint)
         except asyncio.CancelledError:
             raise
         except (TimeoutError, httpx.TimeoutException):
             return DelayObservation.failed(endpoint, "timeout", "request_timeout")
         except httpx.HTTPStatusError as error:
+            status_code = error.response.status_code
+            if status_code == 504:
+                return DelayObservation.failed(endpoint, "timeout", "request_timeout")
             return DelayObservation.failed(
                 endpoint,
                 "api_error",
                 "controller_http",
-                f"HTTP {error.response.status_code}",
+                f"HTTP {status_code}",
             )
         except ValidationError:
             return DelayObservation.failed(endpoint, "api_error", "controller_payload")
@@ -104,6 +128,14 @@ class MihomoDelayProbe:
             return DelayObservation.failed(
                 endpoint, "api_error", "controller_error", type(error).__name__
             )
+        if delay is None:
+            return DelayObservation.failed(
+                endpoint,
+                "api_error",
+                "expected_mismatch",
+                f"expected HTTP {expected_status}",
+            )
+        return DelayObservation(endpoint=endpoint, status="success", delay_ms=delay)
 
     async def probe_wave(
         self,
@@ -188,10 +220,10 @@ class MihomoProbeSession:
     async def probe_capabilities(
         self,
         plan: ProbePlan,
-        targets: Sequence[CapabilityTarget],
+        standard: CapabilityStandard,
         policy: CapabilityPolicy,
     ) -> CapabilityRunReceipt:
-        admitted_targets = CapabilityTarget.admit_registry(targets, quorum=2)
+        targets = standard.targets
         nodes = plan.nodes[: min(policy.max_candidates, policy.max_full_probes)]
         if not nodes:
             return CapabilityRunReceipt(
@@ -202,7 +234,7 @@ class MihomoProbeSession:
         if len(nodes) > self.delay_probe.max_candidates:
             raise ValueError("probe candidate budget exceeded")
         names = {node.display_name for node in nodes}
-        control_names = {self._control_name(target) for target in admitted_targets}
+        control_names = {self._control_name(target) for target in targets}
         if len(names) != len(nodes) or names & control_names:
             raise ValueError("Mihomo probe names must be unique and non-reserved")
         with tempfile.TemporaryDirectory(prefix="freenodes-mihomo-capability-") as raw:
@@ -228,12 +260,12 @@ class MihomoProbeSession:
                 )
             try:
                 async with self._controller(
-                    root, validated.nodes, admitted_targets
+                    root, validated.nodes, targets
                 ) as connection:
                     result = await self._probe_blocks(
                         *connection,
                         validated.nodes,
-                        admitted_targets,
+                        standard,
                         policy,
                     )
             except ProbeSessionError as error:
@@ -263,18 +295,23 @@ class MihomoProbeSession:
         controller: str,
         request_json: JsonRequest,
         nodes: tuple[ProbeableNode, ...],
-        targets: tuple[CapabilityTarget, ...],
+        standard: CapabilityStandard,
         policy: CapabilityPolicy,
     ) -> CapabilityRunReceipt:
         deadline = asyncio.get_running_loop().time() + self.delay_probe.deadline
+        targets = standard.targets
+        by_id = {target.id: target for target in targets}
+        probe_targets = tuple(by_id[target_id] for target_id in standard.probe_order)
         closing_reserve = min(
             self.delay_probe.deadline / 4,
-            len(targets) * (self.delay_probe.timeout_ms / 1000 + 1),
+            2 * len(targets) * self.delay_probe.request_timeout,
         )
         candidate_deadline = deadline - closing_reserve
         decisions: list[NodeCapabilityDecision] = []
         controls: list[TargetControlWindow] = []
         extension_end = len(nodes)
+        unverifiable_streak = 0
+        verifiable_blocks = 0
 
         async def observe(proxy_name: str, target: CapabilityTarget):
             value = await self.delay_probe.observe(
@@ -294,10 +331,11 @@ class MihomoProbeSession:
                 ]
             )
 
-        async def close_windows(
+        def windows(
             opening: Sequence[TargetObservation],
+            closing: Sequence[TargetObservation] | None = None,
         ) -> tuple[TargetControlWindow, ...]:
-            closing = await observe_controls()
+            closed = opening if closing is None else closing
             return tuple(
                 TargetControlWindow(
                     target_id=target.id,
@@ -305,7 +343,7 @@ class MihomoProbeSession:
                         "success" if opening[index].status == "success" else "failure"
                     ),
                     closing=(
-                        "success" if closing[index].status == "success" else "failure"
+                        "success" if closed[index].status == "success" else "failure"
                     ),
                 )
                 for index, target in enumerate(targets)
@@ -321,60 +359,43 @@ class MihomoProbeSession:
                 )
             block = nodes[offset : min(offset + self.BLOCK_SIZE, extension_end)]
             opening = await observe_controls()
-            if sum(item.status == "success" for item in opening) < 2:
-                controls.extend(await close_windows(opening))
-                return CapabilityRunReceipt(
-                    status="inconclusive",
-                    controls=tuple(controls),
-                    diagnostic=ProbeDiagnostic(code="control_unavailable"),
-                )
-            candidates = tuple(
-                ProbeCandidate(
-                    fingerprint=node.fingerprint,
-                    proxy_name=node.display_name,
-                )
-                for node in block
-            )
-            measured: dict[str, list[TargetObservation]] = defaultdict(list)
-            unresolved = candidates
-            for target in targets:
-                wave = await self.delay_probe.probe_wave(
+            opening_windows = windows(opening)
+            measured = (
+                await self._probe_block(
                     controller,
-                    unresolved,
-                    str(target.url),
                     request_json,
+                    block,
+                    standard,
+                    probe_targets,
+                    opening_windows,
                     candidate_deadline,
-                    target.expected_status,
                 )
-                for candidate in unresolved:
-                    measured[candidate.fingerprint].append(
-                        TargetObservation.from_delay(
-                            target.id, wave[candidate.fingerprint]
-                        )
-                    )
-                unresolved = tuple(
-                    candidate
-                    for candidate in unresolved
-                    if sum(
-                        item.status == "success"
-                        for item in measured[candidate.fingerprint]
-                    )
-                    < 2
-                    and sum(
-                        item.status == "request_error"
-                        for item in measured[candidate.fingerprint]
-                    )
-                    < 2
-                )
-            windows = await close_windows(opening)
-            controls.extend(windows)
+                if standard.verifiable(opening_windows)
+                else {}
+            )
+            closing = await observe_controls()
+            block_windows = windows(opening, closing)
+            controls.extend(block_windows)
             deadline_reached = any(
                 item.status == "cancelled"
                 for values in measured.values()
                 for item in values
             )
-            self._require_control_window(windows)
+            (
+                verifiable_blocks,
+                unverifiable_streak,
+                control_unavailable,
+            ) = self._track_control_block(
+                standard,
+                block_windows,
+                verifiable_blocks,
+                unverifiable_streak,
+            )
+            if control_unavailable:
+                return self._inconclusive(controls)
             if deadline_reached:
+                if verifiable_blocks == 0:
+                    return self._inconclusive(controls)
                 return self._complete(
                     nodes, decisions, controls, policy, "time_budget", deadline=True
                 )
@@ -382,8 +403,8 @@ class MihomoProbeSession:
                 classify_capability(
                     node.fingerprint,
                     measured.get(node.fingerprint, ()),
-                    windows,
-                    quorum=2,
+                    block_windows,
+                    standard=standard,
                 )
                 for node in block
             )
@@ -397,8 +418,80 @@ class MihomoProbeSession:
                 return self._complete(
                     nodes, decisions, controls, policy, "target_reached"
                 )
+        if verifiable_blocks == 0:
+            return self._inconclusive(controls)
         return self._complete(
             nodes, decisions, controls, policy, "candidates_exhausted"
+        )
+
+    @staticmethod
+    def _track_control_block(
+        standard: CapabilityStandard,
+        windows: Sequence[TargetControlWindow],
+        verifiable_blocks: int,
+        unverifiable_streak: int,
+    ) -> tuple[int, int, bool]:
+        if standard.verifiable(windows):
+            return verifiable_blocks + 1, 0, False
+        streak = unverifiable_streak + 1
+        return verifiable_blocks, streak, streak >= 2
+
+    async def _probe_block(
+        self,
+        controller: str,
+        request_json: JsonRequest,
+        block: Sequence[ProbeableNode],
+        standard: CapabilityStandard,
+        probe_targets: Sequence[CapabilityTarget],
+        opening_windows: Sequence[TargetControlWindow],
+        deadline: float,
+    ) -> dict[str, list[TargetObservation]]:
+        measured: dict[str, list[TargetObservation]] = defaultdict(list)
+        valid_ids = {
+            item.target_id
+            for item in opening_windows
+            if item.opening == item.closing == "success"
+        }
+        unresolved: Sequence[ProbeCandidate] = tuple(
+            ProbeCandidate(
+                fingerprint=node.fingerprint,
+                proxy_name=node.display_name,
+            )
+            for node in block
+        )
+        for target in probe_targets:
+            if not unresolved or target.id not in valid_ids:
+                continue
+            wave = await self.delay_probe.probe_wave(
+                controller,
+                unresolved,
+                str(target.url),
+                request_json,
+                deadline,
+                target.expected_status,
+            )
+            for candidate in unresolved:
+                measured[candidate.fingerprint].append(
+                    TargetObservation.from_delay(target.id, wave[candidate.fingerprint])
+                )
+            unresolved = tuple(
+                candidate
+                for candidate in unresolved
+                if evaluate_capability(
+                    standard,
+                    measured[candidate.fingerprint],
+                    opening_windows,
+                ).status
+                == "inconclusive"
+            )
+        return measured
+
+    @staticmethod
+    def _inconclusive(controls: Sequence[TargetControlWindow]) -> CapabilityRunReceipt:
+        return CapabilityRunReceipt(
+            status="inconclusive",
+            controls=tuple(controls),
+            diagnostic=ProbeDiagnostic(code="control_unavailable"),
         )
 
     @staticmethod
@@ -429,11 +522,6 @@ class MihomoProbeSession:
             controls=tuple(controls),
             deadline_reached=deadline,
         )
-
-    @staticmethod
-    def _require_control_window(windows: Sequence[TargetControlWindow]) -> None:
-        if sum(item.opening == item.closing == "success" for item in windows) < 2:
-            raise ProbeSessionError("control_unavailable")
 
     @asynccontextmanager
     async def _controller(

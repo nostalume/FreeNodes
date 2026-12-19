@@ -18,7 +18,7 @@ from pydantic import AwareDatetime, Field
 
 from freenodes.application import Application, CapabilityProbeSession, RunContext
 from freenodes.capability import (
-    DEFAULT_CAPABILITY_TARGETS,
+    DEFAULT_CAPABILITY_STANDARD,
     CapabilityPolicy,
     CapableCatalog,
     LatencyRankingReport,
@@ -182,7 +182,7 @@ async def compare(
                         rank_latency=True,
                     ),
                     history=history,
-                    targets=DEFAULT_CAPABILITY_TARGETS,
+                    standard=DEFAULT_CAPABILITY_STANDARD,
                 ),
                 420,
             )

@@ -50,10 +50,12 @@ class CapableProbe:
     def __init__(self):
         self.sources: tuple[tuple[str, ...], ...] = ()
         self.targets: tuple[str, ...] = ()
+        self.probe_order: tuple[str, ...] = ()
 
-    async def probe_capabilities(self, plan, targets, policy):
+    async def probe_capabilities(self, plan, standard, policy):
         self.sources = tuple(entry.sources for entry in plan.entries)
-        self.targets = tuple(target.id for target in targets)
+        self.targets = tuple(target.id for target in standard.targets)
+        self.probe_order = standard.probe_order
         decisions = tuple(
             capability.NodeCapabilityDecision(
                 fingerprint=entry.node.fingerprint,
@@ -100,7 +102,8 @@ async def test_audit_measures_every_available_source_without_writing(
 
     assert receipt.status == "complete"
     assert probe.sources == (("a",), ("b",))
-    assert probe.targets == ("github", "google", "cloudflare")
+    assert probe.targets == ("github", "google", "cloudflare", "itch", "pinterest")
+    assert probe.probe_order == ("itch", "pinterest", "github", "google", "cloudflare")
     assert tuple(path.name for path in tmp_path.iterdir()) == ("unchanged",)
 
 
@@ -112,7 +115,7 @@ async def test_audit_is_inconclusive_when_controls_are_unusable(monkeypatch, tmp
         return DiscoveryFailure(site_name="b", errors=("unavailable",))
 
     class InconclusiveProbe:
-        async def probe_capabilities(self, plan, targets, policy):
+        async def probe_capabilities(self, plan, standard, policy):
             return capability.CapabilityRunReceipt(
                 status="inconclusive",
                 diagnostic=capability.ProbeDiagnostic(code="control_unavailable"),
@@ -137,16 +140,33 @@ async def test_audit_is_inconclusive_when_controls_are_unusable(monkeypatch, tmp
 NOW = datetime(2026, 9, 2, tzinfo=UTC)
 FINGERPRINT = "a" * 64
 TARGET_IDS = ("github", "google", "cloudflare")
+LEGACY_STANDARD = capability.CapabilityStandard(
+    targets=tuple(
+        capability.CapabilityTarget(
+            id=target_id,
+            url=f"https://{target_id}.test/status",
+            expected_status=204,
+        )
+        for target_id in TARGET_IDS
+    ),
+    groups=(capability.CapabilityGroup(targets=TARGET_IDS, min_success=2),),
+)
+GROUPED_TARGET_IDS = ("github", "google", "cloudflare", "itch", "pinterest")
 
 
-def control_windows(*, invalid: tuple[str, ...] = (), closing: bool = False):
+def control_windows(
+    *,
+    invalid: tuple[str, ...] = (),
+    closing: bool = False,
+    target_ids: tuple[str, ...] = TARGET_IDS,
+):
     return tuple(
         capability.TargetControlWindow(
             target_id=target_id,
             opening="failure" if target_id in invalid and not closing else "success",
             closing="failure" if target_id in invalid and closing else "success",
         )
-        for target_id in TARGET_IDS
+        for target_id in target_ids
     )
 
 
@@ -191,7 +211,7 @@ def test_capability_is_two_distinct_controlled_target_successes(measured, expect
         FINGERPRINT,
         observations(*measured),
         control_windows(),
-        quorum=2,
+        standard=LEGACY_STANDARD,
     )
 
     assert decision.status == expected
@@ -208,10 +228,12 @@ def test_invalid_direct_control_window_makes_quorum_inconclusive(closing):
             ("cloudflare", "success"),
         ),
         control_windows(invalid=("google", "cloudflare"), closing=closing),
-        quorum=2,
+        standard=LEGACY_STANDARD,
     )
 
     assert decision.status == "inconclusive"
+    assert decision.reason == "invalid_control_window"
+    assert decision.failed_targets == ("google", "cloudflare")
 
 
 def provenance(source: str, index: int) -> NodeProvenance:
@@ -243,7 +265,7 @@ def test_source_renaming_cannot_change_accepted_identity():
         FINGERPRINT,
         observations(("github", "success"), ("google", "success")),
         control_windows(),
-        quorum=2,
+        standard=LEGACY_STANDARD,
     )
     old = dual_node(source="old-source")
     renamed = old.model_copy(update={"provenance": (provenance("renamed-source", 0),)})
@@ -266,8 +288,8 @@ def test_source_renaming_cannot_change_accepted_identity():
 
 def test_target_registry_requires_https_distinct_authorities_and_feasible_quorum():
     target = capability.CapabilityTarget
-    admitted = target.admit_registry(
-        (
+    admitted = capability.CapabilityStandard(
+        targets=(
             target(
                 id="github",
                 url="https://raw.githubusercontent.com/x",
@@ -279,22 +301,342 @@ def test_target_registry_requires_https_distinct_authorities_and_feasible_quorum
                 expected_status=204,
             ),
         ),
-        quorum=2,
+        groups=(
+            capability.CapabilityGroup(targets=("github", "google"), min_success=2),
+        ),
     )
 
-    assert len(admitted) == 2
+    assert len(admitted.targets) == 2
     with pytest.raises(ValueError, match="distinct authorities"):
-        target.admit_registry(
-            (
+        capability.CapabilityStandard(
+            targets=(
                 target(id="a", url="https://example.test/a", expected_status=204),
                 target(id="b", url="https://example.test/b", expected_status=204),
             ),
-            quorum=2,
+            groups=(capability.CapabilityGroup(targets=("a", "b"), min_success=1),),
         )
-    with pytest.raises(ValueError, match="quorum"):
-        target.admit_registry(admitted[:1], quorum=2)
+    with pytest.raises(ValueError, match="distinct ids"):
+        capability.CapabilityStandard(
+            targets=(
+                target(id="a", url="https://a.test/a", expected_status=204),
+                target(id="a", url="https://b.test/b", expected_status=204),
+            ),
+            groups=(capability.CapabilityGroup(targets=("a",), min_success=1),),
+        )
+    with pytest.raises(ValueError, match="infeasible"):
+        capability.CapabilityGroup(targets=("github",), min_success=2)
+    with pytest.raises(ValueError, match="distinct"):
+        capability.CapabilityGroup(targets=("github", "github"), min_success=1)
+    with pytest.raises(ValueError, match="unknown targets"):
+        capability.CapabilityStandard(
+            targets=admitted.targets,
+            groups=(
+                capability.CapabilityGroup(targets=("github", "other"), min_success=1),
+            ),
+        )
+    with pytest.raises(ValueError, match="cover every target"):
+        capability.CapabilityStandard(
+            targets=admitted.targets,
+            groups=(capability.CapabilityGroup(targets=("github",), min_success=1),),
+        )
     with pytest.raises(ValueError, match="HTTPS"):
         target(id="plain", url="http://example.test", expected_status=204)
+
+
+def test_default_standard_covers_sites_and_baseline_with_slack_order():
+    standard = capability.DEFAULT_CAPABILITY_STANDARD
+
+    assert tuple(target.id for target in standard.targets) == GROUPED_TARGET_IDS
+    assert tuple((group.targets, group.min_success) for group in standard.groups) == (
+        (("itch", "pinterest"), 2),
+        (("github", "google", "cloudflare"), 2),
+    )
+    assert standard.probe_order == (
+        "itch",
+        "pinterest",
+        "github",
+        "google",
+        "cloudflare",
+    )
+    assert LEGACY_STANDARD.probe_order == TARGET_IDS
+
+
+def test_probe_order_sorts_by_slack_then_declaration_and_keeps_registry_order():
+    targets = tuple(
+        capability.CapabilityTarget(
+            id=target_id,
+            url=f"https://{target_id}.test/status",
+            expected_status=204,
+        )
+        for target_id in ("a", "b", "c", "d", "e")
+    )
+    standard = capability.CapabilityStandard(
+        targets=targets,
+        groups=(
+            capability.CapabilityGroup(targets=("d", "b", "e"), min_success=2),
+            capability.CapabilityGroup(targets=("c", "a"), min_success=1),
+            capability.CapabilityGroup(targets=("a", "b"), min_success=2),
+        ),
+    )
+
+    assert standard.probe_order == ("a", "b", "d", "e", "c")
+    reordered = capability.CapabilityStandard(
+        targets=targets,
+        groups=(
+            capability.CapabilityGroup(targets=("c", "a"), min_success=1),
+            capability.CapabilityGroup(targets=("d", "b", "e"), min_success=2),
+        ),
+    )
+    assert reordered.probe_order == ("a", "c", "b", "d", "e")
+
+
+@pytest.mark.parametrize(
+    ("invalid", "measured", "expected_status", "expected_reason"),
+    (
+        (
+            (),
+            (
+                ("itch", "success"),
+                ("pinterest", "success"),
+                ("github", "success"),
+                ("google", "success"),
+                ("cloudflare", "timeout"),
+            ),
+            "capable",
+            "quorum",
+        ),
+        (
+            (),
+            (
+                ("itch", "request_error"),
+                ("pinterest", "success"),
+                ("github", "success"),
+                ("google", "success"),
+            ),
+            "failed",
+            "target_failures",
+        ),
+        (
+            (),
+            (
+                ("itch", "success"),
+                ("pinterest", "timeout"),
+                ("github", "success"),
+                ("google", "success"),
+            ),
+            "inconclusive",
+            "incomplete_evidence",
+        ),
+        (
+            (),
+            (
+                ("itch", "request_error"),
+                ("pinterest", "timeout"),
+                ("github", "success"),
+                ("google", "success"),
+            ),
+            "failed",
+            "target_failures",
+        ),
+        (
+            (),
+            (
+                ("itch", "success"),
+                ("pinterest", "success"),
+                ("github", "request_error"),
+                ("google", "timeout"),
+            ),
+            "inconclusive",
+            "incomplete_evidence",
+        ),
+        (
+            (),
+            (
+                ("itch", "success"),
+                ("pinterest", "success"),
+                ("github", "request_error"),
+                ("google", "timeout"),
+                ("cloudflare", "request_error"),
+            ),
+            "failed",
+            "target_failures",
+        ),
+        (
+            ("itch",),
+            (
+                ("itch", "success"),
+                ("pinterest", "success"),
+                ("github", "success"),
+                ("google", "success"),
+            ),
+            "inconclusive",
+            "invalid_control_window",
+        ),
+        (
+            ("github",),
+            (
+                ("itch", "success"),
+                ("pinterest", "success"),
+                ("google", "success"),
+                ("cloudflare", "success"),
+            ),
+            "capable",
+            "quorum",
+        ),
+        (
+            ("itch",),
+            (
+                ("pinterest", "success"),
+                ("github", "request_error"),
+                ("google", "request_error"),
+            ),
+            "failed",
+            "target_failures",
+        ),
+    ),
+)
+def test_grouped_standard_uses_three_valued_evidence(
+    invalid, measured, expected_status, expected_reason
+):
+    standard = capability.DEFAULT_CAPABILITY_STANDARD
+    controls = control_windows(
+        invalid=invalid, target_ids=GROUPED_TARGET_IDS, closing=True
+    )
+
+    decision = capability.classify_capability(
+        FINGERPRINT,
+        observations(*measured),
+        controls,
+        standard=standard,
+    )
+
+    assert decision.status == expected_status
+    assert decision.reason == expected_reason
+    if expected_reason == "invalid_control_window":
+        assert decision.failed_targets == invalid
+        assert decision.successful_targets == ()
+        assert decision.target_delays == ()
+    elif invalid:
+        assert not set(invalid).intersection(decision.failed_targets)
+
+
+def test_grouped_evidence_keeps_registry_order_for_successes_and_delays():
+    standard = capability.DEFAULT_CAPABILITY_STANDARD
+
+    decision = capability.classify_capability(
+        FINGERPRINT,
+        observations(
+            ("pinterest", "success"),
+            ("itch", "success"),
+            ("google", "success"),
+            ("github", "success"),
+        ),
+        control_windows(target_ids=GROUPED_TARGET_IDS),
+        standard=standard,
+    )
+
+    assert decision.status == "capable"
+    assert decision.successful_targets == ("github", "google", "itch", "pinterest")
+    assert decision.target_delays == tuple(
+        (target_id, 80) for target_id in ("github", "google", "itch", "pinterest")
+    )
+
+
+def test_evaluator_rejects_incomplete_or_duplicate_evidence():
+    standard = capability.DEFAULT_CAPABILITY_STANDARD
+    controls = control_windows(target_ids=GROUPED_TARGET_IDS)
+    with pytest.raises(capability.CapabilityError, match="control windows"):
+        capability.evaluate_capability(standard, (), controls[:-1])
+    with pytest.raises(capability.CapabilityError, match="control windows"):
+        capability.evaluate_capability(standard, (), (*controls, controls[0]))
+    with pytest.raises(capability.CapabilityError, match="unknown target"):
+        capability.evaluate_capability(
+            standard, observations(("other", "success")), controls
+        )
+    duplicate = observations(("itch", "success"))
+    with pytest.raises(capability.CapabilityError, match="duplicate"):
+        capability.evaluate_capability(standard, (*duplicate, *duplicate), controls)
+
+
+def test_structured_capability_evidence_derives_counts_and_validates_run():
+    standard = capability.DEFAULT_CAPABILITY_STANDARD
+    capable = capability.classify_capability(
+        FINGERPRINT,
+        observations(
+            ("itch", "success"),
+            ("pinterest", "success"),
+            ("github", "success"),
+            ("google", "success"),
+        ),
+        control_windows(target_ids=GROUPED_TARGET_IDS),
+        standard=standard,
+    )
+    failed = capable.model_copy(
+        update={
+            "fingerprint": "b" * 64,
+            "status": "failed",
+            "successful_targets": (),
+            "target_delays": (),
+            "reason": "target_failures",
+        }
+    )
+    run = capability.CapabilityRunReceipt(
+        status="complete",
+        planned=2,
+        termination="candidates_exhausted",
+        decisions=(capable, failed),
+        accepted_fingerprints=(FINGERPRINT,),
+    )
+
+    evidence = capability.StructuredCapabilityEvidence.from_run(
+        run, standard, "fixture-runner"
+    )
+
+    assert evidence.targets == standard.targets
+    assert evidence.groups == standard.groups
+    assert (
+        evidence.planned,
+        evidence.attempted,
+        evidence.capable,
+        evidence.failed,
+        evidence.inconclusive,
+        evidence.accepted,
+    ) == (2, 2, 1, 1, 0, 1)
+    assert evidence.termination == "candidates_exhausted"
+    with pytest.raises(ValueError, match="reconcile"):
+        capability.StructuredCapabilityEvidence(
+            targets=standard.targets,
+            groups=standard.groups,
+            runner_vantage="fixture-runner",
+            planned=2,
+            attempted=3,
+            capable=1,
+            failed=1,
+            inconclusive=0,
+            accepted=1,
+            termination="candidates_exhausted",
+        )
+    inconclusive = capability.CapabilityRunReceipt(
+        status="inconclusive",
+        diagnostic=capability.ProbeDiagnostic(code="control_unavailable"),
+    )
+    with pytest.raises(ValueError, match="complete capability runs"):
+        capability.StructuredCapabilityEvidence.from_run(
+            inconclusive, standard, "fixture-runner"
+        )
+    with pytest.raises(ValueError, match="attempts exceed planned"):
+        capability.StructuredCapabilityEvidence(
+            targets=standard.targets,
+            groups=standard.groups,
+            runner_vantage="fixture-runner",
+            planned=1,
+            attempted=2,
+            capable=1,
+            failed=1,
+            inconclusive=0,
+            accepted=1,
+            termination="candidates_exhausted",
+        )
 
 
 def test_measurement_order_excludes_unaccepted_and_requires_both_projections():
@@ -317,7 +659,7 @@ def test_measurement_order_excludes_unaccepted_and_requires_both_projections():
             node.fingerprint,
             observations(("github", "success"), ("google", "success")),
             control_windows(),
-            quorum=2,
+            standard=LEGACY_STANDARD,
         )
         for node in (clash, uri, dual)
     )
@@ -369,7 +711,7 @@ def test_capable_catalog_rejects_foreign_or_duplicate_acceptance():
 
 
 class InconclusiveProbe:
-    async def probe_capabilities(self, plan, targets, policy):
+    async def probe_capabilities(self, plan, standard, policy):
         return capability.CapabilityRunReceipt(
             status="inconclusive",
             diagnostic=capability.ProbeDiagnostic(code="control_unavailable"),

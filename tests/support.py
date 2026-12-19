@@ -68,7 +68,7 @@ def capable_catalog(admitted):
 
 
 class CapableProbe:
-    async def probe_capabilities(self, plan, targets, policy):
+    async def probe_capabilities(self, plan, standard, policy):
         return capability_receipt(entry.node.fingerprint for entry in plan.entries)
 
 

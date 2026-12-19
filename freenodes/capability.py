@@ -15,11 +15,19 @@ from freenodes.nodes import (
 
 ProbeStatus = Literal["success", "timeout", "api_error", "process_error", "cancelled"]
 CapabilityTermination = Literal["target_reached", "candidates_exhausted", "time_budget"]
+CapabilityReason = Literal[
+    "quorum",
+    "invalid_control_window",
+    "target_failures",
+    "incomplete_evidence",
+    "config_rejected",
+]
 ProbeFailureCode = Literal[
     "request_timeout",
     "controller_http",
     "controller_payload",
     "controller_error",
+    "expected_mismatch",
     "run_deadline",
     "config_rejected",
     "process_start",
@@ -51,22 +59,94 @@ class CapabilityTarget(FrozenModel):
             raise ValueError("capability target has no authority")
         return self.url.host
 
-    @classmethod
-    def admit_registry(
-        cls, targets: Sequence[Self], *, quorum: int
-    ) -> tuple[Self, ...]:
-        admitted = tuple(targets)
-        if quorum < 1 or quorum > len(admitted):
-            raise ValueError("capability quorum is infeasible")
-        if len({target.id for target in admitted}) != len(admitted):
-            raise ValueError("capability targets require distinct ids")
-        if len({target.authority for target in admitted}) != len(admitted):
-            raise ValueError("capability targets require distinct authorities")
-        return admitted
+
+class TargetControlWindow(FrozenModel):
+    target_id: str = Field(min_length=1)
+    opening: Literal["success", "failure"]
+    closing: Literal["success", "failure"]
 
 
-DEFAULT_CAPABILITY_TARGETS = CapabilityTarget.admit_registry(
-    (
+class CapabilityGroup(FrozenModel):
+    targets: tuple[str, ...] = Field(min_length=1, strict=False)
+    min_success: int = Field(ge=1, strict=True)
+
+    @model_validator(mode="after")
+    def validate_group(self) -> Self:
+        if len(set(self.targets)) != len(self.targets):
+            raise ValueError("capability group targets must be distinct")
+        if self.min_success > len(self.targets):
+            raise ValueError("capability group min_success is infeasible")
+        return self
+
+
+def _validate_registry(targets: Sequence[CapabilityTarget]) -> None:
+    if len({target.id for target in targets}) != len(targets):
+        raise ValueError("capability targets require distinct ids")
+    if len({target.authority for target in targets}) != len(targets):
+        raise ValueError("capability targets require distinct authorities")
+
+
+def _admit_registry(
+    targets: Sequence[CapabilityTarget], *, quorum: int
+) -> tuple[CapabilityTarget, ...]:
+    admitted = tuple(targets)
+    if quorum < 1 or quorum > len(admitted):
+        raise ValueError("capability quorum is infeasible")
+    _validate_registry(admitted)
+    return admitted
+
+
+def _validate_standard(
+    targets: Sequence[CapabilityTarget], groups: Sequence[CapabilityGroup]
+) -> None:
+    _validate_registry(targets)
+    known = {target.id for target in targets}
+    covered: set[str] = set()
+    for group in groups:
+        if not set(group.targets).issubset(known):
+            raise ValueError("capability group references unknown targets")
+        covered.update(group.targets)
+    if covered != known:
+        raise ValueError("capability standard must cover every target")
+
+
+class CapabilityStandard(FrozenModel):
+    targets: tuple[CapabilityTarget, ...] = Field(min_length=1, strict=False)
+    groups: tuple[CapabilityGroup, ...] = Field(min_length=1, strict=False)
+
+    @model_validator(mode="after")
+    def validate_standard(self) -> Self:
+        _validate_standard(self.targets, self.groups)
+        return self
+
+    @property
+    def probe_order(self) -> tuple[str, ...]:
+        ranked = sorted(
+            self.groups, key=lambda group: len(group.targets) - group.min_success
+        )
+        return tuple(
+            dict.fromkeys(
+                target.id
+                for group in ranked
+                for target in self.targets
+                if target.id in group.targets
+            )
+        )
+
+    def verifiable(self, controls: Sequence[TargetControlWindow]) -> bool:
+        valid = {
+            item.target_id
+            for item in controls
+            if item.opening == item.closing == "success"
+        }
+        return all(
+            len(valid.intersection(group.targets)) >= group.min_success
+            for group in self.groups
+        )
+
+
+DEFAULT_CAPABILITY_STANDARD = CapabilityStandard(
+    targets=(
         CapabilityTarget(
             id="github",
             url=HttpUrl(
@@ -84,15 +164,22 @@ DEFAULT_CAPABILITY_TARGETS = CapabilityTarget.admit_registry(
             url=HttpUrl("https://cp.cloudflare.com/generate_204"),
             expected_status=204,
         ),
+        CapabilityTarget(
+            id="itch",
+            url=HttpUrl("https://itch.io/robots.txt"),
+            expected_status=200,
+        ),
+        CapabilityTarget(
+            id="pinterest",
+            url=HttpUrl("https://www.pinterest.com/robots.txt"),
+            expected_status=200,
+        ),
     ),
-    quorum=2,
+    groups=(
+        CapabilityGroup(targets=("itch", "pinterest"), min_success=2),
+        CapabilityGroup(targets=("github", "google", "cloudflare"), min_success=2),
+    ),
 )
-
-
-class TargetControlWindow(FrozenModel):
-    target_id: str = Field(min_length=1)
-    opening: Literal["success", "failure"]
-    closing: Literal["success", "failure"]
 
 
 class ProbeCandidate(FrozenModel):
@@ -198,19 +285,16 @@ class TargetObservation(FrozenModel):
         )
 
 
-class NodeCapabilityDecision(FrozenModel):
-    fingerprint: str = Field(min_length=1)
+class CapabilityEvaluation(FrozenModel):
     status: Literal["capable", "failed", "inconclusive"]
     successful_targets: tuple[str, ...] = Field(default=(), strict=False)
     failed_targets: tuple[str, ...] = Field(default=(), strict=False)
     target_delays: tuple[tuple[str, int], ...] = Field(default=(), strict=False)
-    reason: Literal[
-        "quorum",
-        "invalid_control_window",
-        "target_failures",
-        "incomplete_evidence",
-        "config_rejected",
-    ]
+    reason: CapabilityReason
+
+
+class NodeCapabilityDecision(CapabilityEvaluation):
+    fingerprint: str = Field(min_length=1)
 
 
 class CapabilityRunReceipt(FrozenModel):
@@ -259,6 +343,49 @@ class CapabilityRunReceipt(FrozenModel):
         )
 
 
+def _decision_counts(run: CapabilityRunReceipt) -> dict[str, int]:
+    return {
+        status: sum(item.status == status for item in run.decisions)
+        for status in ("capable", "failed", "inconclusive")
+    }
+
+
+def _complete_run(
+    run: CapabilityRunReceipt,
+) -> tuple[int, CapabilityTermination, dict[str, int]]:
+    if run.status != "complete" or run.planned is None or run.termination is None:
+        raise ValueError("only complete capability runs can be published")
+    return run.planned, run.termination, _decision_counts(run)
+
+
+def _reconcile_counts(
+    *,
+    attempted: int,
+    capable: int,
+    failed: int,
+    inconclusive: int,
+    accepted: int,
+) -> None:
+    if attempted != capable + failed + inconclusive:
+        raise ValueError("capability counts do not reconcile")
+    if accepted > capable:
+        raise ValueError("accepted capability count exceeds capable nodes")
+
+
+def _reconcile_terminal(
+    *,
+    attempted: int,
+    planned: int,
+    termination: CapabilityTermination,
+) -> None:
+    if attempted > planned:
+        raise ValueError("capability attempts exceed planned candidates")
+    if termination == "candidates_exhausted" and attempted != planned:
+        raise ValueError("exhausted capability evidence must attempt the plan")
+    if termination == "time_budget" and attempted >= planned:
+        raise ValueError("time-budget evidence requires unattempted candidates")
+
+
 class CapabilityEvidenceV3(FrozenModel):
     targets: tuple[CapabilityTarget, ...] = Field(strict=False)
     quorum: Literal[2] = 2
@@ -271,10 +398,13 @@ class CapabilityEvidenceV3(FrozenModel):
 
     @model_validator(mode="after")
     def reconcile_counts(self) -> Self:
-        if self.attempted != self.capable + self.failed + self.inconclusive:
-            raise ValueError("capability counts do not reconcile")
-        if self.accepted > self.capable:
-            raise ValueError("accepted capability count exceeds capable nodes")
+        _reconcile_counts(
+            attempted=self.attempted,
+            capable=self.capable,
+            failed=self.failed,
+            inconclusive=self.inconclusive,
+            accepted=self.accepted,
+        )
         return self
 
 
@@ -289,36 +419,78 @@ class CapabilityEvidence(CapabilityEvidenceV3):
         targets: Sequence[CapabilityTarget],
         runner_vantage: str,
     ) -> Self:
-        if run.status != "complete" or run.planned is None or run.termination is None:
-            raise ValueError("only complete capability runs can be published")
-        counts = {
-            status: sum(item.status == status for item in run.decisions)
-            for status in ("capable", "failed", "inconclusive")
-        }
+        planned, termination, counts = _complete_run(run)
         return cls(
-            targets=CapabilityTarget.admit_registry(targets, quorum=2),
+            targets=_admit_registry(targets, quorum=2),
             runner_vantage=runner_vantage,
-            planned=run.planned,
+            planned=planned,
             attempted=run.attempted,
             capable=counts["capable"],
             failed=counts["failed"],
             inconclusive=counts["inconclusive"],
             accepted=len(run.accepted_fingerprints),
-            termination=run.termination,
+            termination=termination,
         )
 
     @model_validator(mode="after")
     def reconcile_terminal_counts(self) -> Self:
-        if self.attempted > self.planned:
-            raise ValueError("capability attempts exceed planned candidates")
-        if (
-            self.termination == "candidates_exhausted"
-            and self.attempted != self.planned
-        ):
-            raise ValueError("exhausted capability evidence must attempt the plan")
-        if self.termination == "time_budget" and self.attempted >= self.planned:
-            raise ValueError("time-budget evidence requires unattempted candidates")
+        _reconcile_terminal(
+            attempted=self.attempted,
+            planned=self.planned,
+            termination=self.termination,
+        )
         return self
+
+
+class StructuredCapabilityEvidence(FrozenModel):
+    targets: tuple[CapabilityTarget, ...] = Field(min_length=1, strict=False)
+    groups: tuple[CapabilityGroup, ...] = Field(min_length=1, strict=False)
+    runner_vantage: str = Field(min_length=1)
+    planned: int = Field(ge=0, le=4000, strict=True)
+    attempted: int = Field(ge=0, strict=True)
+    capable: int = Field(ge=0, strict=True)
+    failed: int = Field(ge=0, strict=True)
+    inconclusive: int = Field(ge=0, strict=True)
+    accepted: int = Field(gt=0, strict=True)
+    termination: CapabilityTermination
+
+    @model_validator(mode="after")
+    def reconcile_evidence(self) -> Self:
+        _validate_standard(self.targets, self.groups)
+        _reconcile_counts(
+            attempted=self.attempted,
+            capable=self.capable,
+            failed=self.failed,
+            inconclusive=self.inconclusive,
+            accepted=self.accepted,
+        )
+        _reconcile_terminal(
+            attempted=self.attempted,
+            planned=self.planned,
+            termination=self.termination,
+        )
+        return self
+
+    @classmethod
+    def from_run(
+        cls,
+        run: CapabilityRunReceipt,
+        standard: CapabilityStandard,
+        runner_vantage: str,
+    ) -> Self:
+        planned, termination, counts = _complete_run(run)
+        return cls(
+            targets=standard.targets,
+            groups=standard.groups,
+            runner_vantage=runner_vantage,
+            planned=planned,
+            attempted=run.attempted,
+            capable=counts["capable"],
+            failed=counts["failed"],
+            inconclusive=counts["inconclusive"],
+            accepted=len(run.accepted_fingerprints),
+            termination=termination,
+        )
 
 
 class ValidatedProbeBatch(FrozenModel):
@@ -349,60 +521,113 @@ class CapabilityPolicy(FrozenModel):
         return self
 
 
-def classify_capability(
-    fingerprint: str,
+def evaluate_capability(
+    standard: CapabilityStandard,
     observations: Sequence[TargetObservation],
     controls: Sequence[TargetControlWindow],
-    *,
-    quorum: int = 2,
-) -> NodeCapabilityDecision:
+) -> CapabilityEvaluation:
     windows = {item.target_id: item for item in controls}
-    if quorum < 1 or len(windows) != len(controls):
-        raise CapabilityError("invalid capability quorum or duplicate control window")
-    valid = tuple(
-        target_id
-        for target_id, item in windows.items()
-        if item.opening == item.closing == "success"
-    )
-    if len(valid) < quorum:
-        invalid = tuple(target_id for target_id in windows if target_id not in valid)
-        return NodeCapabilityDecision(
-            fingerprint=fingerprint,
-            status="inconclusive",
-            failed_targets=invalid,
-            reason="invalid_control_window",
-        )
+    target_ids = tuple(target.id for target in standard.targets)
+    if len(windows) != len(controls) or set(windows) != set(target_ids):
+        raise CapabilityError("control windows must cover each target exactly once")
     measured = {item.target_id: item for item in observations}
     if len(measured) != len(observations) or not set(measured).issubset(windows):
         raise CapabilityError("duplicate or unknown target observation")
+    valid = {
+        target_id
+        for target_id, item in windows.items()
+        if item.opening == item.closing == "success"
+    }
+    invalid = tuple(target_id for target_id in target_ids if target_id not in valid)
+    measured_status = {
+        target_id: measured[target_id].status
+        for target_id in valid
+        if target_id in measured
+    }
     successes = tuple(
         target_id
-        for target_id in valid
-        if measured.get(target_id) and measured[target_id].status == "success"
+        for target_id in target_ids
+        if measured_status.get(target_id) == "success"
     )
     failures = tuple(
         target_id
-        for target_id in valid
-        if measured.get(target_id) and measured[target_id].status == "request_error"
+        for target_id in target_ids
+        if measured_status.get(target_id) == "request_error"
     )
     delays = tuple(
         (target_id, delay)
         for target_id in successes
         if (delay := measured[target_id].delay_ms) is not None
     )
-    if len(successes) >= quorum:
-        status, reason = "capable", "quorum"
-    elif len(valid) - len(failures) < quorum:
-        status, reason = "failed", "target_failures"
-    else:
-        status, reason = "inconclusive", "incomplete_evidence"
-    return NodeCapabilityDecision(
-        fingerprint=fingerprint,
-        status=status,
+    group_states: list[bool | None] = []
+    unverifiable = False
+    for group in standard.groups:
+        group_valid = tuple(
+            target_id
+            for target_id in target_ids
+            if target_id in valid and target_id in group.targets
+        )
+        if len(group_valid) < group.min_success:
+            unverifiable = True
+            group_states.append(None)
+            continue
+        statuses = tuple(measured_status.get(target_id) for target_id in group_valid)
+        group_successes = statuses.count("success")
+        group_unknowns = sum(
+            status not in ("success", "request_error") for status in statuses
+        )
+        if group_successes >= group.min_success:
+            group_states.append(True)
+        elif group_successes + group_unknowns < group.min_success:
+            group_states.append(False)
+        else:
+            group_states.append(None)
+    if any(state is False for state in group_states):
+        return CapabilityEvaluation(
+            status="failed",
+            successful_targets=successes,
+            failed_targets=failures,
+            target_delays=delays,
+            reason="target_failures",
+        )
+    if all(state is True for state in group_states):
+        return CapabilityEvaluation(
+            status="capable",
+            successful_targets=successes,
+            failed_targets=failures,
+            target_delays=delays,
+            reason="quorum",
+        )
+    if unverifiable:
+        return CapabilityEvaluation(
+            status="inconclusive",
+            failed_targets=invalid,
+            reason="invalid_control_window",
+        )
+    return CapabilityEvaluation(
+        status="inconclusive",
         successful_targets=successes,
         failed_targets=failures,
         target_delays=delays,
-        reason=reason,
+        reason="incomplete_evidence",
+    )
+
+
+def classify_capability(
+    fingerprint: str,
+    observations: Sequence[TargetObservation],
+    controls: Sequence[TargetControlWindow],
+    *,
+    standard: CapabilityStandard,
+) -> NodeCapabilityDecision:
+    evaluation = evaluate_capability(standard, observations, controls)
+    return NodeCapabilityDecision(
+        fingerprint=fingerprint,
+        status=evaluation.status,
+        successful_targets=evaluation.successful_targets,
+        failed_targets=evaluation.failed_targets,
+        target_delays=evaluation.target_delays,
+        reason=evaluation.reason,
     )
 
 

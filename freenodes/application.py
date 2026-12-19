@@ -8,11 +8,11 @@ from typing import Literal, Protocol
 from pydantic import AwareDatetime, Field
 
 from freenodes.capability import (
-    DEFAULT_CAPABILITY_TARGETS,
+    DEFAULT_CAPABILITY_STANDARD,
     CapabilityError,
     CapabilityPolicy,
     CapabilityRunReceipt,
-    CapabilityTarget,
+    CapabilityStandard,
     CapableCatalog,
     LatencyRankingReport,
     ProbePlan,
@@ -69,7 +69,7 @@ class CapabilityProbeSession(Protocol):
     async def probe_capabilities(
         self,
         plan: ProbePlan,
-        targets: tuple[CapabilityTarget, ...],
+        standard: CapabilityStandard,
         policy: CapabilityPolicy,
     ) -> CapabilityRunReceipt: ...
 
@@ -203,7 +203,7 @@ class Application:
         probe_session: CapabilityProbeSession,
         policy: CapabilityPolicy | None = None,
         now: datetime | None = None,
-        targets: tuple[CapabilityTarget, ...] = DEFAULT_CAPABILITY_TARGETS,
+        standard: CapabilityStandard = DEFAULT_CAPABILITY_STANDARD,
     ) -> CapabilityRunReceipt:
         observed_at = now or datetime.now(UTC)
         context = RunContext(
@@ -220,7 +220,7 @@ class Application:
             admitted.catalog,
             quality_policy,
         )
-        return await probe_session.probe_capabilities(plan, targets, quality_policy)
+        return await probe_session.probe_capabilities(plan, standard, quality_policy)
 
     async def _discover(self, context: RunContext) -> DiscoveredRun:
         budget = DiscoveryBudget(self.discovery)
@@ -309,7 +309,7 @@ class Application:
         validator: BundleValidator,
         probe_session: CapabilityProbeSession,
         policy: CapabilityPolicy | None = None,
-        targets: tuple[CapabilityTarget, ...] = DEFAULT_CAPABILITY_TARGETS,
+        standard: CapabilityStandard = DEFAULT_CAPABILITY_STANDARD,
         runner_vantage: str = "local",
         registry: SubscriptionURLs | None = None,
         now: datetime | None = None,
@@ -339,7 +339,7 @@ class Application:
             admission.catalog,
             probe_session,
             quality_policy,
-            targets,
+            standard,
             history=previous_history,
         )
         if ranking is not None:
@@ -356,7 +356,7 @@ class Application:
         try:
             capability = PublicationCapability.from_run(
                 measurement,
-                targets,
+                standard,
                 runner_vantage,
             )
         except (CapabilityError, ValueError) as error:
@@ -398,7 +398,7 @@ class Application:
         target: str | None = None,
         registry: SubscriptionURLs | None = None,
         policy: CapabilityPolicy | None = None,
-        targets: tuple[CapabilityTarget, ...] = DEFAULT_CAPABILITY_TARGETS,
+        standard: CapabilityStandard = DEFAULT_CAPABILITY_STANDARD,
     ) -> ValidationReceipt:
         public_dir = Path("nodes")
         validation_parent = validate_bundle_output_parent(output_parent, public_dir)
@@ -421,7 +421,7 @@ class Application:
             admission.catalog,
             probe_session,
             quality_policy,
-            targets,
+            standard,
             history=history,
         )
 
@@ -439,12 +439,12 @@ class Application:
         admitted: AdmittedCatalog,
         probe_session: CapabilityProbeSession,
         policy: CapabilityPolicy,
-        targets: tuple[CapabilityTarget, ...],
+        standard: CapabilityStandard,
         history: QualityHistory | None = None,
     ) -> tuple[CapableCatalog, CapabilityRunReceipt, LatencyRankingReport | None]:
         plan = plan_probe_candidates(admitted, policy, history)
         started = perf_counter()
-        measurement = await probe_session.probe_capabilities(plan, targets, policy)
+        measurement = await probe_session.probe_capabilities(plan, standard, policy)
         if measurement.status != "complete":
             detail = (
                 measurement.diagnostic.code if measurement.diagnostic else "unknown"
