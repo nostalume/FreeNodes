@@ -1,12 +1,26 @@
 proxies:
-- name: US · HTTP · kooker · 0C0D5402
+- name: US · HTTP · kooker · 41E72FB4
   type: http
-  server: 172.64.68.89
+  server: 172.64.69.89
   port: 443
   skip-cert-verify: true
   tls: true
   udp: true
-- name: US · HYSTERIA · kooker · 2F212AA2
+- name: FR · HYSTERIA · kooker · 7CA96085
+  type: hysteria
+  server: 195.154.44.227
+  port: 55668
+  alpn:
+  - h3
+  down: '20'
+  obfs: ''
+  protocol: ''
+  skip-cert-verify: true
+  sni: ''
+  up: '20'
+  disable-sni: true
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+- name: US · HYSTERIA · kooker · 908D8C13
   type: hysteria
   server: 204.202.24.20
   port: 35678
@@ -17,59 +31,186 @@ proxies:
   protocol: ''
   skip-cert-verify: true
   sni: www.bing.com
-  udp: true
   up: '100'
   auth-str: dongtaiwang.com
-- name: FR · HYSTERIA · kooker · 3C4E2417
-  type: hysteria
-  server: 195.154.44.227
-  port: 55668
-  alpn:
-  - h3
-  down: '20'
+- name: TH · SOCKS5 · kooker · 0480D170
+  type: socks5
+  server: 109.66.136.242
+  port: 62000
   skip-cert-verify: true
-  udp: true
-  up: '20'
-  x-toolall-mihomo: true
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-- name: FR · HYSTERIA · kooker · C0757EE5
-  type: hysteria
-  server: 163.172.117.163
-  port: 36699
-  alpn:
-  - h3
-  down: '55'
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
-  udp: true
-  up: '11'
-  password: dongtaiwang.com
-  auth-str: dongtaiwang.com
-- name: US · VLESS · kooker · F27A4C49
-  type: vless
-  server: 76.9.109.7
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-  network: tcp
-  packet-encoding: xudp
-  tls: true
-  udp: true
-  xudp: true
-  servername: cloudflare.com
-- name: US · VMESS · kooker · 516C9D89
+  username: r3ZzP8WW
+  password: zdnivBaI
+- name: US · VMESS · kooker · E0C6C2C2
   type: vmess
-  server: 173.232.182.168
+  server: 173.232.182.114
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   network: tcp
+  skip-cert-verify: false
   tls: true
   udp: true
+  xudp: true
   servername: xmfhlpy.com
+- name: US · HYSTERIA · kooker · AEFDE699
+  type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  alpn:
+  - h3
+  down: '100'
+  obfs: ''
+  protocol: ''
+  skip-cert-verify: true
+  sni: ''
+  up: '100'
+  disable-sni: true
+  auth-str: dongtaiwang.com
+- name: TH · SOCKS5 · kooker · 066860B0
+  type: socks5
+  server: 103.13.213.185
+  port: 42000
+  skip-cert-verify: true
+  username: usercd7b
+  password: 7b2958
+- name: FR · HYSTERIA · kooker · F844F8B5
+  type: hysteria
+  server: 62.210.70.191
+  port: 24667
+  alpn:
+  - h3
+  down: '55'
+  obfs: ''
+  protocol: udp
+  skip-cert-verify: true
+  sni: ''
+  up: '11'
+  disable-sni: true
+  auth-str: dongtaiwang.com
+- name: VN · SOCKS5 · kooker · 20271F27
+  type: socks5
+  server: 221.133.22.195
+  port: 62000
+  skip-cert-verify: true
+  username: KUs4xRXd
+  password: 480w0Yy4
+- name: ID · SOCKS5 · kooker · 3044344A
+  type: socks5
+  server: 202.155.99.119
+  port: 62000
+  skip-cert-verify: true
+  username: gebHTLF6
+  password: APJ7RmY9
+- name: TH · SOCKS5 · kooker · 3BEC800D
+  type: socks5
+  server: 151.246.90.253
+  port: 42000
+  skip-cert-verify: true
+  username: q0LB0jjF
+  password: zku3Z7LD
+- name: TH · SOCKS5 · kooker · 5413F6F3
+  type: socks5
+  server: 109.66.135.179
+  port: 62000
+  skip-cert-verify: true
+  username: BKE6uict
+  password: iPCfwOuw
+- name: TH · SOCKS5 · kooker · 67A05FA2
+  type: socks5
+  server: 103.14.164.202
+  port: 42000
+  skip-cert-verify: true
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: TH · SOCKS5 · kooker · 6925F69F
+  type: socks5
+  server: 45.201.39.74
+  port: 62000
+  skip-cert-verify: true
+  username: y2stTQnf
+  password: wj2sNvDu
+- name: SG · SOCKS5 · kooker · 6A5D3D11
+  type: socks5
+  server: 66.80.2.252
+  port: 62000
+  skip-cert-verify: true
+  username: usereb7d
+  password: c0a34a
+- name: TH · SOCKS5 · kooker · 6BD03D78
+  type: socks5
+  server: 151.246.108.69
+  port: 42000
+  skip-cert-verify: true
+  username: h87527jJ
+  password: fAgE2jqK
+- name: TH · SOCKS5 · kooker · 6C15A375
+  type: socks5
+  server: 87.84.49.245
+  port: 62000
+  skip-cert-verify: true
+  username: ks878449260d
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+- name: MX · SOCKS5 · kooker · 74DAE0AE
+  type: socks5
+  server: 94.194.166.52
+  port: 42000
+  skip-cert-verify: true
+  username: userLRgK
+  password: KsPAxZGn
+- name: TH · SOCKS5 · kooker · 79B5124E
+  type: socks5
+  server: 151.246.108.20
+  port: 42000
+  skip-cert-verify: true
+  username: h87527jJ
+  password: fAgE2jqK
+- name: TH · SOCKS5 · kooker · 7E00BEFA
+  type: socks5
+  server: 151.246.109.86
+  port: 42000
+  skip-cert-verify: true
+  username: AJ3d9gJw
+  password: 1pB7HV6u
+- name: TH · SOCKS5 · kooker · 8EA9191C
+  type: socks5
+  server: 45.201.36.125
+  port: 62000
+  skip-cert-verify: true
+  username: y2stTQnf
+  password: wj2sNvDu
+- name: ID · SOCKS5 · kooker · 9807891F
+  type: socks5
+  server: 202.155.99.222
+  port: 62000
+  skip-cert-verify: true
+  username: gebHTLF6
+  password: APJ7RmY9
+- name: TH · SOCKS5 · kooker · B3EAB5C8
+  type: socks5
+  server: 103.14.164.30
+  port: 42000
+  skip-cert-verify: true
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: PH · SOCKS5 · kooker · BC44B481
+  type: socks5
+  server: 103.18.230.166
+  port: 42000
+  skip-cert-verify: true
+  username: um3v8zkl
+  password: jpmqsctc
+- name: VN · SOCKS5 · kooker · DA78EDA5
+  type: socks5
+  server: 221.133.22.51
+  port: 62000
+  skip-cert-verify: true
+  username: KUs4xRXd
+  password: 480w0Yy4
+- name: TH · SOCKS5 · kooker · E3D4210E
+  type: socks5
+  server: 103.14.164.126
+  port: 42000
+  skip-cert-verify: true
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
