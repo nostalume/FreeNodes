@@ -1,69 +1,75 @@
 proxies:
-- name: FR · HTTP · kooker · D090CF3D
+- name: US · HTTP · kooker · 0C0D5402
   type: http
-  server: 87.98.174.157
-  port: 6103
+  server: 172.64.68.89
+  port: 443
   skip-cert-verify: true
   tls: true
   udp: true
-- name: DE · VLESS · kooker · ACB35B28
+- name: US · HYSTERIA · kooker · 2F212AA2
+  type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  alpn:
+  - h3
+  down: '100'
+  obfs: ''
+  protocol: ''
+  skip-cert-verify: true
+  sni: www.bing.com
+  udp: true
+  up: '100'
+  auth-str: dongtaiwang.com
+- name: FR · HYSTERIA · kooker · 3C4E2417
+  type: hysteria
+  server: 195.154.44.227
+  port: 55668
+  alpn:
+  - h3
+  down: '20'
+  skip-cert-verify: true
+  udp: true
+  up: '20'
+  x-toolall-mihomo: true
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+- name: FR · HYSTERIA · kooker · C0757EE5
+  type: hysteria
+  server: 163.172.117.163
+  port: 36699
+  alpn:
+  - h3
+  down: '55'
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  udp: true
+  up: '11'
+  password: dongtaiwang.com
+  auth-str: dongtaiwang.com
+- name: US · VLESS · kooker · F27A4C49
   type: vless
-  server: 170.62.194.104
-  port: 443
+  server: 76.9.109.7
+  port: 52014
   reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  client-fingerprint: chrome
-  encryption: none
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: random
   flow: xtls-rprx-vision
   network: tcp
+  packet-encoding: xudp
   tls: true
   udp: true
   xudp: true
-  servername: anytype.io
-- name: DE · VLESS · kooker · 3A3361B0
-  type: vless
-  server: 170.62.194.101
-  port: 443
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  client-fingerprint: chrome
-  encryption: none
-  flow: xtls-rprx-vision
-  network: tcp
-  tls: true
-  udp: true
-  xudp: true
-  servername: anytype.io
-- name: DE · VLESS · kooker · B5E7C99C
-  type: vless
-  server: 170.62.194.102
-  port: 443
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  client-fingerprint: chrome
-  encryption: none
-  flow: xtls-rprx-vision
-  network: tcp
-  tls: true
-  udp: true
-  xudp: true
-  servername: anytype.io
-- name: US · VMESS · kooker · FA4F9AF9
+  servername: cloudflare.com
+- name: US · VMESS · kooker · 516C9D89
   type: vmess
-  server: 173.232.182.161
-  port: 1270
+  server: 173.232.182.168
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: raw
-  skip-cert-verify: false
+  network: tcp
   tls: true
   udp: true
-  xudp: true
   servername: xmfhlpy.com
