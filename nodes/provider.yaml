@@ -14,8 +14,8 @@ proxy-groups:
   type: url-test
   use:
   - au1rxx-clash
+  - au1rxx-v2ray
   - clashmeta
-  - clashnode
   - clashstair
   - datiya
   - freeclashnode
@@ -24,6 +24,9 @@ proxy-groups:
   - nodev2ray
   - radikal
   - shaoyouvip
+  - ts-sf-clash
+  - ts-sf-v2ray
+  - wzmwayne
   url: https://www.gstatic.com/generate_204
   interval: 600
   tolerance: 150
@@ -37,8 +40,8 @@ proxy-groups:
   - DIRECT
   use:
   - au1rxx-clash
+  - au1rxx-v2ray
   - clashmeta
-  - clashnode
   - clashstair
   - datiya
   - freeclashnode
@@ -47,6 +50,9 @@ proxy-groups:
   - nodev2ray
   - radikal
   - shaoyouvip
+  - ts-sf-clash
+  - ts-sf-v2ray
+  - wzmwayne
 - name: 🇨🇳 Mainland China
   type: select
   proxies:
@@ -98,15 +104,15 @@ proxy-providers:
     url: https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/au1rxx-clash.yaml
     path: ./proxy_providers/au1rxx-clash.yaml
     interval: 3600
+  au1rxx-v2ray:
+    type: http
+    url: https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/au1rxx-v2ray.yaml
+    path: ./proxy_providers/au1rxx-v2ray.yaml
+    interval: 3600
   clashmeta:
     type: http
     url: https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/clashmeta.yaml
     path: ./proxy_providers/clashmeta.yaml
-    interval: 3600
-  clashnode:
-    type: http
-    url: https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/clashnode.yaml
-    path: ./proxy_providers/clashnode.yaml
     interval: 3600
   clashstair:
     type: http
@@ -147,4 +153,19 @@ proxy-providers:
     type: http
     url: https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/shaoyouvip.yaml
     path: ./proxy_providers/shaoyouvip.yaml
+    interval: 3600
+  ts-sf-clash:
+    type: http
+    url: https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/ts-sf-clash.yaml
+    path: ./proxy_providers/ts-sf-clash.yaml
+    interval: 3600
+  ts-sf-v2ray:
+    type: http
+    url: https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/ts-sf-v2ray.yaml
+    path: ./proxy_providers/ts-sf-v2ray.yaml
+    interval: 3600
+  wzmwayne:
+    type: http
+    url: https://raw.githubusercontent.com/nostalume/FreeNodes/HEAD/nodes/wzmwayne.yaml
+    path: ./proxy_providers/wzmwayne.yaml
     interval: 3600
