@@ -1,4 +1,11 @@
 proxies:
+- name: JP · HTTP · kooker · E0973330
+  type: http
+  server: 18.182.134.122
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
 - name: FR · HYSTERIA · kooker · 8BA5360C
   type: hysteria
   server: 163.172.117.163
@@ -10,26 +17,6 @@ proxies:
   skip-cert-verify: true
   udp: true
   up: 11
-  auth-str: dongtaiwang.com
-- name: JP · HTTP · kooker · E0973330
-  type: http
-  server: 18.182.134.122
-  port: 443
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: FR · HYSTERIA · kooker · E230A58D
-  type: hysteria
-  server: 163.172.117.163
-  port: 36699
-  alpn:
-  - h3
-  down: '55'
-  skip-cert-verify: true
-  sni: bing.com
-  udp: true
-  up: '11'
-  x-toolall-mihomo: true
   auth-str: dongtaiwang.com
 - name: FR · VLESS · kooker · 2C2E977F
   type: vless
@@ -47,3 +34,16 @@ proxies:
   udp: true
   xudp: true
   servername: apple.com
+- name: FR · HYSTERIA · kooker · E230A58D
+  type: hysteria
+  server: 163.172.117.163
+  port: 36699
+  alpn:
+  - h3
+  down: '55'
+  skip-cert-verify: true
+  sni: bing.com
+  udp: true
+  up: '11'
+  x-toolall-mihomo: true
+  auth-str: dongtaiwang.com
