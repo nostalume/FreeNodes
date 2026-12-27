@@ -1,58 +1,62 @@
 proxies:
-- name: FR · HYSTERIA · kooker · 0CFB5919
+- name: US · HTTP · kooker · 0C0D5402
+  type: http
+  server: 172.64.68.89
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: US · HYSTERIA · kooker · 2896CDB3
   type: hysteria
-  server: 195.154.44.227
-  port: 55668
+  server: 204.202.24.20
+  port: 35678
   alpn:
   - h3
-  down: '20'
+  down: '100'
   skip-cert-verify: true
-  up: '20'
-  x-toolall-mihomo: true
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-- name: KR · SOCKS5 · kooker · 403B48A1
-  type: socks5
-  server: 183.106.215.208
-  port: 1080
-- name: FR · HYSTERIA · kooker · B052FA39
-  type: hysteria
-  server: 163.172.117.163
-  port: 36699
-  alpn:
-  - h3
-  down: '55'
-  protocol: udp
-  skip-cert-verify: true
-  up: '11'
+  udp: true
+  up: '100'
   x-toolall-mihomo: true
   auth-str: dongtaiwang.com
-- name: TH · SOCKS5 · kooker · BF46A302
-  type: socks5
-  server: 103.14.164.126
-  port: 42000
-  username: route164JIa2CBPxfy
-  password: VAwyJQX0iKMJiyCw5UVK9wGH
-- name: FR · HYSTERIA · kooker · CDE2BD1B
-  type: hysteria
-  server: 163.172.117.163
-  port: 36699
-  alpn:
-  - h3
-  down: '55'
+- name: NL · HYSTERIA2 · kooker · 413A4CCD
+  type: hysteria2
+  server: 212.34.137.105
+  port: 443
+  down: ''
+  fingerprint: ''
+  obfs: ''
+  obfs-password: ''
+  skip-cert-verify: false
+  sni: shorts.blog-forme.ru
+  udp: true
+  up: ''
+  password: 9acefc01-f649-42f8-a09e-9d62414f140b
+- name: US · HTTP · kooker · 0AA0AA38
+  type: http
+  server: 172.64.68.89
+  port: 443
   skip-cert-verify: true
-  sni: bing.com
-  up: '11'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: TH · SOCKS5 · kooker · 68054FAE
-  type: socks5
-  server: 103.14.164.202
-  port: 42000
-  username: route164JIa2CBPxfy
-  password: VAwyJQX0iKMJiyCw5UVK9wGH
-- name: TH · SOCKS5 · kooker · 93362691
-  type: socks5
-  server: 103.14.164.30
-  port: 42000
-  username: route164JIa2CBPxfy
-  password: VAwyJQX0iKMJiyCw5UVK9wGH
+  tls: true
+  udp: true
+  username: "null"
+  password: "null"
+- name: NL · VLESS · kooker · C2FEBC26
+  type: vless
+  server: 132.243.221.139
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  client-fingerprint: firefox
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  servername: nl2.relaysurf.icu
+- name: US · HTTP · kooker · 41E72FB4
+  type: http
+  server: 172.64.69.89
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
