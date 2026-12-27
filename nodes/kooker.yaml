@@ -1,186 +1,58 @@
 proxies:
-- name: US · HTTP · kooker · 3BF68D26
-  type: http
-  server: 23.133.176.14
-  port: 443
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: US · HYSTERIA · kooker · D85396BD
+- name: FR · HYSTERIA · kooker · 0CFB5919
   type: hysteria
-  server: 204.202.24.21
-  port: 35678
+  server: 195.154.44.227
+  port: 55668
   alpn:
   - h3
-  down: 20 Mbps
+  down: '20'
+  skip-cert-verify: true
+  up: '20'
+  x-toolall-mihomo: true
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+- name: KR · SOCKS5 · kooker · 403B48A1
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+- name: FR · HYSTERIA · kooker · B052FA39
+  type: hysteria
+  server: 163.172.117.163
+  port: 36699
+  alpn:
+  - h3
+  down: '55'
   protocol: udp
   skip-cert-verify: true
-  sni: www.bing.com
-  udp: true
-  up: 20 Mbps
+  up: '11'
   x-toolall-mihomo: true
   auth-str: dongtaiwang.com
-- name: US · SS · kooker · 26557622
-  type: ss
-  server: 167.88.63.29
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: FR · VLESS · kooker · B8B01C45
-  type: vless
-  server: 164.138.2.35
-  port: 8443
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-    short-id: 6ba85179e30d4fc2
-  uuid: 5d01aab9-4daf-4d0b-b4b7-467774895419
-  client-fingerprint: chrome
-  encryption: none
-  flow: xtls-rprx-vision
-  network: tcp
-  packet-encoding: xudp
-  tls: true
-  udp: true
-  xudp: true
-  servername: apple.com
-- name: NL · HTTP · kooker · A402D1AF
-  type: http
-  server: 51.159.225.196
-  port: 23856
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  password: None
-- name: US · HYSTERIA · kooker · A6B2B610
+- name: TH · SOCKS5 · kooker · BF46A302
+  type: socks5
+  server: 103.14.164.126
+  port: 42000
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: FR · HYSTERIA · kooker · CDE2BD1B
   type: hysteria
-  server: 204.202.24.22
-  port: 35678
+  server: 163.172.117.163
+  port: 36699
   alpn:
   - h3
-  down: '20'
-  servername: www.bing.com
+  down: '55'
   skip-cert-verify: true
-  sni: www.bing.com
-  udp: true
-  up: '20'
-  x-toolall-mihomo: true
-  password: dongtaiwang.com
-  auth-str: dongtaiwang.com
-- name: NL · VLESS · kooker · 0F4ECB0A
-  type: vless
-  server: 164.37.224.249
-  port: 443
-  reality-opts:
-    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
-    short-id: f72d4a2c7cbbacb1
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  client-fingerprint: qq
-  network: xhttp
-  tls: true
-  udp: true
-  xhttp-opts:
-    host: 80cb66x.nl13.h1clayd.click
-    mode: auto
-    path: /d610f026b146
-  servername: 80cb66x.nl13.h1clayd.click
-- name: NL · HTTP · kooker · 189A0B50
-  type: http
-  server: 51.15.24.45
-  port: 443
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: US · HYSTERIA · kooker · 6BEC0011
-  type: hysteria
-  server: 204.202.24.22
-  port: 35678
-  alpn:
-  - h3
-  down: '20'
-  skip-cert-verify: true
-  udp: true
-  up: '20'
+  sni: bing.com
+  up: '11'
   x-toolall-mihomo: true
   auth-str: dongtaiwang.com
-- name: US · HYSTERIA · kooker · 2896CDB3
-  type: hysteria
-  server: 204.202.24.20
-  port: 35678
-  alpn:
-  - h3
-  down: '100'
-  skip-cert-verify: true
-  udp: true
-  up: '100'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: DE · SS · kooker · E68AA4D7
-  type: ss
-  server: 8.211.31.20
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-- name: DE · VLESS · kooker · 3516BA7E
-  type: vless
-  server: 135.126.85.18
-  port: 443
-  uuid: e4fbe023-396f-4a12-aee7-7ebe84d7dac8
-  alpn:
-  - h2
-  client-fingerprint: qq
-  encryption: none
-  grpc-opts:
-    grpc-service-name: 5562b356fd09309f
-  network: grpc
-  packet-encoding: xudp
-  tls: true
-  udp: true
-  xudp: true
-  servername: quill-harbor.cdn.cachefleet.com
-- name: ZZ · SS · clashstair · FE4B52D1
-  type: ss
-  server: 185.184.128.1
-  port: 22
-  cipher: chacha20-ietf-poly1305
-  udp: true
-  password: YxcLKKJQXxQYojaF
-- name: NL · VLESS · kooker · 4CB92004
-  type: vless
-  server: 13.141.36.33
-  port: 443
-  reality-opts:
-    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
-    short-id: f72d4a2c7cbbacb1
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  client-fingerprint: chrome
-  network: xhttp
-  packet-encoding: xudp
-  tls: true
-  udp: true
-  xhttp-opts:
-    host: 80cb66x.nl13.h1clayd.click
-    mode: auto
-    path: /d610f026b146
-  xudp: true
-  servername: 80cb66x.nl13.h1clayd.click
-- name: DE · HTTP · kooker · B6025672
-  type: http
-  server: 213.109.163.119
-  port: 443
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: ID · VLESS · kooker · BBFF4765
-  type: vless
-  server: 168.110.215.172
-  port: 8443
-  uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
-  network: ws
-  tls: false
-  udp: true
-  ws-opts:
-    headers:
-      Host: 168.110.215.172
-    path: /
+- name: TH · SOCKS5 · kooker · 68054FAE
+  type: socks5
+  server: 103.14.164.202
+  port: 42000
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: TH · SOCKS5 · kooker · 93362691
+  type: socks5
+  server: 103.14.164.30
+  port: 42000
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
