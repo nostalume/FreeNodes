@@ -1,62 +1,29 @@
 proxies:
-- name: US · HTTP · kooker · 0C0D5402
-  type: http
-  server: 172.64.68.89
-  port: 443
+- name: US · HYSTERIA · kooker · 8C30828C
+  type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  alpn:
+  - h3
+  down: '20'
+  obfs: ''
+  protocol: ''
   skip-cert-verify: true
-  tls: true
-  udp: true
-- name: US · HYSTERIA · kooker · 2896CDB3
+  sni: ''
+  up: '20'
+  disable-sni: true
+  auth-str: dongtaiwang.com
+- name: US · HYSTERIA · kooker · AEFDE699
   type: hysteria
   server: 204.202.24.20
   port: 35678
   alpn:
   - h3
   down: '100'
-  skip-cert-verify: true
-  udp: true
-  up: '100'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: NL · HYSTERIA2 · kooker · 413A4CCD
-  type: hysteria2
-  server: 212.34.137.105
-  port: 443
-  down: ''
-  fingerprint: ''
   obfs: ''
-  obfs-password: ''
-  skip-cert-verify: false
-  sni: shorts.blog-forme.ru
-  udp: true
-  up: ''
-  password: 9acefc01-f649-42f8-a09e-9d62414f140b
-- name: US · HTTP · kooker · 0AA0AA38
-  type: http
-  server: 172.64.68.89
-  port: 443
+  protocol: ''
   skip-cert-verify: true
-  tls: true
-  udp: true
-  username: "null"
-  password: "null"
-- name: NL · VLESS · kooker · C2FEBC26
-  type: vless
-  server: 132.243.221.139
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  client-fingerprint: firefox
-  network: xhttp
-  tls: true
-  udp: true
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  servername: nl2.relaysurf.icu
-- name: US · HTTP · kooker · 41E72FB4
-  type: http
-  server: 172.64.69.89
-  port: 443
-  skip-cert-verify: true
-  tls: true
-  udp: true
+  sni: ''
+  up: '100'
+  disable-sni: true
+  auth-str: dongtaiwang.com

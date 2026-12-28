@@ -1,46 +1,36 @@
 proxies:
-- name: US · ANYTLS · wzmwayne · E719CBC9
-  type: anytls
-  server: us010.fjolskylduoryggisverndar.com
-  port: 443
-  skip-cert-verify: true
-  udp: true
-  x-toolall-mihomo: true
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-- name: ZZ · SS · au1rxx-clash · 344AD49E
-  type: ss
-  server: 173.232.182.99
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · HYSTERIA · wzmwayne · 79BF3B66
-  type: hysteria
-  server: 137.175.82.41
-  port: 25671
-  alpn:
-  - h3
-  down: '55'
-  skip-cert-verify: true
-  up: '11'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: ZZ · TROJAN · au1rxx-clash · EA47838A
-  type: trojan
-  server: iikk.j7qe.47mb.a.rros.cc
-  port: 9444
-  skip-cert-verify: true
-  sni: ''
-  udp: true
-  password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
-- name: DE · HYSTERIA2 · wzmwayne · FDFBB5D2
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 42F30E11
   type: hysteria2
-  server: 45.132.245.195
-  port: 57733
+  server: 129.225.181.46
+  port: 8443
   skip-cert-verify: true
-  sni: qq.edgeo.site
+  sni: 129.225.181.46%252cjp
+  password: oracle_hy2_pass_2026
+- name: JP · ANYTLS · shaoyouvip · 083E659A
+  type: anytls
+  server: jp-1.fzvip1.com
+  port: 24160
+  client-fingerprint: chrome
+  udp: true
+  sni: www.mihoyo.com
+  skip-cert-verify: true
+  password: bd596c57-76fe-4da7-8832-4fa46c67d02d
+- name: KR · ANYTLS · wzmwayne · A8A50150
+  type: anytls
+  server: 177.0.139.170
+  port: 56778
+  skip-cert-verify: true
+  sni: www.lamer.com.jp
+  udp: true
   x-toolall-mihomo: true
-  password: f50c6965-df53-46fb-8015-bb7633af6835
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+- name: ZZ · HYSTERIA2 · wzmwayne · FB52FAA8
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: bing.com%2525252cjp
+  password: oracle_hy2_pass_2026
 - name: US · SS · clashmeta · 011F04A0
   type: ss
   server: 216.106.176.197
@@ -49,7 +39,143 @@ proxies:
   sub_tag: F003-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · SS · wzmwayne · 0084ED33
+- name: US · TROJAN · clashmeta · 4BCE9E89
+  type: trojan
+  server: 107.174.218.92
+  port: 8443
+  client-fingerprint: chrome
+  skip-cert-verify: false
+  sni: 107.174.218.92
+  sub_tag: M003-260806
+  udp: true
+  network: tcp
+  password: dHv013vydkcElOjBP24jhj
+- name: ZZ · SS · wzmwayne · 07672C24
+  type: ss
+  server: 162.251.61.64
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 0E574167
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: bing.com%25252cjp%25252cjp
+  password: oracle_hy2_pass_2026
+- name: US · VLESS · wzmwayne · 2525D815
+  type: vless
+  server: 173.232.182.115
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: false
+  client-fingerprint: random
+- name: ZZ · SS · au1rxx-clash · 1036A649
+  type: ss
+  server: 38.91.101.148
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: CA · VMESS · clashmeta · 252B47A5
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  sub_tag: M003-260806
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: /?telegram---@pirozi_argap---@pirozi_argap---@pirozi_argap---@pirozi_argap
+- name: US · VMESS · wzmwayne · 5621FE8B
+  type: vmess
+  server: 173.232.182.132
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- name: ZZ · TROJAN · au1rxx-clash · EA47838A
+  type: trojan
+  server: iikk.j7qe.47mb.a.rros.cc
+  port: 9444
+  skip-cert-verify: true
+  sni: ''
+  udp: true
+  password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
+- name: ZZ · HYSTERIA2 · clashstair · 2EED1FD7
+  type: hysteria2
+  server: 172.239.247.105
+  port: 47751
+  udp: true
+  sni: api.push.apple.com
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
+  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+- name: JP · ANYTLS · wzmwayne · AF9A52C2
+  type: anytls
+  server: 177.0.139.170
+  port: 56777
+  skip-cert-verify: true
+  sni: www.lamer.com.jp
+  udp: true
+  x-toolall-mihomo: true
+  password: 7435d9dc-af4e-4e81-a3d8-97750a428fa7
+- name: ZZ · VLESS · au1rxx-clash · 1EDF1B75
+  type: vless
+  server: 173.232.182.160
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: random
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: cloudflare.com
+  tls: true
+  udp: true
+- name: ZZ · SS · clashstair · E1FE5D6D
+  type: ss
+  server: 64.204.147.90
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · HYSTERIA2 · wzmwayne · 055E2193
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525d1%252580%2525d2%2525b9%2525d2%2525af%2525d2%2525b9%2525d2%2525af
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 67964F79
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: off%252525252cjp
+  password: oracle_hy2_pass_2026
+- name: US · SS · clashmeta · 0084ED33
   type: ss
   server: 38.107.226.133
   port: 19999
@@ -57,62 +183,66 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · VMESS · wzmwayne · 3101D7AF
-  type: vmess
-  server: 68.233.32.20
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+- name: US · SOCKS5 · wzmwayne · 4CBB5465
+  type: socks5
+  server: 23.230.200.136
+  port: 62000
+  username: uqywawrz
+  password: tta09q3b
+- name: ZZ · SS · au1rxx-clash · 07CAC217
+  type: ss
+  server: 38.91.100.83
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: US · TROJAN · clashmeta · 7395EFBF
+  type: trojan
+  server: 107.174.218.92
+  port: 8443
   client-fingerprint: chrome
   network: tcp
-  sub_tag: B007-260618
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
-- name: DE · ANYTLS · wzmwayne · 513BE115
-  type: anytls
-  server: de004.fjolskylduoryggisverndar.com
-  port: 443
-  skip-cert-verify: true
-  udp: true
-  x-toolall-mihomo: true
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-- name: NL · HYSTERIA2 · wzmwayne · 1BA7974B
-  type: hysteria2
-  server: 172.239.237.61
-  port: 47751
-  obfs: salamander
-  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-  skip-cert-verify: true
-  sni: api.push.apple.com
-  x-toolall-mihomo: true
-  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-- name: ZZ · HYSTERIA2 · au1rxx-clash · B40DD599
-  type: hysteria2
-  server: 185.184.223.135
-  port: 443
-  skip-cert-verify: true
-  sni: "off"
-  password: 9df5fd4683520f3ca1b87bf140efd3e3
-- name: ZZ · SS · au1rxx-clash · 0B5C3F88
-  type: ss
-  server: 140.150.199.18
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · SS · wzmwayne · 0BD92C37
-  type: ss
-  server: 38.83.113.67
-  port: 19999
-  cipher: aes-256-gcm
+  skip-cert-verify: false
+  sni: 107.174.218.92
   sub_tag: A004-260618
   udp: true
+  password: dHv013vydkcElOjBP24jhj
+- name: ZZ · SS · wzmwayne · 0895E744
+  type: ss
+  server: 172.111.36.151
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VMESS · au1rxx-clash · AF16F820
+- name: CA · VLESS · wzmwayne · 60A1A8A2
+  type: vless
+  server: 173.232.182.115
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: ZZ · VLESS · au1rxx-clash · 16943E08
+  type: vless
+  server: 5.161.16.83
+  port: 443
+  reality-opts:
+    public-key: LnZaCOjY8aYSxSHKUiXzZ7gOZPbl4QqDFsJ9KELcQC4
+    short-id: bec997b2f7
+  uuid: d2147855-9cea-445e-9e04-16e29f5cdbdb
+  client-fingerprint: firefox
+  network: raw
+  servername: www.oracle.com
+  tls: true
+  udp: true
+- name: CA · VMESS · clashmeta · 5E9FCEF3
   type: vmess
   server: 134.195.196.211
   port: 18000
@@ -120,30 +250,68 @@ proxies:
   alterId: 0
   cipher: auto
   network: tcp
-  udp: true
-- name: ZZ · SS · au1rxx-clash · 3C0DE6A3
-  type: ss
-  server: 76.9.109.9
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · SS · wzmwayne · 26FE8B61
-  type: ss
-  server: 76.9.109.27
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
   skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · SS · au1rxx-clash · 11DD7E32
+  sub_tag: C002-260622
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+- name: ZZ · HYSTERIA2 · clashstair · 9CD90DAB
+  type: hysteria2
+  server: 104.105.95.186
+  port: 52446
+  udp: true
+  sni: api.push.apple.com
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 38db7215428a2328ac66f512b3782c7d
+  password: 28b48446ccb714a831ed40b9dbd845e9
+- name: US · VMESS · wzmwayne · 12CE5B00
+  type: vmess
+  server: 173.232.182.168
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: ZZ · VMESS · au1rxx-clash · 22E64239
+  type: vmess
+  server: 173.232.182.89
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 54D6614D
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: bing.com,jp,jp
+  password: oracle_hy2_pass_2026
+- name: ZZ · SS · au1rxx-clash · 0ECF1DB2
   type: ss
-  server: 140.150.199.26
+  server: 167.88.62.206
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · HYSTERIA2 · wzmwayne · 0A143DCF
+  type: hysteria2
+  server: 66.90.116.144
+  port: 443
+  skip-cert-verify: true
+  sni: app.streamru30.net
+  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
 - name: ZZ · VLESS · au1rxx-clash · 52DAB0B7
   type: vless
   server: 76.9.109.52
@@ -158,9 +326,52 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: US · VLESS · wzmwayne · 74A1E432
+- name: US · SS · clashmeta · 1AEE259C
+  type: ss
+  server: 38.86.135.113
+  port: 19999
+  cipher: aes-256-gcm
+  sub_tag: A004-260618
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: US · SOCKS5 · wzmwayne · DB09BD0E
+  type: socks5
+  server: 23.230.200.136
+  port: 62000
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  udp: true
+  x-toolall-mihomo: true
+  username: uqywawrz
+  password: tta09q3b
+- name: ZZ · VMESS · au1rxx-clash · AF16F820
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  udp: true
+- name: US · SS · wzmwayne · 26FE8B61
+  type: ss
+  server: 76.9.109.27
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · HYSTERIA2 · au1rxx-clash · B809C1CD
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: 129.225.181.46
+  password: oracle_hy2_pass_2026
+- name: US · VLESS · wzmwayne · 2D0C86ED
   type: vless
-  server: 76.9.109.79
+  server: 173.232.182.16
   port: 52014
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
@@ -171,6 +382,35 @@ proxies:
   tls: true
   servername: cloudflare.com
   sni: cloudflare.com
+  skip-cert-verify: false
+  client-fingerprint: random
+- name: ZZ · SS · au1rxx-clash · 347A0CAA
+  type: ss
+  server: 67.220.73.139
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: SG · ANYTLS · shaoyouvip · 6A1B6379
+  type: anytls
+  server: hk-1.fzvip1.com
+  port: 24200
+  client-fingerprint: chrome
+  udp: true
+  sni: www.lamer.com.sg
+  skip-cert-verify: true
+  password: bd596c57-76fe-4da7-8832-4fa46c67d02d
+- name: US · VMESS · wzmwayne · 34C7EF5F
+  type: vmess
+  server: 173.232.182.116
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
   skip-cert-verify: false
   client-fingerprint: chrome
 - name: ZZ · VLESS · au1rxx-clash · 224F7366
@@ -187,21 +427,167 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: GB · SS · wzmwayne · 131A8235
+- name: ZZ · VMESS · au1rxx-clash · 8AB9BCE1
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  udp: true
+- name: ZZ · VMESS · clashstair · 8C75713A
+  type: vmess
+  server: 64.204.147.89
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: ZZ · HYSTERIA2 · wzmwayne · 12DB7C55
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525e2%252581%2525bf%2525c3%25259f%2525c2%2525ab%2525e2%252581%2525bf%2525c3%25259f
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: ZZ · HYSTERIA2 · au1rxx-clash · C0808AF6
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: bing.com,jp,jp,jp
+  password: oracle_hy2_pass_2026
+- name: JP · SOCKS5 · wzmwayne · EDC79783
+  type: socks5
+  server: 103.248.150.66
+  port: 42000
+  username: paZFN3JA
+  password: EGJDy5Kg
+- name: ZZ · SS · au1rxx-clash · 344AD49E
   type: ss
-  server: 198.244.201.129
+  server: 173.232.182.99
   port: 19999
   cipher: aes-256-gcm
-  sub_tag: A001-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · SS · au1rxx-clash · 56DFA7E2
+- name: ZZ · SS · wzmwayne · 09FA7A3F
   type: ss
-  server: 76.9.109.18
+  server: 38.121.43.82
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · VLESS · au1rxx-clash · 38DA68DE
+  type: vless
+  server: 38.145.220.193
+  port: 443
+  reality-opts:
+    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
+    short-id: 446efed1ff571486
+  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: www.cloudflare.com
+  tls: true
+  udp: true
+- name: US · VLESS · wzmwayne · 1499BBA9
+  type: vless
+  server: 173.232.182.169
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: false
+  client-fingerprint: random
+- name: ZZ · VMESS · au1rxx-clash · 24609487
+  type: vmess
+  server: 173.232.182.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+- name: US · VLESS · clashmeta · 039D17F3
+  type: vless
+  server: 199.237.101.119
+  port: 10038
+  uuid: bc427bea-8cf1-4831-9879-79055c9cd743
+  client-fingerprint: chrome
+  network: ws
+  sub_tag: B004-260618
+  tls: true
+  udp: true
+  ws-opts:
+    headers:
+      Host: 9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.125 Safari/537.36
+    path: /@Marisa_kristi
+  xudp: true
+  packet-encoding: xudp
+  servername: 9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev
+- name: US · VMESS · wzmwayne · 18217C62
+  type: vmess
+  server: 173.232.182.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 36C146B9
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: 129.225.181.46%2cjp%2cjp
+  password: oracle_hy2_pass_2026
+- name: US · VMESS · clashmeta · 3101D7AF
+  type: vmess
+  server: 68.233.32.20
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  client-fingerprint: chrome
+  network: tcp
+  sub_tag: B007-260618
+  tls: true
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- name: ZZ · SS · au1rxx-clash · 41172F0A
+  type: ss
+  server: 167.88.62.69
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · HYSTERIA2 · wzmwayne · 2DFAC0B5
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: bing.com%2cjp%2cjp%2cjp
+  password: oracle_hy2_pass_2026
 - name: ZZ · VLESS · au1rxx-clash · 11581911
   type: vless
   server: 50.3.39.52
@@ -216,132 +602,43 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · 1F0A0CA4
+- name: US · SS · clashmeta · 2086344F
+  type: ss
+  server: 169.197.141.141
+  port: 19999
+  cipher: aes-256-gcm
+  sub_tag: A004-260618
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · VMESS · clashstair · D0F9D5B1
   type: vmess
-  server: 50.3.39.17
+  server: 64.204.147.89
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
   udp: true
-- name: ZZ · VLESS · au1rxx-clash · 0D91DC88
+  tls: true
+  servername: xmfhlpy.com
+- name: US · VLESS · wzmwayne · 376E4621
   type: vless
-  server: 95.215.201.7
+  server: 173.232.182.52
   port: 52014
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: random
   flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
   udp: true
-- name: ZZ · VMESS · au1rxx-clash · 028AB83D
-  type: vmess
-  server: 15.204.109.149
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
   skip-cert-verify: false
-  tls: true
-  udp: true
-- name: ZZ · HYSTERIA · clashstair · D9028F2B
-  type: hysteria
-  server: 137.175.82.41
-  port: 25673
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: CH · SS · wzmwayne · 1B4BFA78
-  type: ss
-  server: 186.190.215.207
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: A001-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VMESS · au1rxx-clash · 037FE7F0
+  client-fingerprint: chrome
+- name: US · VMESS · wzmwayne · 24A39396
   type: vmess
-  server: 67.220.70.102
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: US · VMESS · wzmwayne · 3E6F9278
-  type: vmess
-  server: 68.67.199.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: ZZ · SS · au1rxx-clash · 0593F85D
-  type: ss
-  server: 15.204.109.149
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · au1rxx-clash · 006283FF
-  type: vless
-  server: 50.3.39.61
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  udp: true
-- name: ID · SOCKS5 · wzmwayne · D9899A50
-  type: socks5
-  server: 198.87.102.86
-  port: 62000
-  username: Q7rN4d2S
-  password: KzL82W3E
-- name: ZZ · HYSTERIA2 · au1rxx-clash · A6A621B2
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https%3a%2f%2ft.me%2fwangcai2%c3%b0%c2%9f%c2%87
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · SS · au1rxx-clash · 3D569BC2
-  type: ss
-  server: 23.158.200.116
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · VMESS · wzmwayne · 22E39E87
-  type: vmess
-  server: 76.9.109.53
-  port: 1270
+  server: 173.232.182.177
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
@@ -350,6 +647,67 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
+  client-fingerprint: chrome
+- name: ZZ · VLESS · au1rxx-clash · 166BB94D
+  type: vless
+  server: 45.43.206.124
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: cloudflare.com
+  tls: true
+  udp: true
+- name: DE · VLESS · clashmeta · 3A772BF6
+  type: vless
+  server: 159.195.207.238
+  port: 49313
+  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
+  network: tcp
+  sub_tag: A001-260618
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+- name: US · HYSTERIA · wzmwayne · 126D69CE
+  type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  alpn:
+  - h3
+  down: 20 Mbps
+  protocol: udp
+  skip-cert-verify: true
+  sni: www.bing.com
+  up: 20 Mbps
+  x-toolall-mihomo: true
+  auth-str: dongtaiwang.com
+- name: ZZ · HYSTERIA2 · wzmwayne · 765B24B8
+  type: hysteria2
+  server: vpn-tw-002.fastervpn.world
+  port: 443
+  skip-cert-verify: true
+  sni: vpn-tw-002.fastervpn.world%25255cu0026insecure%25253d1%25255cu0026allowinsecure%25253d1
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: ZZ · HYSTERIA2 · au1rxx-clash · 5E261666
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: 129.225.181.46,jp
+  password: oracle_hy2_pass_2026
+- name: CA · SS · wzmwayne · BD88D97E
+  type: ss
+  server: 202.50.253.128
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: ZZ · VLESS · au1rxx-clash · 22723B95
   type: vless
   server: 45.86.48.7
@@ -364,162 +722,24 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: US · HYSTERIA · wzmwayne · 7CEECB91
-  type: hysteria
-  server: 137.175.82.42
-  port: 20022
-  alpn:
-  - h3
-  down: '20'
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
-  tls: true
-  up: '20'
-  x-toolall-mihomo: true
-  password: dongtaiwang.com
-  auth-str: dongtaiwang.com
-- name: TH · SOCKS5 · wzmwayne · B0FE0555
-  type: socks5
-  server: 131.143.142.68
-  port: 62000
-  username: 91X6zEp7
-  password: 4bnDELxq
-- name: ZZ · HYSTERIA2 · au1rxx-clash · FA0CE4E7
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https%2525253a%2525252f%2525252ft.me%2525252fwangcai2%252525e2%25252581%252525bf%252525c3%2525259f%252525c2%252525ab%252525e2%25252581%252525bf%252525c3%2525259f
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: FR · SS · wzmwayne · 0A17ED89
-  type: ss
-  server: 172.99.189.13
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: M003-260806
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: SE · VLESS · wzmwayne · 10A382EA
+- name: US · VLESS · wzmwayne · 7548591F
   type: vless
-  server: 109.66.98.61
-  port: 443
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  client-fingerprint: firefox
-  network: tcp
-  servername: 6d0d3ct.se5.h1clayd.shop
-  tls: true
-  x-toolall-mihomo: true
-- name: ZZ · VLESS · au1rxx-clash · 03D0F088
-  type: vless
-  server: 95.215.201.7
+  server: 173.232.182.178
   port: 52014
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: firefox
   flow: xtls-rprx-vision
-  network: tcp
+  udp: true
+  tls: true
   servername: cloudflare.com
-  tls: true
-  udp: true
-- name: ZZ · HYSTERIA · clashstair · 5315ECA7
-  type: hysteria
-  server: 204.202.24.21
-  port: 35678
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  sni: www.bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: DE · VMESS · wzmwayne · 31188A73
-  type: vmess
-  server: 50.3.39.42
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
+  sni: cloudflare.com
   skip-cert-verify: false
-- name: US · HYSTERIA · wzmwayne · 3BE52445
-  type: hysteria
-  server: 137.175.82.42
-  port: 20022
-  alpn:
-  - h3
-  down: '20'
-  protocol: udp
-  skip-cert-verify: true
-  up: '20'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 26E7A014
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525e2%252581%2525bf%2525c3%25259f
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ID · SOCKS5 · wzmwayne · 95652E00
-  type: socks5
-  server: 202.155.99.222
-  port: 62000
-  username: gebHTLF6
-  password: APJ7RmY9
-- name: ZZ · SS · au1rxx-clash · 2CEFC579
-  type: ss
-  server: 128.1.186.73
-  port: 8080
-  cipher: rc4-md5
-  udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: IT · SS · wzmwayne · 35FBC8A7
-  type: ss
-  server: 202.50.253.54
-  port: 19999
-  cipher: aes-256-gcm
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · HYSTERIA · clashstair · C994A8DA
-  type: hysteria
-  server: 137.175.82.42
-  port: 20022
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: ZZ · VLESS · wzmwayne · 2145043C
-  type: vless
-  server: 217.119.143.9
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   client-fingerprint: random
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  x-toolall-mihomo: true
-- name: ZZ · VMESS · au1rxx-clash · 23871B9C
+- name: ZZ · VMESS · au1rxx-clash · 1BAB1A70
   type: vmess
-  server: 45.43.206.98
+  server: 169.197.142.68
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -529,17 +749,17 @@ proxies:
   skip-cert-verify: false
   tls: true
   udp: true
-- name: US · SS · clashmeta · 092AD4DC
+- name: US · SS · clashmeta · 15762AA9
   type: ss
-  server: 162.251.61.162
+  server: 38.114.121.53
   port: 19999
   cipher: aes-256-gcm
-  sub_tag: M003-260806
+  sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · VMESS · wzmwayne · 2D299AD2
+- name: US · VMESS · wzmwayne · 3DA82966
   type: vmess
-  server: 50.3.39.42
+  server: 173.232.182.69
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -549,33 +769,7 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-  client-fingerprint: chrome
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 2E9A43B7
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https://t.me/wangcai2üá
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: US · HYSTERIA · wzmwayne · 93952539
-  type: hysteria
-  server: 204.202.24.20
-  port: 35678
-  alpn:
-  - h3
-  down: '100'
-  skip-cert-verify: true
-  up: '100'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: ZZ · SS · au1rxx-clash · 3FC7D01B
-  type: ss
-  server: 128.1.186.132
-  port: 8080
-  cipher: rc4-md5
-  udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: ZZ · VMESS · clashstair · 4D764E65
+- name: ZZ · VMESS · clashstair · 262DEF3B
   type: vmess
   server: 64.204.147.53
   port: 1270
@@ -585,16 +779,17 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-  client-fingerprint: chrome
-- name: TH · SOCKS5 · wzmwayne · 4E6F3C9D
-  type: socks5
-  server: 45.201.39.74
-  port: 62000
-  username: y2stTQnf
-  password: wj2sNvDu
-- name: ZZ · VLESS · au1rxx-clash · 26B9CE98
+  skip-cert-verify: true
+- name: SG · HYSTERIA2 · wzmwayne · 8CF99487
+  type: hysteria2
+  server: 168.138.161.153
+  port: 16435
+  sni: zaobasg.890718.xyz
+  x-toolall-mihomo: true
+  password: dca14e9f-0501-4b65-b740-b801c09fd80c
+- name: ZZ · VLESS · au1rxx-clash · 006283FF
   type: vless
-  server: 172.252.128.16
+  server: 50.3.39.61
   port: 52014
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
@@ -604,259 +799,6 @@ proxies:
   flow: xtls-rprx-vision
   network: tcp
   servername: cloudflare.com
-  tls: true
-  udp: true
-- name: ZZ · HYSTERIA · clashstair · 22D93DBC
-  type: hysteria
-  server: 204.202.24.20
-  port: 35678
-  protocol: udp
-  up: 100 Mbps
-  down: 100 Mbps
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: IT · SS · wzmwayne · 8C6907CE
-  type: ss
-  server: 202.50.253.99
-  port: 19999
-  cipher: aes-256-gcm
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VMESS · au1rxx-clash · 045E6381
-  type: vmess
-  server: 45.43.206.123
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  udp: true
-- name: SE · VLESS · wzmwayne · 22669726
-  type: vless
-  server: 153.56.231.178
-  port: 443
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  client-fingerprint: random
-  network: tcp
-  packet-encoding: xudp
-  servername: 6d0d3ct.se5.h1clayd.shop
-  tls: true
-  x-toolall-mihomo: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 55BE84B0
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https://t.me/wangcai2ð¨ð³
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: US · SS · clashmeta · 2251EBD3
-  type: ss
-  server: 216.106.178.224
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: A001-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VMESS · wzmwayne · 5460E72E
-  type: vmess
-  server: 64.204.147.69
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: ZZ · SS · au1rxx-clash · 00782712
-  type: ss
-  server: 172.111.38.112
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · HYSTERIA · clashstair · 52244825
-  type: hysteria
-  server: 204.202.24.22
-  port: 35678
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  sni: www.bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: US · HYSTERIA · wzmwayne · 5D9EC47F
-  type: hysteria
-  server: 204.202.24.21
-  port: 35678
-  alpn:
-  - h3
-  down: '20'
-  protocol: udp
-  skip-cert-verify: true
-  up: '20'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: ZZ · VLESS · au1rxx-clash · 01802AEE
-  type: vless
-  server: 172.252.128.25
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  udp: true
-- name: TH · SOCKS5 · wzmwayne · B749EF08
-  type: socks5
-  server: 87.83.236.160
-  port: 62000
-  username: ks8783236c597
-  password: -D3s0GRfhYcd9Z4vaBy04ina
-- name: ZZ · VMESS · au1rxx-clash · 131D4BEC
-  type: vmess
-  server: 45.43.206.89
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  udp: true
-- name: US · VMESS · clashmeta · 044B4D47
-  type: vmess
-  server: 68.67.199.132
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: raw
-  skip-cert-verify: false
-  sub_tag: A004-260618
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 38A5C856
-  type: hysteria2
-  server: 202.146.222.89
-  port: 443
-  skip-cert-verify: true
-  sni: https://t.me/clashv8\u0001f1e8\u0001f1f3
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: US · SS · clashmeta · 02C84F04
-  type: ss
-  server: 38.64.138.110
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: A004-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: DE · VMESS · wzmwayne · 3AC943DD
-  type: vmess
-  server: 64.204.147.96
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  skip-cert-verify: false
-  sub_tag: A001-260618
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
-- name: ZZ · VLESS · au1rxx-clash · 1CAD1F77
-  type: vless
-  server: 169.197.142.21
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  udp: true
-- name: US · HYSTERIA · wzmwayne · 126D69CE
-  type: hysteria
-  server: 204.202.24.21
-  port: 35678
-  alpn:
-  - h3
-  down: 20 Mbps
-  protocol: udp
-  skip-cert-verify: true
-  sni: www.bing.com
-  up: 20 Mbps
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: TH · SOCKS5 · wzmwayne · CBF7A160
-  type: socks5
-  server: 151.246.108.69
-  port: 42000
-  username: h87527jJ
-  password: fAgE2jqK
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 0602DBE8
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https%3a%2f%2ft.me%2fwangcai2%ef%a3%bf%c3%bc%c3%a1%ef%a3%bf%c3%bc%c3%a1
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: ZZ · VLESS · au1rxx-clash · 2124E70A
-  type: vless
-  server: 38.207.136.179
-  port: 443
-  reality-opts:
-    public-key: qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co
-    short-id: e60808a5876b245d
-  uuid: aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: www.apple.com
-  tls: true
-  udp: true
-- name: US · SS · clashmeta · 3B77AE53
-  type: ss
-  server: 216.106.178.251
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: A004-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VMESS · au1rxx-clash · 1B7DB323
-  type: vmess
-  server: 45.43.206.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: false
   tls: true
   udp: true
 - name: US · HYSTERIA · wzmwayne · 7B150E5F
@@ -874,115 +816,90 @@ proxies:
   x-toolall-mihomo: true
   password: dongtaiwang.com
   auth-str: dongtaiwang.com
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 00EED254
-  type: hysteria2
-  server: 202.146.222.89
-  port: 443
-  skip-cert-verify: true
-  sni: vk.com%2522
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: TH · SOCKS5 · wzmwayne · 2973B157
-  type: socks5
-  server: 151.246.108.99
-  port: 42000
-  username: h87527jJ
-  password: fAgE2jqK
-- name: US · VMESS · clashmeta · 02E6BC69
+- name: DE · VMESS · wzmwayne · 31188A73
   type: vmess
-  server: 173.232.182.123
+  server: 50.3.39.42
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  sub_tag: R002-260618
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-  network: tcp
-  servername: xmfhlpy.com
-- name: ZZ · VMESS · au1rxx-clash · 14FE8A0F
-  type: vmess
-  server: 23.157.40.85
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: raw
-  servername: 23.157.40.85
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: US · SS · clashmeta · 095E3053
-  type: ss
-  server: 38.64.138.103
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: A004-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VMESS · clashstair · 2D3C95E3
-  type: vmess
-  server: 64.204.147.53
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 981F5577
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https%3a%2f%2ft.me%2fwangcai2%d1%80%d2%b9%d2%af
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: US · HYSTERIA · wzmwayne · BA505A85
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- name: US · HYSTERIA · wzmwayne · 5D9EC47F
   type: hysteria
-  server: 204.202.24.22
+  server: 204.202.24.21
   port: 35678
   alpn:
   - h3
   down: '20'
+  protocol: udp
   skip-cert-verify: true
   up: '20'
   x-toolall-mihomo: true
   auth-str: dongtaiwang.com
-- name: ZZ · SS · au1rxx-clash · 071FC07C
+- name: FR · HYSTERIA2 · wzmwayne · 9B4E4A85
+  type: hysteria2
+  server: 135.126.18.11
+  port: 8443
+  sni: fr.static-s3.org
+  x-toolall-mihomo: true
+  password: eb2c21bf-ac84-442e-8869-c0f208ef9a4c
+- name: US · VMESS · clashmeta · 044B4D47
+  type: vmess
+  server: 68.67.199.132
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: raw
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- name: ZZ · VLESS · wzmwayne · 17A4C6F2
+  type: vless
+  server: 163.128.98.245
+  port: 443
+  reality-opts:
+    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+    short-id: f85930b7b7fd1b57
+  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: www.apple.com
+  tls: true
+  udp: true
+- name: ZZ · SS · au1rxx-clash · 3C3D3A2E
   type: ss
-  server: 68.67.199.171
+  server: 169.197.142.21
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: TH · SOCKS5 · wzmwayne · D270623B
-  type: socks5
-  server: 151.246.90.253
-  port: 42000
-  username: q0LB0jjF
-  password: zku3Z7LD
-- name: ZZ · VLESS · au1rxx-clash · 0DC6964D
-  type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
-  udp: true
-- name: ZZ · VMESS · clashstair · 523BAFEB
+- name: US · VMESS · wzmwayne · 2D299AD2
   type: vmess
-  server: 64.204.147.251
-  port: 1270
+  server: 50.3.39.42
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: ZZ · VMESS · au1rxx-clash · 08380E0B
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: ZZ · VMESS · au1rxx-clash · 1F0A0CA4
   type: vmess
-  server: 45.86.49.6
-  port: 11371
+  server: 50.3.39.17
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
@@ -991,16 +908,63 @@ proxies:
   skip-cert-verify: true
   tls: true
   udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 030629BC
-  type: hysteria2
-  server: 138.2.73.238
-  port: 50160
+- name: US · VMESS · clashmeta · 0581BA6A
+  type: vmess
+  server: 50.3.39.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- name: US · HYSTERIA · wzmwayne · 93952539
+  type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  alpn:
+  - h3
+  down: '100'
   skip-cert-verify: true
-  sni: "off"
-  password: f87376e17da040ed04c9665ce8972930
-- name: ZZ · SS · au1rxx-clash · 07672C24
+  up: '100'
+  x-toolall-mihomo: true
+  auth-str: dongtaiwang.com
+- name: ZZ · SS · au1rxx-clash · 3D569BC2
   type: ss
-  server: 162.251.61.64
+  server: 23.158.200.116
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: ZZ · HYSTERIA2 · wzmwayne · C1572400
+  type: hysteria2
+  server: 129.153.202.120
+  port: 443
+  skip-cert-verify: true
+  sni: maps.google.com
+  password: 7afc60e328294e377a62701d4678e4d0
+- name: NL · VLESS · wzmwayne · 043A6751
+  type: vless
+  server: 201.58.153.66
+  port: 2095
+  reality-opts:
+    public-key: rK1-GO3M7h-87QfV7vTL8RrlyAH9YJbYQgAx-czi-gs
+    short-id: 4cc13b9ea2272f0e
+  uuid: 62042f4d-edda-48f7-9988-6e4e99c2ee2b
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: igra.njservice.ru
+  tls: true
+  x-toolall-mihomo: true
+- name: ZZ · SS · au1rxx-clash · 0593F85D
+  type: ss
+  server: 15.204.109.149
   port: 19999
   cipher: aes-256-gcm
   udp: true
@@ -1020,201 +984,45 @@ proxies:
   x-toolall-mihomo: true
   password: dongtaiwang.com
   auth-str: dongtaiwang.com
-- name: ZZ · VLESS · au1rxx-clash · 0901975F
+- name: ZZ · VLESS · au1rxx-clash · 0A6E61ED
   type: vless
-  server: 155.117.141.16
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
+  server: 158.178.233.216
+  port: 443
+  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
+  network: ws
   udp: true
-- name: ZZ · HYSTERIA · clashstair · 7061C28B
+- name: FR · HYSTERIA · wzmwayne · 644117A0
   type: hysteria
-  server: 137.175.82.41
-  port: 25672
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  skip-cert-verify: true
+  server: 62.210.70.191
+  port: 24667
   alpn:
   - h3
-  auth-str: dongtaiwang.com
-- name: TH · SOCKS5 · wzmwayne · 0CBFD6AD
-  type: socks5
-  server: 151.246.109.86
-  port: 42000
-  username: AJ3d9gJw
-  password: 1pB7HV6u
-- name: ZZ · VMESS · au1rxx-clash · 2A055DDB
-  type: vmess
-  server: 136.176.200.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
+  down: '55'
+  protocol: udp
   skip-cert-verify: true
-  tls: true
-  udp: true
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 0FFE8FEC
-  type: hysteria2
-  server: 132.226.226.189
-  port: 50160
-  skip-cert-verify: true
-  sni: 132.226.226.189%2ckr%2ckr
-  password: 1671a252e2a97dc2bda4e515475931da
-- name: NL · VLESS · wzmwayne · 13886A8B
-  type: vless
-  server: 717252g.nl8.h1clayd.click
-  port: 443
-  reality-opts:
-    public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
-    short-id: d3bd772514c87d28
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  client-fingerprint: ios
-  grpc-opts:
-    grpc-service-name: 204adda7e3da
-  network: grpc
-  servername: 717252g.nl8.h1clayd.click
-  tls: true
+  up: '11'
   x-toolall-mihomo: true
-- name: ZZ · SS · au1rxx-clash · 0848DCC7
-  type: ss
-  server: 38.86.135.96
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: US · SS · clashmeta · 00E116BE
-  type: ss
-  server: 38.121.43.231
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: A004-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · HYSTERIA · clashstair · 7BA548C7
-  type: hysteria
-  server: 137.175.82.43
-  port: 25672
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
   auth-str: dongtaiwang.com
-- name: ZZ · VLESS · au1rxx-clash · 17A4C6F2
-  type: vless
-  server: 163.128.98.245
-  port: 443
-  reality-opts:
-    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
-    short-id: f85930b7b7fd1b57
-  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: www.apple.com
-  tls: true
-  udp: true
-- name: US · HYSTERIA · wzmwayne · 73ED66F8
+- name: FR · HYSTERIA · wzmwayne · 7B85E743
   type: hysteria
-  server: 204.202.24.22
-  port: 35678
+  server: 62.210.70.191
+  port: 33221
   alpn:
   - h3
-  down: '20'
-  servername: www.bing.com
+  down: 55 Mbps
+  protocol: udp
+  skip-cert-verify: true
+  sni: bing.com
+  up: 11 Mbps
+  x-toolall-mihomo: true
+  auth-str: dongtaiwang.com
+- name: ZZ · HYSTERIA2 · wzmwayne · F1D5408B
+  type: hysteria2
+  server: 129.153.220.80
+  port: 443
   skip-cert-verify: true
   sni: www.bing.com
-  tls: true
-  up: '20'
-  x-toolall-mihomo: true
-  password: dongtaiwang.com
-  auth-str: dongtaiwang.com
-- name: ZZ · VMESS · au1rxx-clash · 0F621DA2
-  type: vmess
-  server: 158.173.246.98
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  udp: true
-- name: MX · SOCKS5 · wzmwayne · 101444BB
-  type: socks5
-  server: 144.225.47.161
-  port: 42000
-  username: Tek2x6av
-  password: DJy1T0dt
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 11A6DFDF
-  type: hysteria2
-  server: 202.146.222.89
-  port: 443
-  skip-cert-verify: true
-  sni: "off"
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: US · VMESS · clashmeta · 0581BA6A
-  type: vmess
-  server: 50.3.39.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  skip-cert-verify: false
-  sub_tag: A004-260618
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
-- name: ZZ · HYSTERIA · clashstair · 7E35F5D9
-  type: hysteria
-  server: 137.175.82.42
-  port: 25671
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: NL · SS · wzmwayne · 1E889A2F
-  type: ss
-  server: 82.38.31.189
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  sub_tag: B007-260618
-  udp: true
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: ZZ · VLESS · au1rxx-clash · 25732563
-  type: vless
-  server: 147.136.86.16
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  udp: true
+  password: a1af96a453698e684a4837a5112cb1b2
 - name: US · SS · clashmeta · 01C7BC7E
   type: ss
   server: 68.67.199.243
@@ -1223,21 +1031,42 @@ proxies:
   sub_tag: M003-260806
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: DE · VMESS · wzmwayne · 0D71C4CC
+- name: ZZ · VMESS · wzmwayne · 0D33C8B6
   type: vmess
-  server: 64.204.147.53
+  server: 50.3.39.44
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
+  network: tcp
   servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
   udp: true
-  x-toolall-mihomo: true
-- name: ZZ · VMESS · au1rxx-clash · 06A53370
+- name: US · VLESS · wzmwayne · 0CF3CB49
+  type: vless
+  server: 188.114.98.0
+  port: 443
+  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
+  alpn:
+  - http/1.1
+  network: ws
+  sub_tag: M003-260806
+  tls: true
+  udp: true
+  ws-opts:
+    headers:
+      Host: fu.baiproxy.us.ci
+      User-Agent: Mozilla/5.0 (Windows NT 5.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/46.0.2490.71 Safari/537.36
+    path: /
+    early-data-header-name: Sec-WebSocket-Protocol
+    max-early-data: 2560
+  xudp: true
+  packet-encoding: xudp
+  servername: fu.baiproxy.us.ci
+- name: ZZ · VMESS · au1rxx-clash · 0ADAF1E8
   type: vmess
-  server: 95.134.118.17
+  server: 15.204.107.31
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1246,45 +1075,6 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
-  udp: true
-- name: FR · HYSTERIA · wzmwayne · CDE2BD1B
-  type: hysteria
-  server: 163.172.117.163
-  port: 36699
-  alpn:
-  - h3
-  down: '55'
-  skip-cert-verify: true
-  sni: bing.com
-  up: '11'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: ZZ · HYSTERIA2 · au1rxx-clash · 1C5643B5
-  type: hysteria2
-  server: 16.216.65.131
-  port: 8443
-  skip-cert-verify: true
-  sni: maps.google.com
-  password: 2EeD-bWmZtzgHNfxBnUGWwwBOhPym0NjGkYVqOn8dvEIuTy6
-- name: TH · SOCKS5 · wzmwayne · CFE19A52
-  type: socks5
-  server: 102.129.139.97
-  port: 42000
-  username: 6ymFhLgB
-  password: wJEDdr08
-- name: ZZ · SS · au1rxx-clash · 09FA7A3F
-  type: ss
-  server: 38.121.43.82
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · au1rxx-clash · 0A6E61ED
-  type: vless
-  server: 158.178.233.216
-  port: 443
-  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
-  network: ws
   udp: true
 - name: US · SS · clashmeta · 0186B9BF
   type: ss
@@ -1294,32 +1084,26 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: FR · VMESS · wzmwayne · 0DBD1644
+- name: ZZ · VMESS · au1rxx-clash · 028AB83D
   type: vmess
-  server: 95.215.201.6
-  port: 11371
+  server: 15.204.109.149
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
-- name: ZZ · VLESS · au1rxx-clash · 03C5F5C5
-  type: vless
-  server: 154.40.137.87
-  port: 443
-  reality-opts:
-    public-key: 6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng
-    short-id: 93923204863bd5bd
-  uuid: 48b0e993-c3a4-4f7e-a771-36c64095fb0e
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
   network: tcp
-  servername: www.apple.com
+  servername: xmfhlpy.com
+  skip-cert-verify: false
   tls: true
   udp: true
+- name: US · SS · clashmeta · 00E116BE
+  type: ss
+  server: 38.121.43.231
+  port: 19999
+  cipher: aes-256-gcm
+  sub_tag: A004-260618
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: US · SS · clashmeta · 00498B6F
   type: ss
   server: 139.64.164.90
@@ -1328,3 +1112,53 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: KZ · VLESS · wzmwayne · 135521CF
+  type: vless
+  server: 2.27.130.64
+  port: 443
+  reality-opts:
+    public-key: 2fgsbEAn-ALVpjnE4ZTPrzaZY70vVplYwldCnslInE0
+    short-id: 86b80f1e713a33ad
+  uuid: 2a33b816-991a-4a10-8dd4-d570758dc484
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  servername: kz.pink-service.ru
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: ZZ · VMESS · au1rxx-clash · 030F8230
+  type: vmess
+  server: 139.64.165.128
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  servername: ''
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: HU · VMESS · wzmwayne · 14B9FD1E
+  type: vmess
+  server: 87.229.48.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+- name: US · HYSTERIA · wzmwayne · D62AE920
+  type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  alpn:
+  - h3
+  down: '20'
+  protocol: udp
+  skip-cert-verify: true
+  sni: www.bing.com
+  up: '20'
+  x-toolall-mihomo: true
+  auth-str: dongtaiwang.com
