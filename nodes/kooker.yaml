@@ -1,17 +1,44 @@
 proxies:
-- name: US · HTTP · kooker · 602EEC94
+- name: US · HTTP · kooker · 41E72FB4
   type: http
   server: 172.64.69.89
   port: 443
   skip-cert-verify: true
   tls: true
   udp: true
-  username: "null"
-  password: "null"
-- name: FR · HYSTERIA · kooker · 8BA5360C
+- name: US · HYSTERIA · kooker · 5D9EC47F
   type: hysteria
-  server: 163.172.117.163
-  port: 36699
+  server: 204.202.24.21
+  port: 35678
+  alpn:
+  - h3
+  down: '20'
+  protocol: udp
+  skip-cert-verify: true
+  up: '20'
+  x-toolall-mihomo: true
+  auth-str: dongtaiwang.com
+- name: CA · HYSTERIA2 · kooker · 41AAE55C
+  type: hysteria2
+  server: 66.70.179.198
+  port: 8444
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+  skip-cert-verify: true
+  sni: vpn.local
+  x-toolall-mihomo: true
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+- name: US · HTTP · kooker · 0C0D5402
+  type: http
+  server: 172.64.68.89
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: FR · HYSTERIA · kooker · 375999E7
+  type: hysteria
+  server: 62.210.70.191
+  port: 24667
   alpn:
   - h3
   down: 55
@@ -20,78 +47,7 @@ proxies:
   udp: true
   up: 11
   auth-str: dongtaiwang.com
-- name: CA · HYSTERIA2 · kooker · 365B659B
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8444
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  skip-cert-verify: true
-  sni: vpn.local
-  udp: true
-  x-toolall-mihomo: true
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-- name: BY · VLESS · kooker · BD6A08F9
-  type: vless
-  server: 134.17.14.102
-  port: 443
-  uuid: 8d562809-fcba-4612-a8bb-e5e008c36112
-  alpn:
-  - h2
-  client-fingerprint: firefox
-  encryption: none
-  network: xhttp
-  packet-encoding: xudp
-  tls: true
-  udp: true
-  xhttp-opts:
-    mode: stream-one
-    path: /api/v2/upload/8a3f1c5be24d2854
-    reuse-settings:
-      h-keep-alive-period: 45
-      h-max-request-times: 1200-1800
-      h-max-reusable-secs: 3600-6000
-      max-connections: '2'
-  xudp: true
-  servername: byw-3.avito.business
-- name: US · VMESS · kooker · CF916A78
-  type: vmess
-  server: 163.192.11.87
-  port: 2086
-  uuid: d42471c0-1e0a-49f2-888c-3629869e4d78
-  alterId: 0
-  cipher: auto
-  alpn:
-  - ''
-  network: ws
-  packet-encoding: xudp
-  skip-cert-verify: false
-  tls: false
-  udp: true
-  ws-opts:
-    headers:
-      Host: www.bing.com
-    path: /d42471c0-1e0a-49f2-888c-3629869e4d78-vm
-  xudp: true
-- name: JP · HTTP · kooker · E0973330
-  type: http
-  server: 18.182.134.122
-  port: 443
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: FR · HYSTERIA · kooker · E312FFF8
-  type: hysteria
-  server: 195.154.44.227
-  port: 55668
-  alpn:
-  - h3
-  down: 20
-  skip-cert-verify: true
-  udp: true
-  up: 20
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-- name: ZZ · HYSTERIA2 · kooker · EDBB018B
+- name: NL · HYSTERIA2 · kooker · EDBB018B
   type: hysteria2
   server: 172.233.38.94
   port: 47751
@@ -106,58 +62,30 @@ proxies:
   up: 100
   password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
   auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-- name: NL · VLESS · kooker · 0F4ECB0A
+- name: EE · VLESS · kooker · 3B0F663E
   type: vless
-  server: 164.37.224.249
-  port: 443
-  reality-opts:
-    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
-    short-id: f72d4a2c7cbbacb1
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  client-fingerprint: qq
+  server: 132.243.65.220
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
   network: xhttp
   tls: true
   udp: true
   xhttp-opts:
-    host: 80cb66x.nl13.h1clayd.click
-    mode: auto
-    path: /d610f026b146
-  servername: 80cb66x.nl13.h1clayd.click
-- name: FR · HYSTERIA · kooker · 375999E7
-  type: hysteria
-  server: 62.210.70.191
-  port: 24667
-  alpn:
-  - h3
-  down: 55
-  protocol: udp
-  skip-cert-verify: true
-  udp: true
-  up: 11
-  auth-str: dongtaiwang.com
-- name: US · HYSTERIA · kooker · 6414E68A
-  type: hysteria
-  server: 204.202.24.21
-  port: 35678
-  alpn:
-  - h3
-  down: '20'
-  protocol: udp
-  skip-cert-verify: true
-  udp: true
-  up: '20'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: US · HTTP · kooker · 1E846909
+    mode: packet-up
+    path: /connect
+  servername: ee3.relayhub.icu
+- name: US · HTTP · kooker · 4BC1D628
   type: http
-  server: 68.235.56.59
+  server: 3.224.225.34
   port: 443
   skip-cert-verify: true
-  sub_tag: R002-260618
   tls: true
   udp: true
-  x-toolall-mihomo: true
-- name: DE · HYSTERIA2 · kooker · EE276646
+- name: DE · HYSTERIA2 · kooker · 0C986C25
   type: hysteria2
   server: 89.163.239.238
   port: 8444
@@ -166,5 +94,350 @@ proxies:
   skip-cert-verify: true
   sni: vpn.local
   udp: true
+  x-toolall-mihomo: true
   password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
   auth: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
+- name: NL · VLESS · kooker · 477EF050
+  type: vless
+  server: 13.141.36.33
+  port: 443
+  reality-opts:
+    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
+    short-id: f72d4a2c7cbbacb1
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  client-fingerprint: chrome
+  encryption: none
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: 80cb66x.nl13.h1clayd.click
+    mode: auto
+    path: /d610f026b146
+  xudp: true
+  servername: 80cb66x.nl13.h1clayd.click
+- name: US · HTTP · kooker · 73DCC9C3
+  type: http
+  server: 167.88.60.242
+  port: 443
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: BY · VLESS · kooker · 737AAAE6
+  type: vless
+  server: 134.17.14.124
+  port: 443
+  uuid: 8d562809-fcba-4612-a8bb-e5e008c36112
+  alpn:
+  - h2
+  client-fingerprint: firefox
+  encryption: none
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    mode: stream-one
+    path: /api/v2/upload/8a3f1c5be24d2854
+    reuse-settings:
+      h-keep-alive-period: 45
+      h-max-request-times: 1200-1800
+      h-max-reusable-secs: 3600-6000
+      max-connections: '2'
+  xudp: true
+  servername: byw-2.avito.business
+- name: DE · HTTP · kooker · 6FF15315
+  type: http
+  server: 193.233.75.115
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  password: None
+- name: US · HYSTERIA · kooker · 35EF8B5B
+  type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  alpn:
+  - h3
+  down: '20'
+  servername: www.bing.com
+  skip-cert-verify: true
+  sni: www.bing.com
+  up: '20'
+  x-toolall-mihomo: true
+  password: dongtaiwang.com
+  auth-str: dongtaiwang.com
+- name: US · VLESS · kooker · 74176C27
+  type: vless
+  server: piracy-android.video-streams.org
+  port: 443
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  encryption: none
+  network: ws
+  tls: true
+  udp: true
+  ws-opts:
+    headers:
+      Host: piracy-android.video-streams.org
+      User-Agent: Mozilla/5.0 (Linux; Android 6.0.1; SM-G532M Build/MMB29T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100
+        Mobile Safari/537.36
+    path: /ws
+  xudp: true
+  servername: piracy-android.video-streams.org
+- name: NL · HTTP · kooker · A25E0BF7
+  type: http
+  server: 51.159.225.196
+  port: 23856
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  username: "null"
+  password: "null"
+- name: US · HYSTERIA · kooker · 402D2EB9
+  type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  alpn:
+  - h3
+  down: 100
+  protocol: udp
+  skip-cert-verify: true
+  udp: true
+  up: 100
+  x-toolall-mihomo: true
+  auth-str: dongtaiwang.com
+- name: US · VLESS · kooker · 89C69392
+  type: vless
+  server: 188.114.98.0
+  port: 443
+  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: unsafe
+  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: usir.vgs.net.tr
+    mode: auto
+    path: /requestdatasources
+  xudp: true
+  servername: usir.vgs.net.tr
+- name: DE · HTTP · kooker · B6025672
+  type: http
+  server: 213.109.163.119
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: FI · VLESS · kooker · B14E86D3
+  type: vless
+  server: 196.240.6.128
+  port: 443
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  alpn:
+  - h2
+  client-fingerprint: firefox
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: bc28780a.ferrin.uk
+    mode: stream-one
+    path: /fi
+  servername: bc28780a.ferrin.uk
+- name: US · HTTP · clashmeta · 1E846909
+  type: http
+  server: 68.235.56.59
+  port: 443
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: US · HYSTERIA · kooker · C0A40D8D
+  type: hysteria
+  server: 137.175.82.44
+  port: 20022
+  alpn:
+  - h3
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  udp: true
+  up: 11
+  auth-str: dongtaiwang.com
+- name: PL · VLESS · kooker · C480FF1B
+  type: vless
+  server: 179.253.95.172
+  port: 2053
+  uuid: f1e1ac72-7611-4438-acd3-e33454773620
+  client-fingerprint: firefox
+  encryption: none
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: streamlive.portal-guard.com
+    mode: auto
+    path: /assets/stream-7e92c4/
+  xudp: true
+  servername: streamlive.portal-guard.com
+- name: SG · HTTP · kooker · 0D1A9349
+  type: http
+  server: 154.26.139.29
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: US · HYSTERIA · kooker · C2FA3030
+  type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  alpn:
+  - h3
+  down: '100'
+  servername: www.bing.com
+  skip-cert-verify: true
+  sni: www.bing.com
+  up: '100'
+  x-toolall-mihomo: true
+  password: dongtaiwang.com
+  auth-str: dongtaiwang.com
+- name: US · VLESS · kooker · FB11B805
+  type: vless
+  server: anecdotal-part.video-streams.org
+  port: 443
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  client-fingerprint: chrome
+  encryption: none
+  network: ws
+  tls: true
+  udp: true
+  ws-opts:
+    headers:
+      Host: anecdotal-part.video-streams.org
+      User-Agent: Mozilla/5.0 (Unknown; Linux) AppleWebKit/538.1 (KHTML, like Gecko) Chrome/v1.0.0 Safari/538.1
+    path: /ws
+  xudp: true
+  servername: anecdotal-part.video-streams.org
+- name: US · HYSTERIA · kooker · C332E00C
+  type: hysteria
+  server: 137.175.82.41
+  port: 45678
+  alpn:
+  - h3
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  udp: true
+  up: 11
+  auth-str: dongtaiwang.com
+- name: FR · HYSTERIA · kooker · DA33CCE7
+  type: hysteria
+  server: 195.154.44.227
+  port: 55668
+  alpn:
+  - h3
+  down: 20
+  skip-cert-verify: true
+  up: 20
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+- name: JP · HTTP · kooker · 1E4BCA6D
+  type: http
+  server: 18.182.134.122
+  port: 443
+  skip-cert-verify: true
+  tls: true
+- name: ZZ · VLESS · clashstair · 143F55A8
+  type: vless
+  server: 140.248.145.242
+  port: 443
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  udp: true
+  tls: true
+  servername: piracy-android.video-streams.org
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: piracy-android.video-streams.org
+- name: SG · HTTP · kooker · 2881ACFF
+  type: http
+  server: 154.26.138.241
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: SG · HTTP · kooker · 2D12C700
+  type: http
+  server: 154.26.138.166
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: US · HTTP · kooker · 3F522134
+  type: http
+  server: 172.64.68.89
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  username: "null"
+  password: "null"
+- name: US · HTTP · kooker · 43D72336
+  type: http
+  server: 64.98.50.100
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: SG · HTTP · kooker · 4D3AE246
+  type: http
+  server: 154.26.139.24
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: US · HTTP · kooker · 4E9E2AAA
+  type: http
+  server: 45.33.55.200
+  port: 443
+  skip-cert-verify: true
+  tls: true
+- name: ZZ · VLESS · clashstair · 30F92888
+  type: vless
+  server: imaginary-warren.video-streams.org
+  port: 443
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  udp: true
+  packet-encoding: xudp
+  tls: true
+  servername: imaginary-warren.video-streams.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: imaginary-warren.video-streams.org
+- name: ZZ · HYSTERIA · clashstair · FA5E798B
+  type: hysteria
+  server: 62.210.70.191
+  port: 33221
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
