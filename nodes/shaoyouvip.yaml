@@ -1,40 +1,218 @@
 proxies:
-- name: US · HTTP · shaoyouvip · 7F0FB42F
+- name: NL · HTTP · kooker · E9B681D0
   type: http
-  server: 167.88.60.242
-  port: 443
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  udp: true
-  x-toolall-mihomo: true
-  username: ''
-  password: ''
-- name: CA · HYSTERIA2 · shaoyouvip · 365B659B
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8444
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  skip-cert-verify: true
-  sni: vpn.local
-  x-toolall-mihomo: true
-  udp: true
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-- name: JP · HTTP · shaoyouvip · E0973330
-  type: http
-  server: 18.182.134.122
+  server: 185.140.209.235
   port: 443
   skip-cert-verify: true
   tls: true
   udp: true
-- name: PL · VLESS · shaoyouvip · 4A66FDF9
+  username: "null"
+  password: "null"
+- name: DE · HTTP · shaoyouvip · 602EEC94
+  type: http
+  server: 172.64.69.89
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  username: "null"
+  password: "null"
+- name: US · SOCKS5 · shaoyouvip · 149EEE07
+  type: socks5
+  server: 216.132.114.27
+  port: 62000
+  skip-cert-verify: true
+  udp: true
+  username: JzufiJ62
+  password: 75bPoRcB
+- name: DE · SS · shaoyouvip · D6527425
+  type: ss
+  server: 8.211.49.41
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  udp: true
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+- name: FR · HTTP · kooker · 13A3CBEA
+  type: http
+  server: 82.66.235.221
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: EE · VLESS · shaoyouvip · 3B0F663E
   type: vless
-  server: 179.253.95.188
-  port: 2053
-  uuid: d78cfeb8-5286-4d0e-8fa8-96c0bd173a24
+  server: 132.243.65.220
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   alpn:
   - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  servername: ee3.relayhub.icu
+- name: IT · VMESS · shaoyouvip · 1ADF1A8B
+  type: vmess
+  server: 202.50.253.78
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  network: tcp
+  servername: xmfhlpy.com
+- name: DE · HTTP · shaoyouvip · 41E72FB4
+  type: http
+  server: 172.64.69.89
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: US · HYSTERIA · shaoyouvip · 4C2C47D2
+  type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  alpn:
+  - h3
+  down: 100
+  protocol: udp
+  skip-cert-verify: true
+  udp: true
+  up: 100
+  auth-str: dongtaiwang.com
+- name: JP · SOCKS5 · shaoyouvip · B1BA5C74
+  type: socks5
+  server: 103.248.150.166
+  port: 42000
+  skip-cert-verify: true
+  udp: true
+  username: x0dM1dTw
+  password: ZWCdC3C1
+- name: NL · VLESS · shaoyouvip · 0EDAEAB5
+  type: vless
+  server: 13.141.36.33
+  port: 443
+  reality-opts:
+    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
+    short-id: f72d4a2c7cbbacb1
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  client-fingerprint: chrome
+  encryption: none
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: 80cb66x.nl13.h1clayd.click
+    mode: auto
+    path: /d610f026b146
+  xudp: true
+  packet-encoding: xudp
+  servername: 80cb66x.nl13.h1clayd.click
+- name: IT · VMESS · shaoyouvip · 35E84958
+  type: vmess
+  server: 202.50.253.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  tls: true
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- name: DE · HTTP · shaoyouvip · 0C0D5402
+  type: http
+  server: 172.64.68.89
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: US · HYSTERIA · shaoyouvip · D7772001
+  type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  alpn:
+  - h3
+  down: '100'
+  servername: www.bing.com
+  skip-cert-verify: true
+  sni: www.bing.com
+  up: '100'
+  x-toolall-mihomo: true
+  udp: true
+  password: dongtaiwang.com
+  auth-str: dongtaiwang.com
+- name: TH · SOCKS5 · shaoyouvip · 063B5722
+  type: socks5
+  server: 103.14.164.202
+  port: 42000
+  skip-cert-verify: true
+  udp: true
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+- name: US · VLESS · shaoyouvip · 2E3793DF
+  type: vless
+  server: 95.181.173.109
+  port: 443
+  reality-opts:
+    public-key: OoZvP3VRjc4o8yxMoFszHNQ9nc5g6cjPmUSDAPcIZn4
+    short-id: 32393ff7e17c071e
+  uuid: 9a0080f8-1ee8-4dac-2cbd-7e9e0441a5bd
+  client-fingerprint: chrome
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: cloudflare.com
+    path: /manifest/app
+  servername: cloudflare.com
+- name: ZZ · SS · clashstair · 6A020BD9
+  type: ss
+  server: 202.50.253.83
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: US · HTTP · shaoyouvip · 43D72336
+  type: http
+  server: 64.98.50.100
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: US · HYSTERIA · shaoyouvip · 16D7D1B5
+  type: hysteria
+  server: 137.175.82.43
+  port: 20022
+  alpn:
+  - h3
+  down: 20
+  protocol: udp
+  skip-cert-verify: true
+  udp: true
+  up: 20
+  auth-str: dongtaiwang.com
+- name: VN · SOCKS5 · shaoyouvip · 38DB9325
+  type: socks5
+  server: 221.133.22.195
+  port: 62000
+  skip-cert-verify: true
+  udp: true
+  username: KUs4xRXd
+  password: 480w0Yy4
+- name: PL · VLESS · shaoyouvip · 31FD76DA
+  type: vless
+  server: 179.253.95.160
+  port: 2053
+  uuid: 803f82ac-82e6-46e1-9eec-845324aa63c6
   client-fingerprint: chrome
   network: xhttp
   tls: true
@@ -44,38 +222,22 @@ proxies:
     mode: auto
     path: /assets/stream-7e92c4/
   servername: streamlive.portal-guard.com
-- name: NL · VLESS · shaoyouvip · 4476058B
-  type: vless
-  server: 13.141.36.33
-  port: 443
-  reality-opts:
-    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
-    short-id: f72d4a2c7cbbacb1
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  client-fingerprint: chrome
-  network: xhttp
-  tls: true
-  udp: true
-  xhttp-opts:
-    host: 80cb66x.nl13.h1clayd.click
-    mode: auto
-    path: /d610f026b146
-  servername: 80cb66x.nl13.h1clayd.click
-- name: TW · HTTP · shaoyouvip · 909A8D19
+- name: US · HTTP · shaoyouvip · 73DCC9C3
   type: http
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  port: 1443
+  server: 167.88.60.242
+  port: 443
+  skip-cert-verify: true
+  sub_tag: K001-260618
   tls: true
   udp: true
-  sni: twmoon1-cdn-route.couldflare-cdn.com
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  password: exaxgqkKkd0TAMrCxeonWg==
-- name: SE · VLESS · shaoyouvip · 992D762D
+  x-toolall-mihomo: true
+- name: SE · VLESS · shaoyouvip · 455D5280
   type: vless
   server: 52.84.150.167
   port: 443
   uuid: 65e817bd-d972-489d-865c-1a165dee79df
   client-fingerprint: chrome
+  encryption: none
   network: xhttp
   tls: true
   udp: true
@@ -86,25 +248,182 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: sh.zyrpaketsalam.online
-- name: FR · VLESS · shaoyouvip · B30CD186
+- name: US · HYSTERIA · shaoyouvip · 58788B56
+  type: hysteria
+  server: 137.175.82.41
+  port: 20022
+  alpn:
+  - h3
+  down: '55'
+  skip-cert-verify: true
+  up: '11'
+  x-toolall-mihomo: true
+  udp: true
+  auth-str: dongtaiwang.com
+- name: JP · SOCKS5 · shaoyouvip · 9F03113D
+  type: socks5
+  server: 103.248.150.50
+  port: 42000
+  udp: true
+  username: paZFN3JA
+  password: EGJDy5Kg
+- name: US · VLESS · shaoyouvip · 47773825
   type: vless
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0289
+  server: 104.17.74.134
+  port: 443
+  uuid: d812bb31-0b21-4fb8-8c61-4034f6f42a74
   client-fingerprint: chrome
+  network: ws
+  tls: true
+  udp: true
+  ws-opts:
+    headers:
+      Host: s2.subs.ccwu.cc
+      User-Agent: Mozilla/5.0 (Windows NT 5.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36
+    path: /
+    early-data-header-name: Sec-WebSocket-Protocol
+    max-early-data: 2048
+  xudp: true
+  packet-encoding: xudp
+  servername: s2.subs.ccwu.cc
+- name: US · HYSTERIA · shaoyouvip · A47EEF95
+  type: hysteria
+  server: 137.175.82.42
+  port: 25671
+  alpn:
+  - h3
+  down: '55'
+  skip-cert-verify: true
+  up: '11'
+  x-toolall-mihomo: true
+  udp: true
+  auth-str: dongtaiwang.com
+- name: US · HTTP · clashmeta · 1E846909
+  type: http
+  server: 68.235.56.59
+  port: 443
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+  x-toolall-mihomo: true
+- name: IT · VLESS · shaoyouvip · 4F6EC26A
+  type: vless
+  server: 202.50.253.79
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: random
   flow: xtls-rprx-vision
   network: tcp
   tls: true
   udp: true
-  servername: prem.pythoncdn.com
-- name: NL · VLESS · shaoyouvip · F1DC06FD
+  servername: cloudflare.com
+- name: US · HYSTERIA · shaoyouvip · D1A39EC9
+  type: hysteria
+  server: 137.175.82.44
+  port: 25673
+  alpn:
+  - h3
+  down: '55'
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  up: '11'
+  x-toolall-mihomo: true
+  udp: true
+  password: dongtaiwang.com
+  auth-str: dongtaiwang.com
+- name: US · HYSTERIA · shaoyouvip · E08DF513
+  type: hysteria
+  server: 137.175.82.41
+  port: 25672
+  alpn:
+  - h3
+  down: '55'
+  obfs: ''
+  protocol: ''
+  skip-cert-verify: true
+  sni: bing.com
+  up: '11'
+  udp: true
+  auth-str: dongtaiwang.com
+- name: ES · VLESS · shaoyouvip · 8196702D
+  type: vless
+  server: es1.efv.me
+  port: 443
+  uuid: a44e64bc-72fb-41e6-97ac-54ab1b97d7b9
+  client-fingerprint: chrome
+  encryption: none
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: es1.efv.me
+    mode: stream-one
+    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
+  xudp: true
+  packet-encoding: xudp
+  servername: es1.efv.me
+- name: DE · VLESS · shaoyouvip · 85D3D22F
+  type: vless
+  server: de2.lalibobi.online
+  port: 443
+  reality-opts:
+    public-key: TTD2h-hUhD39pZfEOQtAjsTTR1LpN9034M2QjDSi8yE
+    short-id: 569eb4ca6edbd45f
+  uuid: 7e0bf8a1-f160-419a-bdb9-a6d3fd6431fa
+  client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  network: tcp
+  tls: true
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: rheinmode.rtxownerez.com
+- name: NL · VLESS · shaoyouvip · A7E826C0
+  type: vless
+  server: 50.7.41.78
+  port: 443
+  reality-opts:
+    public-key: 7eBcYafWQgihIs2N94IwsLESV3GKZvS-ODPduBx5mAM
+    short-id: b89bbfb5ea84da89
+  uuid: b8268b48-dc57-44b7-9c27-c1baa65329af
+  client-fingerprint: chrome
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: cloudflarestatus.com
+    path: /account/verify
+  servername: cloudflarestatus.com
+- name: DE · VLESS · shaoyouvip · D0A0B6A1
+  type: vless
+  server: 178.83.46.80
+  port: 8080
+  uuid: e103ec4c-8ce5-4ba4-b511-cd05008b9249
+  encryption: none
+  http-opts:
+    headers:
+      Host:
+      - newde2.setmedia.ir
+    path:
+    - /digikala
+  network: http
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+- name: NL · VLESS · shaoyouvip · D36EBB60
   type: vless
   server: 196.240.7.7
   port: 443
   uuid: bc28780a-98a3-409f-9343-70bf2260f31e
   alpn:
   - h2
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   encryption: none
   network: xhttp
   tls: true
@@ -115,16 +434,47 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: bc28780a.ferrin.uk
-- name: TW · VLESS · datiya · C7AE891C
+- name: IT · VLESS · shaoyouvip · E16A5579
   type: vless
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0556
-  tls: true
-  tfo: false
+  server: 202.50.253.61
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: random
   flow: xtls-rprx-vision
-  skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
   network: tcp
+  tls: true
   udp: true
+  servername: cloudflare.com
+- name: US · HTTP · shaoyouvip · 3BF68D26
+  type: http
+  server: 23.133.176.14
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: SG · HTTP · shaoyouvip · 5771E973
+  type: http
+  server: 154.26.138.236
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: SG · HTTP · shaoyouvip · A3A115D7
+  type: http
+  server: 154.26.138.249
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: PL · HTTP · shaoyouvip · B0332A18
+  type: http
+  server: 151.115.54.133
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  username: "null"
+  password: "null"
