@@ -1,178 +1,41 @@
 proxies:
-- name: US · HTTP · shaoyouvip · 73DCC9C3
+- name: DE · HTTP · shaoyouvip · 0C0D5402
   type: http
-  server: 167.88.60.242
+  server: 172.64.68.89
   port: 443
   skip-cert-verify: true
-  sub_tag: K001-260618
   tls: true
   udp: true
-  x-toolall-mihomo: true
-- name: FR · HYSTERIA · shaoyouvip · E230A58D
-  type: hysteria
-  server: 163.172.117.163
-  port: 36699
-  alpn:
-  - h3
-  down: '55'
+- name: NL · HYSTERIA2 · shaoyouvip · 385A2BE8
+  type: hysteria2
+  server: 172.239.240.66
+  port: 47751
+  down: ''
+  fingerprint: ''
+  obfs: salamander
+  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
   skip-cert-verify: true
-  sni: bing.com
-  up: '11'
-  x-toolall-mihomo: true
+  sni: api.push.apple.com
+  up: ''
   udp: true
-  auth-str: dongtaiwang.com
-- name: DE · SS · shaoyouvip · BCCDD2A5
-  type: ss
-  server: a-3f5364904830.cuivert.ir
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  udp: true
-  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
-- name: NL · VLESS · shaoyouvip · 2350FBDE
-  type: vless
-  server: node3.gleb.space
-  port: 443
-  uuid: 1c080f73-0f4b-4539-bf6b-e0ce97347cbf
-  alpn:
-  - '["h2"]'
-  client-fingerprint: firefox
-  encryption: none
-  grpc-opts:
-    grpc-service-name: sync.v1.Events
-  network: grpc
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: node3.gleb.space
-- name: DE · SS · shaoyouvip · CD67435A
-  type: ss
-  server: 47.87.184.48
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
-- name: DE · VLESS · shaoyouvip · 48985663
-  type: vless
-  server: img.lumenassets.top
-  port: 443
-  uuid: ce93f248-c943-497e-800d-670bdaf40366
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  network: xhttp
-  tls: true
-  udp: true
-  xhttp-opts:
-    host: img.lumenassets.top
-    mode: auto
-    path: /assets/e23e6cf04eeeefcc
-  servername: img.lumenassets.top
-- name: US · VMESS · shaoyouvip · 24A327AA
-  type: vmess
-  server: x.wee.zategoo.top
-  port: 58739
-  uuid: fc39f456-f375-4b6d-bcfc-9b478b500615
-  alterId: 0
-  cipher: auto
-  client-fingerprint: chrome
-  network: ws
-  tls: true
-  ws-opts:
-    path: /resource
-  x-toolall-mihomo: true
-  udp: true
-  servername: x.wee.zategoo.top
-- name: DE · VLESS · shaoyouvip · 507389FD
-  type: vless
-  server: media.lumenassets.top
-  port: 443
-  uuid: ce93f248-c943-497e-800d-670bdaf40366
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  encryption: none
-  network: xhttp
-  tls: true
-  udp: true
-  xhttp-opts:
-    mode: auto
-    path: /assets/2d7fabfa0608cc00
-  xudp: true
-  packet-encoding: xudp
-  servername: media.lumenassets.top
-- name: FI · VLESS · shaoyouvip · 8E4C7D36
-  type: vless
-  server: 144.31.150.19
-  port: 443
-  reality-opts:
-    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-    short-id: 56cf3d9448b626bf
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: fi-outgress.cdn.msemse.ru
-- name: AL · HTTP · shaoyouvip · 6E807607
+  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+- name: DE · HTTP · shaoyouvip · 41E72FB4
   type: http
-  server: 31.171.155.210
-  port: 9443
-  skip-cert-verify: true
-  tls: true
-  udp: true
-  username: ''
-  password: ''
-- name: PL · VLESS · shaoyouvip · 90869B11
-  type: vless
-  server: pl.bubahero.com
-  port: 443
-  reality-opts:
-    public-key: GmZv3anSeAeHr_cMFKr-6MPLli-nyKNatnY6P3AFK00
-    short-id: 9c2378562188c3cb
-  uuid: cd77623e-2363-4589-be00-6eab19ef3c6f
-  client-fingerprint: chrome
-  encryption: none
-  flow: xtls-rprx-vision
-  network: tcp
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: pl.aether-runet.top
-- name: BG · VLESS · shaoyouvip · A7E7B1CE
-  type: vless
-  server: 185.72.146.239
-  port: 443
-  uuid: d50399b4-6a8b-4487-8fff-3fe4b95147fd
-  client-fingerprint: firefox
-  network: xhttp
-  tls: true
-  udp: true
-  xhttp-opts:
-    mode: auto
-    path: /data/d1a6ca
-  servername: api-bl.data-media-social.org
-- name: CA · HTTP · shaoyouvip · 97655962
-  type: http
-  server: 206.223.183.16
+  server: 172.64.69.89
   port: 443
   skip-cert-verify: true
   tls: true
   udp: true
-  username: ''
-  password: ''
-- name: US · HTTP · shaoyouvip · AF0E82DD
-  type: http
-  server: 198.44.135.27
-  port: 443
+- name: IT · HYSTERIA2 · shaoyouvip · 41DF94CD
+  type: hysteria2
+  server: 104.105.95.80
+  port: 52446
+  down: ''
+  fingerprint: ''
+  obfs: salamander
+  obfs-password: 38db7215428a2328ac66f512b3782c7d
   skip-cert-verify: true
-  tls: true
+  sni: api.push.apple.com
+  up: ''
   udp: true
-  username: ''
-  password: ''
+  password: 28b48446ccb714a831ed40b9dbd845e9
