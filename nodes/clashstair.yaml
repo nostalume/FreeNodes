@@ -1,21 +1,21 @@
 proxies:
-- name: ZZ · HYSTERIA2 · clashstair · 3E209953
+- name: ZZ · HYSTERIA2 · clashstair · B6622906
   type: hysteria2
   server: 66.70.179.198
-  port: 8444
+  port: 8445
   udp: true
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
   obfs-password: KCxd7iT2uwrrWvLM
   password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-- name: ZZ · SS · clashstair · BCCDD2A5
+- name: ZZ · SS · clashstair · 8E24C0C9
   type: ss
-  server: a-3f5364904830.cuivert.ir
-  port: 443
-  cipher: chacha20-ietf-poly1305
+  server: 172.99.190.111
+  port: 19999
+  cipher: aes-256-gcm
   udp: true
-  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: ZZ · VLESS · clashstair · 0053FE08
   type: vless
   server: 45.43.206.43
@@ -29,9 +29,9 @@ proxies:
   tls: true
   client-fingerprint: chrome
   servername: cloudflare.com
-- name: ZZ · VMESS · clashstair · 2910CC91
+- name: ZZ · VMESS · clashstair · 2F1299B4
   type: vmess
-  server: 64.204.147.98
+  server: 64.204.147.62
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -40,6 +40,66 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
+- name: ZZ · HYSTERIA · clashstair · B63F1F9F
+  type: hysteria
+  server: 38.174.184.194
+  port: 20022
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · HYSTERIA2 · clashstair · 3E209953
+  type: hysteria2
+  server: 66.70.179.198
+  port: 8444
+  udp: true
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+- name: ZZ · VLESS · clashstair · 8BD0B296
+  type: vless
+  server: 95.181.173.109
+  port: 443
+  reality-opts:
+    public-key: OoZvP3VRjc4o8yxMoFszHNQ9nc5g6cjPmUSDAPcIZn4
+    short-id: 32393ff7e17c071e
+  uuid: 9a0080f8-1ee8-4dac-2cbd-7e9e0441a5bd
+  udp: true
+  packet-encoding: none
+  tls: true
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  network: xhttp
+  xhttp-opts:
+    path: /manifest/app
+    host: cloudflare.com
+- name: ZZ · VMESS · clashstair · E90F5F82
+  type: vmess
+  server: 151.242.31.125
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: ZZ · HYSTERIA · clashstair · 582A767C
+  type: hysteria
+  server: 137.175.82.44
+  port: 20022
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
 - name: ZZ · HYSTERIA2 · clashstair · 244A336F
   type: hysteria2
   server: 66.42.62.253
@@ -57,43 +117,36 @@ proxies:
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: ZZ · VLESS · clashstair · 5ADE04BC
+- name: ZZ · VLESS · clashstair · 16834903
   type: vless
-  server: 79.182.39.16
+  server: 196.240.4.36
   port: 443
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  packet-encoding: xudp
+  uuid: 267ace9f-1195-4d04-b8b1-3e6912d273ad
+  network: xhttp
   tls: true
-  client-fingerprint: firefox
-  servername: 15b171g.nl7.h1clayd.click
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
-- name: ZZ · VMESS · clashstair · 2F1299B4
+  servername: 267ace9f.ferrin.uk
+  client-fingerprint: chrome
+- name: ZZ · VMESS · clashstair · 42287226
   type: vmess
-  server: 64.204.147.62
+  server: 151.242.31.35
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  udp: true
+  network: tcp
   tls: true
   servername: xmfhlpy.com
+- name: ZZ · HYSTERIA · clashstair · D3779291
+  type: hysteria
+  server: 137.175.82.43
+  port: 25672
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
   skip-cert-verify: true
-- name: ZZ · HYSTERIA2 · clashstair · B6622906
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8445
-  udp: true
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
 - name: ZZ · SS · clashstair · B6C343EF
   type: ss
   server: 202.50.253.74
@@ -118,95 +171,6 @@ proxies:
   xhttp-opts:
     path: /connect
     mode: packet-up
-- name: ZZ · VMESS · clashstair · FCF68313
-  type: vmess
-  server: 151.242.31.177
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: ZZ · SS · clashstair · CD67435A
-  type: ss
-  server: 47.87.184.48
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
-- name: ZZ · VMESS · clashstair · 242947D0
-  type: vmess
-  server: 64.204.147.98
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: ZZ · VMESS · clashstair · 31FC7E09
-  type: vmess
-  server: 151.242.31.125
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: ZZ · VMESS · clashstair · A94F279B
-  type: vmess
-  server: 64.204.147.134
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: ZZ · HYSTERIA · clashstair · 72F54B20
-  type: hysteria
-  server: 137.175.82.43
-  port: 20022
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: ZZ · SS · clashstair · 0ADE357A
-  type: ss
-  server: 47.87.184.200
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
-  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
-- name: ZZ · VMESS · clashstair · 220C503D
-  type: vmess
-  server: 151.242.31.177
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: ZZ · VLESS · clashstair · 3292C1CC
-  type: vless
-  server: aisplay.ais.co.th
-  port: 80
-  uuid: 376a3c7f-f765-403d-ab16-b8ff7fed1f1a
-  udp: true
-  servername: aisplay.ais.co.th
-  network: ws
-  ws-opts:
-    path: /yay
-    headers:
-      Host: d37bawnvqx75hf.cloudfront.net
 - name: ZZ · VMESS · clashstair · 97EC5010
   type: vmess
   server: 64.204.147.62
@@ -217,23 +181,40 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ZZ · VMESS · clashstair · E90F5F82
-  type: vmess
-  server: 151.242.31.125
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: ZZ · SS · clashstair · 8E24C0C9
+- name: ZZ · HYSTERIA · clashstair · 14283A0E
+  type: hysteria
+  server: 38.174.184.195
+  port: 25674
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · SS · clashstair · BCCDD2A5
   type: ss
-  server: 172.99.190.111
-  port: 19999
-  cipher: aes-256-gcm
+  server: a-3f5364904830.cuivert.ir
+  port: 443
+  cipher: chacha20-ietf-poly1305
   udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
+- name: ZZ · VLESS · clashstair · 94A4530B
+  type: vless
+  server: 196.240.4.36
+  port: 443
+  uuid: 267ace9f-1195-4d04-b8b1-3e6912d273ad
+  udp: true
+  packet-encoding: xudp
+  tls: true
+  servername: 267ace9f.ferrin.uk
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  network: xhttp
+  xhttp-opts:
+    path: /
+    mode: auto
 - name: ZZ · VMESS · clashstair · 1F0863A9
   type: vmess
   server: 64.204.147.134
@@ -245,6 +226,129 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
+- name: ZZ · HYSTERIA · clashstair · 7FA93FA1
+  type: hysteria
+  server: 137.175.82.44
+  port: 25673
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · SS · clashstair · CD67435A
+  type: ss
+  server: 47.87.184.48
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  udp: true
+  password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+- name: ZZ · VMESS · clashstair · A94F279B
+  type: vmess
+  server: 64.204.147.134
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: ZZ · HYSTERIA · clashstair · 7E35F5D9
+  type: hysteria
+  server: 137.175.82.42
+  port: 25671
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · VMESS · clashstair · 220C503D
+  type: vmess
+  server: 151.242.31.177
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: ZZ · HYSTERIA · clashstair · D04EE8EC
+  type: hysteria
+  server: 137.175.82.41
+  port: 25672
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · VMESS · clashstair · FCF68313
+  type: vmess
+  server: 151.242.31.177
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: ZZ · HYSTERIA · clashstair · D9028F2B
+  type: hysteria
+  server: 137.175.82.41
+  port: 25673
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · VLESS · clashstair · 5ADE04BC
+  type: vless
+  server: 79.182.39.16
+  port: 443
+  reality-opts:
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  packet-encoding: xudp
+  tls: true
+  client-fingerprint: firefox
+  servername: 15b171g.nl7.h1clayd.click
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+- name: ZZ · VMESS · clashstair · 31FC7E09
+  type: vmess
+  server: 151.242.31.125
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: ZZ · HYSTERIA · clashstair · 72F54B20
+  type: hysteria
+  server: 137.175.82.43
+  port: 20022
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
 - name: ZZ · VMESS · clashstair · 5D6CE57B
   type: vmess
   server: 151.242.31.35
@@ -256,84 +360,18 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: ZZ · VMESS · clashstair · 42287226
-  type: vmess
-  server: 151.242.31.35
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: ZZ · VMESS · clashstair · 823C7B96
-  type: vmess
-  server: 202.50.253.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
+- name: ZZ · HYSTERIA · clashstair · 7BA548C7
+  type: hysteria
+  server: 137.175.82.43
+  port: 25672
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
   skip-cert-verify: true
-- name: ZZ · VMESS · clashstair · 26A3043E
-  type: vmess
-  server: 202.50.253.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: ZZ · VMESS · clashstair · 9C262BEA
-  type: vmess
-  server: 202.50.253.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: ZZ · VMESS · clashstair · 111DFD1C
-  type: vmess
-  server: 47.86.198.75
-  port: 80
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  alterId: 0
-  cipher: auto
-  udp: true
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /spn.html
-    headers:
-      Host: realname.chinatelecomhk.com
-- name: ZZ · VMESS · clashstair · E9D8258C
-  type: vmess
-  server: 47.86.198.75
-  port: 80
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  alterId: 0
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /spn.html
-    headers:
-      Host: realname.chinatelecomhk.com
-- name: ZZ · VLESS · clashstair · 16834903
-  type: vless
-  server: 196.240.4.36
-  port: 443
-  uuid: 267ace9f-1195-4d04-b8b1-3e6912d273ad
-  network: xhttp
-  tls: true
-  servername: 267ace9f.ferrin.uk
-  client-fingerprint: chrome
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
 - name: ZZ · VMESS · clashstair · 8E9A1637
   type: vmess
   server: 47.86.198.75
@@ -346,6 +384,64 @@ proxies:
     path: /spn.html
     headers:
       Host: realname.chinatelecomhk.com
+- name: ZZ · HYSTERIA · clashstair · EB4AE686
+  type: hysteria
+  server: 137.175.82.41
+  port: 45678
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · VMESS · clashstair · DF61065D
+  type: vmess
+  server: 47.86.198.75
+  port: 80
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /spn.html
+    headers:
+      Host: realname.chinatelecomhk.com
+- name: ZZ · HYSTERIA · clashstair · 52244825
+  type: hysteria
+  server: 204.202.24.22
+  port: 35678
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · VMESS · clashstair · 26A3043E
+  type: vmess
+  server: 202.50.253.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: ZZ · HYSTERIA · clashstair · 22D93DBC
+  type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  protocol: udp
+  up: 100 Mbps
+  down: 100 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
 - name: ZZ · VMESS · clashstair · 1F5113CC
   type: vmess
   server: 202.50.253.60
@@ -356,13 +452,13 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ZZ · HYSTERIA · clashstair · 5315ECA7
+- name: ZZ · HYSTERIA · clashstair · FDB177EE
   type: hysteria
-  server: 204.202.24.21
+  server: 204.202.24.20
   port: 35678
   protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
+  up: 100 Mbps
+  down: 100 Mbps
   sni: www.bing.com
   skip-cert-verify: true
   alpn:
@@ -378,6 +474,72 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: ZZ · HYSTERIA · clashstair · 5315ECA7
+  type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · VMESS · clashstair · 242947D0
+  type: vmess
+  server: 64.204.147.98
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: ZZ · VMESS · clashstair · 9C262BEA
+  type: vmess
+  server: 202.50.253.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: ZZ · HYSTERIA · clashstair · B49CD7D6
+  type: hysteria
+  server: 38.6.222.132
+  port: 11008
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · VMESS · clashstair · EDE8681E
+  type: vmess
+  server: 202.50.253.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: ZZ · HYSTERIA · clashstair · C57A3684
+  type: hysteria
+  server: 38.6.222.131
+  port: 11008
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
 - name: ZZ · VMESS · clashstair · 58C6571C
   type: vmess
   server: 202.50.253.87
@@ -386,6 +548,27 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: ZZ · HYSTERIA · clashstair · 11CE87F1
+  type: hysteria
+  server: 163.172.117.163
+  port: 36699
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · VMESS · clashstair · EB4A6F82
+  type: vmess
+  server: 202.50.253.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
   tls: true
   servername: xmfhlpy.com
 - name: ZZ · HYSTERIA · clashstair · 6CB44B97
@@ -399,17 +582,31 @@ proxies:
   alpn:
   - h3
   auth-str: github.com/Alvin9999-newpac/fanqiang
-- name: ZZ · HYSTERIA · clashstair · 11CE87F1
-  type: hysteria
-  server: 163.172.117.163
-  port: 36699
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
+- name: ZZ · VLESS · clashstair · 4642AC94
+  type: vless
+  server: 201.24.113.15
+  port: 7443
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  udp: true
+  tls: true
+  servername: rockdash113.argonaft2.online
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /api
+    headers:
+      Host: rockdash113.argonaft2.online
+- name: ZZ · VMESS · clashstair · 823C7B96
+  type: vmess
+  server: 202.50.253.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
   skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
 - name: ZZ · HYSTERIA · clashstair · 317C39A4
   type: hysteria
   server: 62.210.70.191
@@ -432,6 +629,17 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
+- name: ZZ · VMESS · clashstair · 2910CC91
+  type: vmess
+  server: 64.204.147.98
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
 - name: ZZ · HYSTERIA · clashstair · FA5E798B
   type: hysteria
   server: 62.210.70.191
@@ -444,56 +652,139 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
-- name: ZZ · VMESS · clashstair · EB4A6F82
-  type: vmess
-  server: 202.50.253.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: ZZ · VMESS · clashstair · EDE8681E
-  type: vmess
-  server: 202.50.253.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: ZZ · VLESS · clashstair · 8BD0B296
+- name: ZZ · HYSTERIA · clashstair · 33C90A83
+  type: hysteria
+  server: 137.175.82.41
+  port: 25673
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · HYSTERIA · clashstair · A97D872C
+  type: hysteria
+  server: 38.174.184.194
+  port: 20022
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · HYSTERIA · clashstair · B1C6DB9D
+  type: hysteria
+  server: 137.175.82.41
+  port: 20022
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · HYSTERIA · clashstair · B1D85E6D
+  type: hysteria
+  server: 137.175.82.44
+  port: 25673
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · HYSTERIA · clashstair · DA48939F
+  type: hysteria
+  server: 137.175.82.41
+  port: 25671
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · HYSTERIA · clashstair · F246705B
+  type: hysteria
+  server: 38.174.184.195
+  port: 25674
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: ZZ · VLESS · clashstair · A6A2CD2E
   type: vless
-  server: 95.181.173.109
+  server: 201.24.113.15
+  port: 7443
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  network: ws
+  tls: true
+  servername: rockdash113.argonaft2.online
+  client-fingerprint: chrome
+  ws-opts:
+    path: /api
+    headers:
+      Host: rockdash113.argonaft2.online
+- name: ZZ · VLESS · clashstair · AC5F3400
+  type: vless
+  server: 13.141.36.33
   port: 443
   reality-opts:
-    public-key: OoZvP3VRjc4o8yxMoFszHNQ9nc5g6cjPmUSDAPcIZn4
-    short-id: 32393ff7e17c071e
-  uuid: 9a0080f8-1ee8-4dac-2cbd-7e9e0441a5bd
+    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
+    short-id: f72d4a2c7cbbacb1
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  packet-encoding: xudp
+  tls: true
+  client-fingerprint: chrome
+  servername: 80cb66x.nl13.h1clayd.click
+  network: xhttp
+  xhttp-opts:
+    path: /d610f026b146
+    host: 80cb66x.nl13.h1clayd.click
+    mode: auto
+- name: ZZ · VLESS · clashstair · B211ECBA
+  type: vless
+  server: 164.37.224.249
+  port: 443
+  reality-opts:
+    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
+    short-id: f72d4a2c7cbbacb1
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  packet-encoding: none
+  tls: true
+  client-fingerprint: qq
+  servername: 80cb66x.nl13.h1clayd.click
+  network: xhttp
+  xhttp-opts:
+    path: /d610f026b146
+    host: 80cb66x.nl13.h1clayd.click
+    mode: auto
+- name: ZZ · VLESS · clashstair · DECAABFC
+  type: vless
+  server: 50.7.41.78
+  port: 443
+  reality-opts:
+    public-key: 7eBcYafWQgihIs2N94IwsLESV3GKZvS-ODPduBx5mAM
+    short-id: b89bbfb5ea84da89
+  uuid: b8268b48-dc57-44b7-9c27-c1baa65329af
   udp: true
   packet-encoding: none
   tls: true
   client-fingerprint: chrome
-  servername: cloudflare.com
+  servername: cloudflarestatus.com
   network: xhttp
   xhttp-opts:
-    path: /manifest/app
-    host: cloudflare.com
-- name: ZZ · VLESS · clashstair · 94A4530B
-  type: vless
-  server: 196.240.4.36
-  port: 443
-  uuid: 267ace9f-1195-4d04-b8b1-3e6912d273ad
-  udp: true
-  packet-encoding: xudp
-  tls: true
-  servername: 267ace9f.ferrin.uk
-  client-fingerprint: chrome
-  alpn:
-  - h2
-  network: xhttp
-  xhttp-opts:
-    path: /
-    mode: auto
+    path: /account/verify
+    host: cloudflarestatus.com
